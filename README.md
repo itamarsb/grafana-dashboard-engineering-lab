@@ -6,6 +6,8 @@
 
 # Grafana Dashboard Engineering Lab
 
+**Language:** **English (US)** | [Português (Brasil)](README.pt-BR.md)
+
 Hands-on lab for engineering operational, technical, executive, and customer-facing Grafana dashboards using Prometheus, OpenTelemetry, APIs, SQL databases, exporters, and multiple data sources.
 
 ---
