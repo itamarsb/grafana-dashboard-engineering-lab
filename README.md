@@ -10,6 +10,8 @@
 
 Hands-on lab for engineering operational, technical, executive, and customer-facing Grafana dashboards using Prometheus, OpenTelemetry, APIs, SQL databases, exporters, and multiple data sources.
 
+See the [project roadmap](roadmap.md) for the planned learning path and laboratory scope.
+
 ---
 
 ## Repository structure
@@ -19,7 +21,9 @@ Hands-on lab for engineering operational, technical, executive, and customer-fac
 grafana-dashboard-engineering-lab/
 │
 ├── README.md
+├── README.pt-BR.md
 ├── roadmap.md
+├── roadmap.pt-BR.md
 ├── LICENSE
 ├── .gitignore
 │

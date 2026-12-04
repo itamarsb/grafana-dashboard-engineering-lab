@@ -8,6 +8,8 @@
 
 Laboratório prático de engenharia de dashboards Grafana operacionais, técnicos, executivos e voltados a clientes, utilizando Prometheus, OpenTelemetry, APIs, bancos de dados SQL, exporters e múltiplas fontes de dados.
 
+Consulte o [roadmap do projeto](roadmap.pt-BR.md) para conhecer a trilha de aprendizagem planejada e o escopo dos laboratórios.
+
 ---
 
 ## Estrutura do repositório
@@ -17,7 +19,9 @@ Laboratório prático de engenharia de dashboards Grafana operacionais, técnico
 grafana-dashboard-engineering-lab/
 │
 ├── README.md
+├── README.pt-BR.md
 ├── roadmap.md
+├── roadmap.pt-BR.md
 ├── LICENSE
 ├── .gitignore
 │

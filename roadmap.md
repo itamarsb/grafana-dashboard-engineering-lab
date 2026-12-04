@@ -1,5 +1,7 @@
 # Roadmap
 
+**Language:** **English (US)** | [Português (Brasil)](roadmap.pt-BR.md)
+
 ## Phase 1 — Dashboard Engineering Fundamentals
 
 ### LAB 01 — Grafana Dashboard Design Fundamentals
