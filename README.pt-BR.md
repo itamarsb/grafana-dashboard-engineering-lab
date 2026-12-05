@@ -10,6 +10,8 @@ Laboratório prático de engenharia de dashboards Grafana operacionais, técnico
 
 Consulte o [roadmap do projeto](roadmap.pt-BR.md) para conhecer a trilha de aprendizagem planejada e o escopo dos laboratórios.
 
+Consulte as [diretrizes de engenharia de dashboards](docs/dashboard-design-guidelines.pt-BR.md) para conhecer as recomendações de design e revisão.
+
 ---
 
 ## Estrutura do repositório
@@ -27,6 +29,7 @@ grafana-dashboard-engineering-lab/
 │
 ├── docs/
 │   ├── dashboard-design-guidelines.md
+│   ├── dashboard-design-guidelines.pt-BR.md
 │   ├── dashboard-review-checklist.md
 │   ├── naming-conventions.md
 │   ├── visualization-selection-guide.md
