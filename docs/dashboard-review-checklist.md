@@ -105,6 +105,7 @@ Keep sanitized evidence linked to the check IDs and the reviewed Git revision. U
 
 ## 5. Related documentation
 
+- [Naming conventions](naming-conventions.md)
 - [Dashboard design guidelines](dashboard-design-guidelines.md)
 - [Repository architecture](repository-architecture.md)
 - [LAB 01 — Grafana Dashboard Design Fundamentals](../labs/01-grafana-dashboard-design-fundamentals/README.md)

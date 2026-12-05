@@ -14,6 +14,8 @@ See the [project roadmap](roadmap.md) for the planned learning path and laborato
 
 See the [dashboard design guidelines](docs/dashboard-design-guidelines.md) for design and review recommendations and the [dashboard review checklist](docs/dashboard-review-checklist.md) for quality assurance.
 
+See the [naming conventions](docs/naming-conventions.md) for consistent identifiers and artifact names.
+
 ---
 
 ## Repository structure
@@ -35,6 +37,7 @@ grafana-dashboard-engineering-lab/
 │   ├── dashboard-review-checklist.md
 │   ├── dashboard-review-checklist.pt-BR.md
 │   ├── naming-conventions.md
+│   ├── naming-conventions.pt-BR.md
 │   ├── visualization-selection-guide.md
 │   ├── executive-dashboard-principles.md
 │   ├── repository-architecture.md

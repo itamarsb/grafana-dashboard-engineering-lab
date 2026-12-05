@@ -12,6 +12,8 @@ Consulte o [roadmap do projeto](roadmap.pt-BR.md) para conhecer a trilha de apre
 
 Consulte as [diretrizes de engenharia de dashboards](docs/dashboard-design-guidelines.pt-BR.md) para conhecer as recomendações de design e revisão e o [checklist de revisão de dashboards](docs/dashboard-review-checklist.pt-BR.md) para garantia de qualidade.
 
+Consulte as [convenções de nomenclatura](docs/naming-conventions.pt-BR.md) para padronizar identificadores e nomes de artefatos.
+
 ---
 
 ## Estrutura do repositório
@@ -33,6 +35,7 @@ grafana-dashboard-engineering-lab/
 │   ├── dashboard-review-checklist.md
 │   ├── dashboard-review-checklist.pt-BR.md
 │   ├── naming-conventions.md
+│   ├── naming-conventions.pt-BR.md
 │   ├── visualization-selection-guide.md
 │   ├── executive-dashboard-principles.md
 │   ├── repository-architecture.md
