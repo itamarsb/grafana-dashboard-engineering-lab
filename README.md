@@ -16,6 +16,8 @@ See the [dashboard design guidelines](docs/dashboard-design-guidelines.md) for d
 
 See the [naming conventions](docs/naming-conventions.md) for consistent identifiers and artifact names.
 
+See the [visualization selection guide](docs/visualization-selection-guide.md) for choosing panels and avoiding common interpretation errors.
+
 ---
 
 ## Repository structure
@@ -39,6 +41,7 @@ grafana-dashboard-engineering-lab/
 │   ├── naming-conventions.md
 │   ├── naming-conventions.pt-BR.md
 │   ├── visualization-selection-guide.md
+│   ├── visualization-selection-guide.pt-BR.md
 │   ├── executive-dashboard-principles.md
 │   ├── repository-architecture.md
 │   └── repository-architecture.pt-BR.md

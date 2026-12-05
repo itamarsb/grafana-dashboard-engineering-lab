@@ -101,6 +101,7 @@ A JSON file or a planned design alone does not establish operational validation.
 
 ## 10. Related documentation
 
+- [Visualization selection guide](visualization-selection-guide.md)
 - [Naming conventions](naming-conventions.md)
 - [Dashboard review checklist](dashboard-review-checklist.md)
 - [Repository architecture](repository-architecture.md)

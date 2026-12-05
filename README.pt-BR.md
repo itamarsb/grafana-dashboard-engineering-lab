@@ -14,6 +14,8 @@ Consulte as [diretrizes de engenharia de dashboards](docs/dashboard-design-guide
 
 Consulte as [convenções de nomenclatura](docs/naming-conventions.pt-BR.md) para padronizar identificadores e nomes de artefatos.
 
+Consulte o [guia de seleção de visualizações](docs/visualization-selection-guide.pt-BR.md) para escolher painéis e evitar erros comuns de interpretação.
+
 ---
 
 ## Estrutura do repositório
@@ -37,6 +39,7 @@ grafana-dashboard-engineering-lab/
 │   ├── naming-conventions.md
 │   ├── naming-conventions.pt-BR.md
 │   ├── visualization-selection-guide.md
+│   ├── visualization-selection-guide.pt-BR.md
 │   ├── executive-dashboard-principles.md
 │   ├── repository-architecture.md
 │   └── repository-architecture.pt-BR.md

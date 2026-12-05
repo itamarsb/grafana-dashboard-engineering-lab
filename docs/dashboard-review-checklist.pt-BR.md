@@ -105,6 +105,7 @@ Mantenha as evidências sanitizadas vinculadas aos IDs das verificações e à r
 
 ## 5. Documentação relacionada
 
+- [Guia de seleção de visualizações](visualization-selection-guide.pt-BR.md)
 - [Convenções de nomenclatura](naming-conventions.pt-BR.md)
 - [Diretrizes de engenharia de dashboards](dashboard-design-guidelines.pt-BR.md)
 - [Arquitetura do repositório](repository-architecture.pt-BR.md)
