@@ -33,7 +33,8 @@ grafana-dashboard-engineering-lab/
 │   ├── naming-conventions.md
 │   ├── visualization-selection-guide.md
 │   ├── executive-dashboard-principles.md
-│   └── repository-architecture.md
+│   ├── repository-architecture.md
+│   └── repository-architecture.pt-BR.md
 │
 ├── templates/
 │   ├── lab-readme-template.md
@@ -126,6 +127,8 @@ labs/02-linux-infrastructure-dashboard/
 ---
 
 ## Architecture
+
+See the [repository architecture guide](docs/repository-architecture.md) for component responsibilities, laboratory organization, and the distinction between planned scope and existing artifacts.
 
 
 ```mermaid

@@ -31,7 +31,8 @@ grafana-dashboard-engineering-lab/
 │   ├── naming-conventions.md
 │   ├── visualization-selection-guide.md
 │   ├── executive-dashboard-principles.md
-│   └── repository-architecture.md
+│   ├── repository-architecture.md
+│   └── repository-architecture.pt-BR.md
 │
 ├── templates/
 │   ├── lab-readme-template.md
@@ -120,6 +121,8 @@ labs/02-linux-infrastructure-dashboard/
 ---
 
 ## Arquitetura
+
+Consulte o [guia de arquitetura do repositório](docs/repository-architecture.pt-BR.md) para conhecer as responsabilidades dos componentes, a organização dos laboratórios e a distinção entre o escopo planejado e os artefatos existentes.
 
 ```mermaid
 flowchart TB
