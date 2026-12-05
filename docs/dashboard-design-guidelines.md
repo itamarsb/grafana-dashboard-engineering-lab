@@ -101,6 +101,7 @@ A JSON file or a planned design alone does not establish operational validation.
 
 ## 10. Related documentation
 
+- [Dashboard review checklist](dashboard-review-checklist.md)
 - [Repository architecture](repository-architecture.md)
 - [LAB 01 — Grafana Dashboard Design Fundamentals](../labs/01-grafana-dashboard-design-fundamentals/README.md)
 - [LAB 02 — Linux Infrastructure Dashboard](../labs/02-linux-infrastructure-dashboard/README.md)

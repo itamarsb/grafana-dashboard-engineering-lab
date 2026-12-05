@@ -12,7 +12,7 @@ Hands-on lab for engineering operational, technical, executive, and customer-fac
 
 See the [project roadmap](roadmap.md) for the planned learning path and laboratory scope.
 
-See the [dashboard design guidelines](docs/dashboard-design-guidelines.md) for design and review recommendations.
+See the [dashboard design guidelines](docs/dashboard-design-guidelines.md) for design and review recommendations and the [dashboard review checklist](docs/dashboard-review-checklist.md) for quality assurance.
 
 ---
 
@@ -33,6 +33,7 @@ grafana-dashboard-engineering-lab/
 │   ├── dashboard-design-guidelines.md
 │   ├── dashboard-design-guidelines.pt-BR.md
 │   ├── dashboard-review-checklist.md
+│   ├── dashboard-review-checklist.pt-BR.md
 │   ├── naming-conventions.md
 │   ├── visualization-selection-guide.md
 │   ├── executive-dashboard-principles.md

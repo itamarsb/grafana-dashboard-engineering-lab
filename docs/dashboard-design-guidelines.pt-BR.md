@@ -101,6 +101,7 @@ Um arquivo JSON ou um design planejado, isoladamente, não comprova a validaçã
 
 ## 10. Documentação relacionada
 
+- [Checklist de revisão de dashboards](dashboard-review-checklist.pt-BR.md)
 - [Arquitetura do repositório](repository-architecture.pt-BR.md)
 - [LAB 01 — Fundamentos de design de dashboards Grafana](../labs/01-grafana-dashboard-design-fundamentals/README.md)
 - [LAB 02 — Dashboard de infraestrutura Linux](../labs/02-linux-infrastructure-dashboard/README.md)
