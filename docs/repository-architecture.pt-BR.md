@@ -51,6 +51,8 @@ O LAB 02 está documentado como em andamento. Seu README identifica a Etapa 1 (a
 
 ## Controle de versão e evidências
 
+Utilize o [template de README dos laboratórios](../templates/lab-readme-template.pt-BR.md) como ponto de partida para a documentação de novos laboratórios, adaptando-o ao escopo e às evidências reais.
+
 As definições JSON dos dashboards, consultas, configurações de provisionamento e instruções dos laboratórios devem ser versionadas para permitir revisão e reutilização. As capturas de tela dos laboratórios documentam marcos relevantes. O estado de execução e validação deve se basear nas evidências de cada laboratório, e não apenas na presença de um arquivo de configuração ou de um item planejado no roadmap.
 
 Consulte o [roadmap do projeto](../roadmap.pt-BR.md) para conhecer a trilha de aprendizagem completa e o [README principal](../README.pt-BR.md) para visualizar o diagrama conceitual geral do repositório.

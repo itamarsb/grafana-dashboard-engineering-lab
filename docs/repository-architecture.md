@@ -51,6 +51,8 @@ LAB 02 is documented as in progress. Its README identifies Stage 1 (architecture
 
 ## Version control and evidence
 
+Use the [laboratory README template](../templates/lab-readme-template.md) as a starting point for new laboratory documentation, adapting it to the actual scope and evidence.
+
 Dashboard JSON definitions, queries, provisioning configuration, and laboratory instructions belong in version control so that they can be reviewed and reused. Laboratory screenshots document meaningful milestones. Execution and validation status must be based on the evidence for each laboratory, not merely on the presence of a configuration file or a planned item in the roadmap.
 
 See the [project roadmap](../roadmap.md) for the full learning path and the [main README](../README.md) for the repository-wide conceptual diagram.
