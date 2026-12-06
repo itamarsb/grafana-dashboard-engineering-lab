@@ -20,7 +20,7 @@ See the [visualization selection guide](docs/visualization-selection-guide.md) f
 
 See the [executive dashboard principles](docs/executive-dashboard-principles.md) for decision-oriented indicators, service objectives, and business context.
 
-Use the [laboratory README template](templates/lab-readme-template.md) when documenting a new laboratory.
+Use the [dashboard requirements template](templates/dashboard-requirements-template.md) to define the intended scope and acceptance criteria, and the [laboratory README template](templates/lab-readme-template.md) to document implementation and validation.
 
 ---
 
@@ -55,6 +55,7 @@ grafana-dashboard-engineering-lab/
 │   ├── lab-readme-template.md
 │   ├── lab-readme-template.pt-BR.md
 │   ├── dashboard-requirements-template.md
+│   ├── dashboard-requirements-template.pt-BR.md
 │   ├── dashboard-review-template.md
 │   └── executive-summary-template.md
 │

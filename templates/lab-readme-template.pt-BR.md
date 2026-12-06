@@ -2,13 +2,15 @@
 
 **Idioma:** [English (US)](lab-readme-template.md) | **Português (Brasil)**
 
-<!-- Instruções do template: Copie este arquivo para labs/NN-laboratory-name/README.pt-BR.md e a versão em inglês para README.md. Substitua os campos entre colchetes, remova estas instruções e altere a navegação entre idiomas para os nomes reais dos READMEs. Ajuste os links relativos ao repositório de ../ para ../../ para um diretório de laboratório diretamente em labs/. Mantenha os links para artefatos técnicos compartilhados iguais nos dois idiomas. Não publique campos vazios como resultados. -->
+<!-- Instruções do template: Copie este arquivo para labs/NN-laboratory-name/README.pt-BR.md e a versão em inglês para README.md. Substitua os campos entre colchetes, remova estas instruções e altere a navegação entre idiomas para os nomes reais dos READMEs. Ajuste os links relativos ao repositório de ../ para ../../ para um diretório de laboratório diretamente em labs/. Ao copiar, aponte a referência ao template de requisitos de dashboards para ../../templates/dashboard-requirements-template.pt-BR.md. Mantenha os links para artefatos técnicos compartilhados iguais nos dois idiomas. Não publique campos vazios como resultados. -->
 
 ## 1. Visão geral e escopo
 
 [Descreva o problema, o público-alvo, a finalidade e o que o laboratório construirá. Informe o que está fora do escopo e identifique a entrada correspondente do roadmap. Diferencie funcionalidades planejadas de artefatos existentes.]
 
 ## 2. Objetivos de aprendizagem e entregáveis
+
+Utilize o [template de requisitos de dashboards](dashboard-requirements-template.pt-BR.md) para definir o escopo acordado e os critérios de aceitação quando aplicável. Referencie o registro de requisitos preenchido e sua revisão quando disponível.
 
 - [Objetivo de aprendizagem: habilidade ou conceito mensurável.]
 - [Entregável esperado: dashboard, consulta, configuração ou outro artefato.]

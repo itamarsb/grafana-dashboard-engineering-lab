@@ -10,6 +10,8 @@ Estas são diretrizes de design e revisão, não evidências de que todos os lab
 
 ## 2. Público-alvo e decisão
 
+Utilize o [template de requisitos de dashboards](../templates/dashboard-requirements-template.pt-BR.md) para registrar o escopo pretendido, definições de indicadores, requisitos funcionais e não funcionais e critérios de aceitação antes da implementação, quando aplicável.
+
 Defina o público-alvo, a pergunta que o dashboard deve responder, a decisão ou ação que ele apoia e o horizonte temporal relevante antes de selecionar métricas ou construir painéis.
 
 | Público-alvo | Pergunta principal | Informações típicas |

@@ -10,6 +10,8 @@ These are design and review guidelines, not evidence that every laboratory imple
 
 ## 2. Audience and decision
 
+Use the [dashboard requirements template](../templates/dashboard-requirements-template.md) to record the intended scope, indicator definitions, functional and non-functional requirements, and acceptance criteria before implementation where applicable.
+
 Define the intended audience, the question the dashboard must answer, the decision or action it supports, and the relevant time horizon before selecting metrics or building panels.
 
 | Audience | Primary question | Typical information |

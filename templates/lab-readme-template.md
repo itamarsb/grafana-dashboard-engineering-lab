@@ -2,13 +2,15 @@
 
 **Language:** **English (US)** | [Português (Brasil)](lab-readme-template.pt-BR.md)
 
-<!-- Template instructions: Copy this file to labs/NN-laboratory-name/README.md and the Portuguese counterpart to README.pt-BR.md. Replace bracketed placeholders, remove these instructions, and change the language navigation to the actual README filenames. Adjust repository-relative links from ../ to ../../ for a laboratory directory directly under labs/. Keep links to shared technical artifacts identical across languages. Do not publish empty placeholders as results. -->
+<!-- Template instructions: Copy this file to labs/NN-laboratory-name/README.md and the Portuguese counterpart to README.pt-BR.md. Replace bracketed placeholders, remove these instructions, and change the language navigation to the actual README filenames. Adjust repository-relative links from ../ to ../../ for a laboratory directory directly under labs/. When copied, point the dashboard requirements template reference to ../../templates/dashboard-requirements-template.md. Keep links to shared technical artifacts identical across languages. Do not publish empty placeholders as results. -->
 
 ## 1. Overview and scope
 
 [Describe the problem, intended audience, purpose, and what the laboratory will build. State what is outside scope and identify the relevant roadmap entry. Distinguish planned capabilities from existing artifacts.]
 
 ## 2. Learning objectives and deliverables
+
+Use the [dashboard requirements template](dashboard-requirements-template.md) to define the agreed scope and acceptance criteria where applicable. Reference the completed requirements record and its revision when available.
 
 - [Learning objective: measurable skill or concept.]
 - [Expected deliverable: dashboard, query, configuration, or other artifact.]
