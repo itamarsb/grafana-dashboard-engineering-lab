@@ -101,6 +101,7 @@ Um arquivo JSON ou um design planejado, isoladamente, não comprova a validaçã
 
 ## 10. Documentação relacionada
 
+- [Princípios de dashboards executivos](executive-dashboard-principles.pt-BR.md)
 - [Guia de seleção de visualizações](visualization-selection-guide.pt-BR.md)
 - [Convenções de nomenclatura](naming-conventions.pt-BR.md)
 - [Checklist de revisão de dashboards](dashboard-review-checklist.pt-BR.md)

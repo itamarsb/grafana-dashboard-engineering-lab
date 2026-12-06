@@ -90,6 +90,7 @@ Aplique os critérios B-01 a B-08, C-01 a C-05 e D-01 a D-05 do [checklist de re
 
 ## 8. Referências
 
+- [Princípios de dashboards executivos](executive-dashboard-principles.pt-BR.md)
 - [Diretrizes de engenharia de dashboards](dashboard-design-guidelines.pt-BR.md)
 - [Convenções de nomenclatura](naming-conventions.pt-BR.md)
 - [Roadmap do projeto](../roadmap.pt-BR.md)

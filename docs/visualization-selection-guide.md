@@ -90,6 +90,7 @@ Apply criteria B-01 through B-08, C-01 through C-05, and D-01 through D-05 of th
 
 ## 8. References
 
+- [Executive dashboard principles](executive-dashboard-principles.md)
 - [Dashboard design guidelines](dashboard-design-guidelines.md)
 - [Naming conventions](naming-conventions.md)
 - [Project roadmap](../roadmap.md)

@@ -16,6 +16,8 @@ Consulte as [convenções de nomenclatura](docs/naming-conventions.pt-BR.md) par
 
 Consulte o [guia de seleção de visualizações](docs/visualization-selection-guide.pt-BR.md) para escolher painéis e evitar erros comuns de interpretação.
 
+Consulte os [princípios de dashboards executivos](docs/executive-dashboard-principles.pt-BR.md) para indicadores orientados a decisões, objetivos de serviço e contexto de negócio.
+
 ---
 
 ## Estrutura do repositório
@@ -41,6 +43,7 @@ grafana-dashboard-engineering-lab/
 │   ├── visualization-selection-guide.md
 │   ├── visualization-selection-guide.pt-BR.md
 │   ├── executive-dashboard-principles.md
+│   ├── executive-dashboard-principles.pt-BR.md
 │   ├── repository-architecture.md
 │   └── repository-architecture.pt-BR.md
 │

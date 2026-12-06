@@ -101,6 +101,7 @@ A JSON file or a planned design alone does not establish operational validation.
 
 ## 10. Related documentation
 
+- [Executive dashboard principles](executive-dashboard-principles.md)
 - [Visualization selection guide](visualization-selection-guide.md)
 - [Naming conventions](naming-conventions.md)
 - [Dashboard review checklist](dashboard-review-checklist.md)

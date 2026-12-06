@@ -105,6 +105,7 @@ Keep sanitized evidence linked to the check IDs and the reviewed Git revision. U
 
 ## 5. Related documentation
 
+- [Executive dashboard principles](executive-dashboard-principles.md)
 - [Visualization selection guide](visualization-selection-guide.md)
 - [Naming conventions](naming-conventions.md)
 - [Dashboard design guidelines](dashboard-design-guidelines.md)

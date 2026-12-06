@@ -18,6 +18,8 @@ See the [naming conventions](docs/naming-conventions.md) for consistent identifi
 
 See the [visualization selection guide](docs/visualization-selection-guide.md) for choosing panels and avoiding common interpretation errors.
 
+See the [executive dashboard principles](docs/executive-dashboard-principles.md) for decision-oriented indicators, service objectives, and business context.
+
 ---
 
 ## Repository structure
@@ -43,6 +45,7 @@ grafana-dashboard-engineering-lab/
 │   ├── visualization-selection-guide.md
 │   ├── visualization-selection-guide.pt-BR.md
 │   ├── executive-dashboard-principles.md
+│   ├── executive-dashboard-principles.pt-BR.md
 │   ├── repository-architecture.md
 │   └── repository-architecture.pt-BR.md
 │
