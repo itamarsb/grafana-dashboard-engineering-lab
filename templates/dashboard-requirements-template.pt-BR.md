@@ -2,7 +2,7 @@
 
 **Idioma:** [English (US)](dashboard-requirements-template.md) | **Português (Brasil)**
 
-<!-- Instruções do template: Copie este arquivo para labs/NN-laboratory-name/dashboard-requirements.pt-BR.md e a versão em inglês para dashboard-requirements.md. Substitua os campos entre colchetes, remova estas instruções e atualize a navegação para os nomes reais dos arquivos. Ajuste os links relativos ao repositório de ../ para ../../ quando copiar para um diretório de laboratório diretamente em labs/. Ao copiar, aponte a referência ao template de README dos laboratórios para ../../templates/lab-readme-template.pt-BR.md. Mantenha identificadores de requisitos, fórmulas, metas aprovadas e condições de aceitação equivalentes nos dois idiomas. -->
+<!-- Instruções do template: Copie este arquivo para labs/NN-laboratory-name/dashboard-requirements.pt-BR.md e a versão em inglês para dashboard-requirements.md. Substitua os campos entre colchetes, remova estas instruções e atualize a navegação para os nomes reais dos arquivos. Ajuste os links relativos ao repositório de ../ para ../../ quando copiar para um diretório de laboratório diretamente em labs/. Ao copiar, aponte a referência ao template de revisão de dashboards para ../../templates/dashboard-review-template.pt-BR.md. Ao copiar, aponte a referência ao template de README dos laboratórios para ../../templates/lab-readme-template.pt-BR.md. Mantenha identificadores de requisitos, fórmulas, metas aprovadas e condições de aceitação equivalentes nos dois idiomas. -->
 
 ## 1. Identificação do documento
 
@@ -125,6 +125,8 @@ Utilize o vocabulário de prioridades proposto a seguir de forma consistente nos
 Utilize o prefixo `DEC-` para decisões em aberto, evitando colisões com identificadores de verificações de QA. Não descarte silenciosamente um item obrigatório; registre alterações de escopo e obtenha a concordância aplicável antes da implementação ou aceitação.
 
 ## 10. Critérios de aceitação e rastreabilidade
+
+Utilize o [template de revisão de dashboards](dashboard-review-template.pt-BR.md) para consolidar os resultados e as evidências da revisão quando aplicável.
 
 Relacione cada requisito aplicável a um ou mais testes específicos do laboratório e às verificações pertinentes do [checklist de revisão de dashboards](../docs/dashboard-review-checklist.pt-BR.md). Um teste pode abranger vários requisitos; registre cada associação aplicável. As linhas abaixo são exemplos não executados e não prescrevem critérios para um dashboard específico.
 

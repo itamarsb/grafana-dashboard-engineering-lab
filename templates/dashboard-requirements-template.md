@@ -2,7 +2,7 @@
 
 **Language:** **English (US)** | [Português (Brasil)](dashboard-requirements-template.pt-BR.md)
 
-<!-- Template instructions: Copy this file to labs/NN-laboratory-name/dashboard-requirements.md and the Portuguese counterpart to dashboard-requirements.pt-BR.md. Replace bracketed placeholders, remove these instructions, and update language navigation to the actual filenames. Adjust repository-relative links from ../ to ../../ when copied into a laboratory directory directly under labs/. When copied, point the laboratory README template reference to ../../templates/lab-readme-template.md. Keep requirement identifiers, formulas, approved targets, and acceptance conditions equivalent in both languages. -->
+<!-- Template instructions: Copy this file to labs/NN-laboratory-name/dashboard-requirements.md and the Portuguese counterpart to dashboard-requirements.pt-BR.md. Replace bracketed placeholders, remove these instructions, and update language navigation to the actual filenames. Adjust repository-relative links from ../ to ../../ when copied into a laboratory directory directly under labs/. When copied, point the dashboard review template reference to ../../templates/dashboard-review-template.md. When copied, point the laboratory README template reference to ../../templates/lab-readme-template.md. Keep requirement identifiers, formulas, approved targets, and acceptance conditions equivalent in both languages. -->
 
 ## 1. Document identification
 
@@ -125,6 +125,8 @@ Use the following proposed priority vocabulary consistently in both languages:
 Use the `DEC-` prefix for open decisions to avoid collisions with QA check identifiers. Do not silently discard a required item; record changes to scope and obtain the applicable agreement before implementation or acceptance.
 
 ## 10. Acceptance criteria and traceability
+
+Use the [dashboard review template](dashboard-review-template.md) to consolidate review outcomes and evidence where applicable.
 
 Map each applicable requirement to one or more laboratory-specific tests and relevant checks from the [dashboard review checklist](../docs/dashboard-review-checklist.md). A test can cover several requirements; record every applicable association. The rows below are unexecuted examples and do not prescribe a specific dashboard's criteria.
 

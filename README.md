@@ -22,6 +22,8 @@ See the [executive dashboard principles](docs/executive-dashboard-principles.md)
 
 Use the [dashboard requirements template](templates/dashboard-requirements-template.md) to define the intended scope and acceptance criteria, and the [laboratory README template](templates/lab-readme-template.md) to document implementation and validation.
 
+Use the [dashboard review template](templates/dashboard-review-template.md) to record outcomes, evidence, and corrective actions.
+
 ---
 
 ## Repository structure
@@ -57,6 +59,7 @@ grafana-dashboard-engineering-lab/
 │   ├── dashboard-requirements-template.md
 │   ├── dashboard-requirements-template.pt-BR.md
 │   ├── dashboard-review-template.md
+│   ├── dashboard-review-template.pt-BR.md
 │   └── executive-summary-template.md
 │
 ├── shared/

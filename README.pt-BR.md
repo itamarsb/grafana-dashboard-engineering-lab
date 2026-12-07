@@ -20,6 +20,8 @@ Consulte os [princípios de dashboards executivos](docs/executive-dashboard-prin
 
 Utilize o [template de requisitos de dashboards](templates/dashboard-requirements-template.pt-BR.md) para definir o escopo pretendido e os critérios de aceitação, e o [template de README dos laboratórios](templates/lab-readme-template.pt-BR.md) para documentar a implementação e a validação.
 
+Utilize o [template de revisão de dashboards](templates/dashboard-review-template.pt-BR.md) para registrar resultados, evidências e ações corretivas.
+
 ---
 
 ## Estrutura do repositório
@@ -55,6 +57,7 @@ grafana-dashboard-engineering-lab/
 │   ├── dashboard-requirements-template.md
 │   ├── dashboard-requirements-template.pt-BR.md
 │   ├── dashboard-review-template.md
+│   ├── dashboard-review-template.pt-BR.md
 │   └── executive-summary-template.md
 │
 ├── shared/

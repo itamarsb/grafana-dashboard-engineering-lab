@@ -2,7 +2,7 @@
 
 **Idioma:** [English (US)](lab-readme-template.md) | **Português (Brasil)**
 
-<!-- Instruções do template: Copie este arquivo para labs/NN-laboratory-name/README.pt-BR.md e a versão em inglês para README.md. Substitua os campos entre colchetes, remova estas instruções e altere a navegação entre idiomas para os nomes reais dos READMEs. Ajuste os links relativos ao repositório de ../ para ../../ para um diretório de laboratório diretamente em labs/. Ao copiar, aponte a referência ao template de requisitos de dashboards para ../../templates/dashboard-requirements-template.pt-BR.md. Mantenha os links para artefatos técnicos compartilhados iguais nos dois idiomas. Não publique campos vazios como resultados. -->
+<!-- Instruções do template: Copie este arquivo para labs/NN-laboratory-name/README.pt-BR.md e a versão em inglês para README.md. Substitua os campos entre colchetes, remova estas instruções e altere a navegação entre idiomas para os nomes reais dos READMEs. Ajuste os links relativos ao repositório de ../ para ../../ para um diretório de laboratório diretamente em labs/. Ao copiar, aponte a referência ao template de revisão de dashboards para ../../templates/dashboard-review-template.pt-BR.md. Ao copiar, aponte a referência ao template de requisitos de dashboards para ../../templates/dashboard-requirements-template.pt-BR.md. Mantenha os links para artefatos técnicos compartilhados iguais nos dois idiomas. Não publique campos vazios como resultados. -->
 
 ## 1. Visão geral e escopo
 
@@ -115,6 +115,8 @@ Para cada consulta, documente a expressão, variáveis necessárias, resultado e
 [Documente o procedimento de encerramento seguro e seu impacto em processos em execução, contêineres, redes, dados armazenados e volumes, quando aplicável. Separe encerramento reversível de limpeza destrutiva. Não apresente comandos de exclusão como encerramento rotineiro.]
 
 ## 11. Validação e critérios de aceitação
+
+Utilize o [template de revisão de dashboards](dashboard-review-template.pt-BR.md) para consolidar os resultados e as evidências da revisão quando aplicável.
 
 Aplique os critérios pertinentes do [checklist de revisão de dashboards](../docs/dashboard-review-checklist.pt-BR.md). Defina testes específicos do laboratório e relacione-os aos IDs de QA aplicáveis. Registre a revisão Git analisada, data de execução, ambiente, dados de teste, intervalo temporal e revisor.
 

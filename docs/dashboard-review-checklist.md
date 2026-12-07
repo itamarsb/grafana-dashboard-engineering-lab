@@ -93,6 +93,8 @@ The checkboxes below are intentionally unmarked. Mark an item only for `PASS`; u
 
 ## 4. Review record and acceptance
 
+Use the [dashboard review template](../templates/dashboard-review-template.md) to formally record outcomes for all 40 criteria, tests, evidence, and corrective actions.
+
 For each review, record the context from Section 2 and use a result table with one row per check. The following row is an unexecuted example; expand the table as needed.
 
 | Check ID | Outcome | Evidence or reason | Finding / corrective action |

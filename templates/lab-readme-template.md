@@ -2,7 +2,7 @@
 
 **Language:** **English (US)** | [Português (Brasil)](lab-readme-template.pt-BR.md)
 
-<!-- Template instructions: Copy this file to labs/NN-laboratory-name/README.md and the Portuguese counterpart to README.pt-BR.md. Replace bracketed placeholders, remove these instructions, and change the language navigation to the actual README filenames. Adjust repository-relative links from ../ to ../../ for a laboratory directory directly under labs/. When copied, point the dashboard requirements template reference to ../../templates/dashboard-requirements-template.md. Keep links to shared technical artifacts identical across languages. Do not publish empty placeholders as results. -->
+<!-- Template instructions: Copy this file to labs/NN-laboratory-name/README.md and the Portuguese counterpart to README.pt-BR.md. Replace bracketed placeholders, remove these instructions, and change the language navigation to the actual README filenames. Adjust repository-relative links from ../ to ../../ for a laboratory directory directly under labs/. When copied, point the dashboard review template reference to ../../templates/dashboard-review-template.md. When copied, point the dashboard requirements template reference to ../../templates/dashboard-requirements-template.md. Keep links to shared technical artifacts identical across languages. Do not publish empty placeholders as results. -->
 
 ## 1. Overview and scope
 
@@ -115,6 +115,8 @@ For each query, document the expression, required variables, expected result, an
 [Document the safe shutdown procedure and its impact on running processes, containers, networks, stored data, and volumes where applicable. Separate reversible shutdown from destructive cleanup. Do not present deletion commands as routine shutdown.]
 
 ## 11. Validation and acceptance criteria
+
+Use the [dashboard review template](dashboard-review-template.md) to consolidate review outcomes and evidence where applicable.
 
 Apply the relevant criteria from the [dashboard review checklist](../docs/dashboard-review-checklist.md). Define laboratory-specific tests and map them to applicable QA check IDs. Record the reviewed Git revision, execution date, environment, test data, time range, and reviewer.
 

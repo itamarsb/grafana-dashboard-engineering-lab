@@ -93,6 +93,8 @@ As caixas de seleção abaixo estão intencionalmente desmarcadas. Marque um ite
 
 ## 4. Registro de revisão e aceitação
 
+Utilize o [template de revisão de dashboards](../templates/dashboard-review-template.pt-BR.md) para registrar formalmente os resultados de todos os 40 critérios, os testes, as evidências e as ações corretivas.
+
 Para cada revisão, registre o contexto da Seção 2 e utilize uma tabela de resultados com uma linha por verificação. A linha a seguir é um exemplo não executado; amplie a tabela conforme necessário.
 
 | ID da verificação | Resultado | Evidência ou justificativa | Apontamento / ação corretiva |
