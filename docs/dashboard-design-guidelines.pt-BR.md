@@ -4,7 +4,7 @@
 
 ## 1. Finalidade e escopo
 
-Este guia estabelece recomendações de design para os dashboards operacionais, técnicos, executivos e voltados a clientes do Grafana Dashboard Engineering Lab. Ele amplia os seis princípios de design introduzidos no [LAB 01](../labs/01-grafana-dashboard-design-fundamentals/README.md) e prepara para os exercícios do [roadmap do projeto](../roadmap.pt-BR.md).
+Este guia estabelece recomendações de design para os dashboards operacionais, técnicos, executivos e voltados a clientes do Grafana Dashboard Engineering Lab. Ele amplia os seis princípios de design introduzidos no [LAB 01](../labs/01-grafana-dashboard-design-fundamentals/README.pt-BR.md) e prepara para os exercícios do [roadmap do projeto](../roadmap.pt-BR.md).
 
 Estas são diretrizes de design e revisão, não evidências de que todos os laboratórios as implementam. Aplique-as progressivamente, conforme o escopo de cada laboratório.
 
@@ -108,6 +108,6 @@ Um arquivo JSON ou um design planejado, isoladamente, não comprova a validaçã
 - [Convenções de nomenclatura](naming-conventions.pt-BR.md)
 - [Checklist de revisão de dashboards](dashboard-review-checklist.pt-BR.md)
 - [Arquitetura do repositório](repository-architecture.pt-BR.md)
-- [LAB 01 — Fundamentos de design de dashboards Grafana](../labs/01-grafana-dashboard-design-fundamentals/README.md)
+- [LAB 01 — Fundamentos de design de dashboards Grafana](../labs/01-grafana-dashboard-design-fundamentals/README.pt-BR.md)
 - [LAB 02 — Dashboard de infraestrutura Linux](../labs/02-linux-infrastructure-dashboard/README.md)
 - [Roadmap do projeto](../roadmap.pt-BR.md)

@@ -1,5 +1,7 @@
 # Lab 01 — Grafana Dashboard Design Fundamentals
 
+**Language:** **English (US)** | [Português (Brasil)](README.pt-BR.md)
+
 ## Overview
 
 This laboratory introduces the fundamental concepts required to design and build dashboards with Grafana.

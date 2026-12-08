@@ -12,6 +12,8 @@ Hands-on lab for engineering operational, technical, executive, and customer-fac
 
 See the [project roadmap](roadmap.md) for the planned learning path and laboratory scope.
 
+Start with [Lab 01 — Grafana Dashboard Design Fundamentals](labs/01-grafana-dashboard-design-fundamentals/README.md).
+
 See the [dashboard design guidelines](docs/dashboard-design-guidelines.md) for design and review recommendations and the [dashboard review checklist](docs/dashboard-review-checklist.md) for quality assurance.
 
 See the [naming conventions](docs/naming-conventions.md) for consistent identifiers and artifact names.

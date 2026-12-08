@@ -4,7 +4,7 @@
 
 ## 1. Finalidade e escopo
 
-Este guia complementa as [diretrizes de engenharia de dashboards](dashboard-design-guidelines.pt-BR.md) e amplia a seleção de painéis introduzida no [LAB 01](../labs/01-grafana-dashboard-design-fundamentals/README.md). O objetivo é selecionar visualizações conforme a pergunta, a estrutura dos dados e o público-alvo. Os nomes de visualizações do Grafana permanecem em inglês para facilitar sua localização na interface.
+Este guia complementa as [diretrizes de engenharia de dashboards](dashboard-design-guidelines.pt-BR.md) e amplia a seleção de painéis introduzida no [LAB 01](../labs/01-grafana-dashboard-design-fundamentals/README.pt-BR.md). O objetivo é selecionar visualizações conforme a pergunta, a estrutura dos dados e o público-alvo. Os nomes de visualizações do Grafana permanecem em inglês para facilitar sua localização na interface.
 
 As recomendações abrangem exercícios existentes e futuros. Verifique a versão do Grafana, as capacidades da fonte de dados e os formatos de entrada suportados antes de aplicar cada visualização. Os exemplos deste guia não comprovam sua implementação ou validação nos laboratórios.
 

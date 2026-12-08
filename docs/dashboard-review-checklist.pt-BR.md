@@ -112,7 +112,7 @@ Mantenha as evidências sanitizadas vinculadas aos IDs das verificações e à r
 - [Convenções de nomenclatura](naming-conventions.pt-BR.md)
 - [Diretrizes de engenharia de dashboards](dashboard-design-guidelines.pt-BR.md)
 - [Arquitetura do repositório](repository-architecture.pt-BR.md)
-- [LAB 01 — Fundamentos de design de dashboards Grafana](../labs/01-grafana-dashboard-design-fundamentals/README.md)
+- [LAB 01 — Fundamentos de design de dashboards Grafana](../labs/01-grafana-dashboard-design-fundamentals/README.pt-BR.md)
 - [LAB 02 — Dashboard de infraestrutura Linux](../labs/02-linux-infrastructure-dashboard/README.md)
 - [LAB 02 — Referência PromQL](../labs/02-linux-infrastructure-dashboard/queries/promql.md)
 - [Roadmap do projeto](../roadmap.pt-BR.md)
