@@ -137,6 +137,7 @@ Apply the relevant criteria of the [dashboard review checklist](dashboard-review
 
 ## 10. Related documentation
 
+- [Executive summary template](../templates/executive-summary-template.md)
 - [Repository architecture](repository-architecture.md)
 - [Dashboard design guidelines](dashboard-design-guidelines.md)
 - [Visualization selection guide](visualization-selection-guide.md)

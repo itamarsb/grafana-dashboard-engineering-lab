@@ -221,6 +221,7 @@ Full validation requires all agreed mandatory requirements to be satisfied and a
 
 ## 11. Related documentation
 
+- [Executive summary template](executive-summary-template.md)
 - [Dashboard review checklist](../docs/dashboard-review-checklist.md)
 - [Dashboard requirements template](dashboard-requirements-template.md)
 - [Laboratory README template](lab-readme-template.md)

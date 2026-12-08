@@ -24,6 +24,8 @@ Use the [dashboard requirements template](templates/dashboard-requirements-templ
 
 Use the [dashboard review template](templates/dashboard-review-template.md) to record outcomes, evidence, and corrective actions.
 
+Use the [executive summary template](templates/executive-summary-template.md) to communicate evidence-supported indicators, risks, and decisions.
+
 ---
 
 ## Repository structure
@@ -60,7 +62,8 @@ grafana-dashboard-engineering-lab/
 │   ├── dashboard-requirements-template.pt-BR.md
 │   ├── dashboard-review-template.md
 │   ├── dashboard-review-template.pt-BR.md
-│   └── executive-summary-template.md
+│   ├── executive-summary-template.md
+│   └── executive-summary-template.pt-BR.md
 │
 ├── shared/
 │   ├── provisioning/

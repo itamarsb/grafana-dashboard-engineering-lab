@@ -221,6 +221,7 @@ A validação integral exige que todos os requisitos obrigatórios acordados sej
 
 ## 11. Documentação relacionada
 
+- [Template de resumo executivo](executive-summary-template.pt-BR.md)
 - [Checklist de revisão de dashboards](../docs/dashboard-review-checklist.pt-BR.md)
 - [Template de requisitos de dashboards](dashboard-requirements-template.pt-BR.md)
 - [Template de README dos laboratórios](lab-readme-template.pt-BR.md)

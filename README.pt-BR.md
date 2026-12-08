@@ -22,6 +22,8 @@ Utilize o [template de requisitos de dashboards](templates/dashboard-requirement
 
 Utilize o [template de revisão de dashboards](templates/dashboard-review-template.pt-BR.md) para registrar resultados, evidências e ações corretivas.
 
+Utilize o [template de resumo executivo](templates/executive-summary-template.pt-BR.md) para comunicar indicadores, riscos e decisões sustentados por evidências.
+
 ---
 
 ## Estrutura do repositório
@@ -58,7 +60,8 @@ grafana-dashboard-engineering-lab/
 │   ├── dashboard-requirements-template.pt-BR.md
 │   ├── dashboard-review-template.md
 │   ├── dashboard-review-template.pt-BR.md
-│   └── executive-summary-template.md
+│   ├── executive-summary-template.md
+│   └── executive-summary-template.pt-BR.md
 │
 ├── shared/
 │   ├── provisioning/

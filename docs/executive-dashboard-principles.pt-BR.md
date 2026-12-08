@@ -137,6 +137,7 @@ Aplique os critérios pertinentes do [checklist de revisão de dashboards](dashb
 
 ## 10. Documentação relacionada
 
+- [Template de resumo executivo](../templates/executive-summary-template.pt-BR.md)
 - [Arquitetura do repositório](repository-architecture.pt-BR.md)
 - [Diretrizes de engenharia de dashboards](dashboard-design-guidelines.pt-BR.md)
 - [Guia de seleção de visualizações](visualization-selection-guide.pt-BR.md)
