@@ -1,5 +1,7 @@
 # PromQL Queries — Linux Infrastructure Dashboard
 
+**Language:** **English (US)** | [Português (Brasil)](promql.pt-BR.md)
+
 This document contains the PromQL queries used throughout the  
 **LAB 02 — Linux Infrastructure Dashboard**.
 

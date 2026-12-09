@@ -62,7 +62,7 @@ Verifique o significado e a origem de cada métrica antes de projetar o painel. 
 
 Para a latência em percentis, identifique o percentil e a janela de observação; não calcule a média de percentis de grupos distintos como se fossem aditivos.
 
-Consulte a [referência PromQL do LAB 02](../labs/02-linux-infrastructure-dashboard/queries/promql.md) para exemplos de consultas de infraestrutura Linux.
+Consulte a [referência PromQL do LAB 02](../labs/02-linux-infrastructure-dashboard/queries/promql.pt-BR.md) para exemplos de consultas de infraestrutura Linux.
 
 ## 6. Limiares, cores e acessibilidade
 

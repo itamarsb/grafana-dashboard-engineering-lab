@@ -65,7 +65,7 @@ Utilize Geomap somente com localização válida e granularidade geográfica per
 
 ## 5. Exemplos de aplicação no LAB 02
 
-As sugestões abaixo utilizam consultas da [referência PromQL do LAB 02](../labs/02-linux-infrastructure-dashboard/queries/promql.md). São propostas de design, não evidências de painéis já construídos.
+As sugestões abaixo utilizam consultas da [referência PromQL do LAB 02](../labs/02-linux-infrastructure-dashboard/queries/promql.pt-BR.md). São propostas de design, não evidências de painéis já construídos.
 
 | Pergunta ou indicador | Visualização sugerida | Consulta de referência | Consideração |
 |---|---|---|---|

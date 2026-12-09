@@ -1266,6 +1266,8 @@ Quando essa etapa estiver concluída, o laboratório terá um fluxo funcional de
 
 ## Navegação no repositório
 
+[Referência de consultas PromQL](queries/promql.pt-BR.md)
+
 [← Voltar ao repositório](../../README.pt-BR.md)
 
 [← LAB 01 — Fundamentos de design de dashboards Grafana](../01-grafana-dashboard-design-fundamentals/README.pt-BR.md)

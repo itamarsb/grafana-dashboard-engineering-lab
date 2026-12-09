@@ -104,7 +104,8 @@ grafana-dashboard-engineering-lab/
 |       │   └── prometheus.yml
 |       │
 |       └── queries/
-|           └── promql.md
+|           ├── promql.md
+|           └── promql.pt-BR.md
 │
 └── .github/
     ├── ISSUE_TEMPLATE/

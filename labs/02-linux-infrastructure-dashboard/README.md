@@ -1266,6 +1266,8 @@ Once this stage is complete, the laboratory will have a functioning metrics coll
 
 ## Repository Navigation
 
+[PromQL query reference](queries/promql.md)
+
 [← Back to Repository](../../README.md)
 
 [← LAB 01 — Grafana Dashboard Design Fundamentals](../01-grafana-dashboard-design-fundamentals/README.md)

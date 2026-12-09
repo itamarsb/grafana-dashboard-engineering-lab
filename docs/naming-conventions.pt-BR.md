@@ -75,7 +75,7 @@ Para novas métricas personalizadas do Prometheus, prefira um prefixo de domíni
 - Preserve os nomes e valores reais dos labels nas consultas. Não traduza `job`, `environment`, `hostname`, `node-exporter` ou `lab` apenas para localizar a documentação.
 - Preserve o esquema original dos dados de SQL, APIs e OpenTelemetry. Aplique as convenções de nomenclatura específicas da fonte pertinente, em vez de impor as regras do Prometheus a todas as tecnologias.
 
-A [configuração do LAB 02](../labs/02-linux-infrastructure-dashboard/prometheus/prometheus.yml) define o job `node-exporter` e os labels `environment="lab"` e `hostname="linux-lab-01"`. A [referência PromQL](../labs/02-linux-infrastructure-dashboard/queries/promql.md) inclui este seletor existente:
+A [configuração do LAB 02](../labs/02-linux-infrastructure-dashboard/prometheus/prometheus.yml) define o job `node-exporter` e os labels `environment="lab"` e `hostname="linux-lab-01"`. A [referência PromQL](../labs/02-linux-infrastructure-dashboard/queries/promql.pt-BR.md) inclui este seletor existente:
 
 ```promql
 up{job="node-exporter"}
