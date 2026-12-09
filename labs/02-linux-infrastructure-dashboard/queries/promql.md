@@ -5,7 +5,10 @@
 This document contains the PromQL queries used throughout the  
 **LAB 02 — Linux Infrastructure Dashboard**.
 
-The intended pipeline collects Linux metrics using **Prometheus Node Exporter**, stores them in **Prometheus**, queries them using **PromQL**, and visualizes them in **Grafana**. This reference contains proposed queries, not a record of their execution. Percentage expressions with potentially zero denominators filter out nonpositive denominators; missing results are not equivalent to zero.
+The intended pipeline collects Linux metrics using **Prometheus Node Exporter**, stores them in **Prometheus**, queries
+them using **PromQL**, and visualizes them in **Grafana**. This reference contains proposed queries, not a record of
+their execution. Percentage expressions with potentially zero denominators filter out nonpositive denominators; missing
+results are not equivalent to zero.
 
 ---
 
@@ -32,7 +35,7 @@ Linux Infrastructure Dashboard
 
 ---
 
-# 1. Node Exporter Availability
+## 1. Node Exporter Availability
 
 Checks whether Prometheus is successfully scraping the Node Exporter target.
 
@@ -53,11 +56,12 @@ Recommended Grafana visualization:
 Stat
 ```
 
-This query indicates scrape success, not end-user service availability. An absent series is distinct from a value of zero.
+This query indicates scrape success, not end-user service availability. An absent series is distinct from a value of
+zero.
 
 ---
 
-# 2. Node Exporter Availability by Environment
+## 2. Node Exporter Availability by Environment
 
 If the Prometheus configuration includes a custom label such as:
 
@@ -87,7 +91,7 @@ production
 
 ---
 
-# 3. Node Exporter Availability by Hostname
+## 3. Node Exporter Availability by Hostname
 
 If the Prometheus configuration includes:
 
@@ -108,7 +112,7 @@ This approach becomes particularly useful when multiple Linux hosts are added to
 
 ---
 
-# 4. System Uptime
+## 4. System Uptime
 
 Returns the amount of time the Linux host has been running since the last boot.
 
@@ -134,7 +138,7 @@ Grafana can automatically convert the value to days, hours, minutes, and seconds
 
 ---
 
-# 5. System Boot Time
+## 5. System Boot Time
 
 Returns the Unix timestamp corresponding to the last system boot.
 
@@ -152,7 +156,7 @@ to calculate system uptime.
 
 ---
 
-# 6. Number of Logical CPU Cores
+## 6. Number of Logical CPU Cores
 
 Returns the number of logical processors detected on each Linux host.
 
@@ -193,7 +197,7 @@ This may indicate processes waiting for CPU or other system resources.
 
 ---
 
-# 7. CPU Usage Percentage
+## 7. CPU Usage Percentage
 
 Calculates the overall CPU utilization percentage.
 
@@ -245,11 +249,12 @@ Warning  70% - 85%
 Critical > 85%
 ```
 
-These thresholds are examples for laboratory visualization purposes and should not automatically be interpreted as production alert thresholds.
+These thresholds are examples for laboratory visualization purposes and should not automatically be interpreted as
+production alert thresholds.
 
 ---
 
-# 8. CPU Usage by Hostname
+## 8. CPU Usage by Hostname
 
 If the custom `hostname` label is configured:
 
@@ -270,9 +275,10 @@ This produces a more human-readable grouping than using the raw Prometheus `inst
 
 ---
 
-# 9. CPU Usage by Mode
+## 9. CPU Usage by Mode
 
-Displays CPU activity by non-idle Linux CPU mode, averaged across logical CPUs of each instance and expressed as a percentage. Do not sum the per-CPU percentages if the panel is intended to use a 0–100% scale.
+Displays CPU activity by non-idle Linux CPU mode, averaged across logical CPUs of each instance and expressed as a
+percentage. Do not sum the per-CPU percentages if the panel is intended to use a 0–100% scale.
 
 ```promql
 avg by (instance, mode) (
@@ -314,7 +320,7 @@ This query helps distinguish whether CPU usage is being generated mainly by:
 
 ---
 
-# 10. CPU User Time
+## 10. CPU User Time
 
 Measures the average percentage of CPU time spent in user mode across logical CPUs.
 
@@ -343,7 +349,7 @@ Percent (0-100)
 
 ---
 
-# 11. CPU System Time
+## 11. CPU System Time
 
 Measures the average percentage of CPU time spent in system mode across logical CPUs.
 
@@ -366,7 +372,7 @@ Time series
 
 ---
 
-# 12. CPU I/O Wait
+## 12. CPU I/O Wait
 
 Measures the percentage of CPU time spent waiting for I/O operations.
 
@@ -402,9 +408,10 @@ A sustained increase in I/O wait may indicate:
 
 ---
 
-# 13. CPU Steal Time
+## 13. CPU Steal Time
 
-Measures the average percentage of CPU time involuntarily spent waiting for a virtual CPU while the hypervisor services other work.
+Measures the average percentage of CPU time involuntarily spent waiting for a virtual CPU while the hypervisor services
+other work.
 
 ```promql
 avg by (instance) (
@@ -427,7 +434,7 @@ Time series
 
 ---
 
-# 14. Load Average — 1 Minute
+## 14. Load Average — 1 Minute
 
 Returns the Linux load average calculated over approximately one minute.
 
@@ -443,7 +450,7 @@ Time series
 
 ---
 
-# 15. Load Average — 5 Minutes
+## 15. Load Average — 5 Minutes
 
 ```promql
 node_load5{job="node-exporter"}
@@ -457,7 +464,7 @@ Time series
 
 ---
 
-# 16. Load Average — 15 Minutes
+## 16. Load Average — 15 Minutes
 
 ```promql
 node_load15{job="node-exporter"}
@@ -478,7 +485,7 @@ The three load-average metrics can be shown together to understand whether syste
 
 ---
 
-# 17. Total Memory
+## 17. Total Memory
 
 Returns the total amount of physical RAM detected by Linux.
 
@@ -500,7 +507,7 @@ bytes (IEC)
 
 ---
 
-# 18. Available Memory
+## 18. Available Memory
 
 Returns the amount of memory available to applications.
 
@@ -522,7 +529,7 @@ bytes (IEC)
 
 ---
 
-# 19. Used Memory
+## 19. Used Memory
 
 Calculates approximate memory currently in use.
 
@@ -546,7 +553,7 @@ Time series
 
 ---
 
-# 20. Memory Usage Percentage
+## 20. Memory Usage Percentage
 
 Calculates RAM utilization as a percentage.
 
@@ -585,7 +592,7 @@ Critical > 85%
 
 ---
 
-# 21. Memory Cache
+## 21. Memory Cache
 
 Returns memory used for filesystem cache.
 
@@ -601,7 +608,7 @@ Time series
 
 ---
 
-# 22. Memory Buffers
+## 22. Memory Buffers
 
 Returns memory allocated to kernel buffers.
 
@@ -617,7 +624,7 @@ Time series
 
 ---
 
-# 23. Total Swap
+## 23. Total Swap
 
 Returns the total configured swap capacity.
 
@@ -633,7 +640,7 @@ Stat
 
 ---
 
-# 24. Free Swap
+## 24. Free Swap
 
 ```promql
 node_memory_SwapFree_bytes{job="node-exporter"}
@@ -647,7 +654,7 @@ Stat
 
 ---
 
-# 25. Used Swap
+## 25. Used Swap
 
 ```promql
 node_memory_SwapTotal_bytes{job="node-exporter"}
@@ -669,7 +676,7 @@ Time series
 
 ---
 
-# 26. Swap Usage Percentage
+## 26. Swap Usage Percentage
 
 ```promql
 (
@@ -696,11 +703,12 @@ Gauge
 > If the monitored Linux host does not have swap configured,
 > `node_memory_SwapTotal_bytes` may be zero.
 >
-> The denominator filter excludes series with zero swap capacity. Treat the absence of a result as not applicable or unavailable, not as 0% usage.
+> The denominator filter excludes series with zero swap capacity. Treat the absence of a result as not applicable or
+> unavailable, not as 0% usage.
 
 ---
 
-# 27. Filesystem Total Capacity
+## 27. Filesystem Total Capacity
 
 Returns total capacity for mounted filesystems while excluding common temporary or container filesystems.
 
@@ -725,7 +733,7 @@ bytes (IEC)
 
 ---
 
-# 28. Filesystem Available Space
+## 28. Filesystem Available Space
 
 ```promql
 node_filesystem_avail_bytes{
@@ -742,7 +750,7 @@ Table
 
 ---
 
-# 29. Filesystem Used Space
+## 29. Filesystem Used Space
 
 ```promql
 node_filesystem_size_bytes{
@@ -764,7 +772,7 @@ Table
 
 ---
 
-# 30. Filesystem Usage Percentage
+## 30. Filesystem Usage Percentage
 
 Calculates filesystem utilization.
 
@@ -815,7 +823,7 @@ Critical > 85%
 
 ---
 
-# 31. Root Filesystem Usage
+## 31. Root Filesystem Usage
 
 Displays utilization specifically for the Linux root filesystem.
 
@@ -850,7 +858,7 @@ This can provide a useful high-level storage indicator.
 
 ---
 
-# 32. Filesystem Inodes Usage Percentage
+## 32. Filesystem Inodes Usage Percentage
 
 Storage exhaustion can occur because of disk capacity or because all available inodes have been consumed.
 
@@ -881,7 +889,7 @@ Bar gauge
 
 ---
 
-# 33. Disk Read Throughput
+## 33. Disk Read Throughput
 
 Measures bytes read from storage devices per second.
 
@@ -908,7 +916,7 @@ bytes/sec
 
 ---
 
-# 34. Disk Write Throughput
+## 34. Disk Write Throughput
 
 Measures bytes written to storage devices per second.
 
@@ -935,7 +943,7 @@ bytes/sec
 
 ---
 
-# 35. Disk Read Operations per Second
+## 35. Disk Read Operations per Second
 
 ```promql
 rate(
@@ -960,7 +968,7 @@ operations/sec
 
 ---
 
-# 36. Disk Write Operations per Second
+## 36. Disk Write Operations per Second
 
 ```promql
 rate(
@@ -985,7 +993,7 @@ operations/sec
 
 ---
 
-# 37. Disk I/O Utilization
+## 37. Disk I/O Utilization
 
 Measures the percentage of time a block device spends performing I/O operations.
 
@@ -1022,9 +1030,10 @@ Interpretation depends on:
 
 ---
 
-# 38. Disk Read Time
+## 38. Disk Read Time
 
-Measures the per-second rate of accumulated read time (seconds of read time per second). Concurrent operations can make this value exceed one; it is neither elapsed read latency nor a percentage of device busy time.
+Measures the per-second rate of accumulated read time (seconds of read time per second). Concurrent operations can make
+this value exceed one; it is neither elapsed read latency nor a percentage of device busy time.
 
 ```promql
 rate(
@@ -1043,9 +1052,10 @@ Time series
 
 ---
 
-# 39. Disk Write Time
+## 39. Disk Write Time
 
-Measures the per-second rate of accumulated write time (seconds of write time per second). Concurrent operations can make this value exceed one; it is neither elapsed write latency nor a percentage of device busy time.
+Measures the per-second rate of accumulated write time (seconds of write time per second). Concurrent operations can
+make this value exceed one; it is neither elapsed write latency nor a percentage of device busy time.
 
 ```promql
 rate(
@@ -1064,7 +1074,7 @@ Time series
 
 ---
 
-# 40. Network Receive Throughput
+## 40. Network Receive Throughput
 
 Measures incoming network traffic in bytes per second.
 
@@ -1091,7 +1101,7 @@ bytes/sec
 
 ---
 
-# 41. Network Transmit Throughput
+## 41. Network Transmit Throughput
 
 Measures outgoing network traffic in bytes per second.
 
@@ -1118,7 +1128,7 @@ bytes/sec
 
 ---
 
-# 42. Network Receive Traffic — Bits per Second
+## 42. Network Receive Traffic — Bits per Second
 
 Network bandwidth is commonly represented in bits per second.
 
@@ -1145,7 +1155,7 @@ bits/sec
 
 ---
 
-# 43. Network Transmit Traffic — Bits per Second
+## 43. Network Transmit Traffic — Bits per Second
 
 ```promql
 rate(
@@ -1170,9 +1180,10 @@ bits/sec
 
 ---
 
-# 44. Total Network Receive Traffic
+## 44. Total Network Receive Traffic
 
-Aggregates incoming bytes per second across non-loopback interfaces of each instance. Virtual and physical interfaces can represent the same traffic at different layers; select the relevant interfaces before interpreting a host total.
+Aggregates incoming bytes per second across non-loopback interfaces of each instance. Virtual and physical interfaces
+can represent the same traffic at different layers; select the relevant interfaces before interpreting a host total.
 
 ```promql
 sum by (instance) (
@@ -1193,9 +1204,10 @@ Time series
 
 ---
 
-# 45. Total Network Transmit Traffic
+## 45. Total Network Transmit Traffic
 
-Aggregates outgoing bytes per second across non-loopback interfaces of each instance; the same interface-selection limitations apply.
+Aggregates outgoing bytes per second across non-loopback interfaces of each instance; the same interface-selection
+limitations apply.
 
 ```promql
 sum by (instance) (
@@ -1216,7 +1228,7 @@ Time series
 
 ---
 
-# 46. Network Receive Errors
+## 46. Network Receive Errors
 
 Measures incoming network errors per second.
 
@@ -1245,7 +1257,7 @@ Persistent errors may justify deeper investigation.
 
 ---
 
-# 47. Network Transmit Errors
+## 47. Network Transmit Errors
 
 ```promql
 rate(
@@ -1264,7 +1276,7 @@ Time series
 
 ---
 
-# 48. Network Receive Dropped Packets
+## 48. Network Receive Dropped Packets
 
 ```promql
 rate(
@@ -1283,7 +1295,7 @@ Time series
 
 ---
 
-# 49. Network Transmit Dropped Packets
+## 49. Network Transmit Dropped Packets
 
 ```promql
 rate(
@@ -1302,7 +1314,7 @@ Time series
 
 ---
 
-# 50. Network Receive Packets per Second
+## 50. Network Receive Packets per Second
 
 ```promql
 rate(
@@ -1327,7 +1339,7 @@ packets/sec
 
 ---
 
-# 51. Network Transmit Packets per Second
+## 51. Network Transmit Packets per Second
 
 ```promql
 rate(
@@ -1352,7 +1364,7 @@ packets/sec
 
 ---
 
-# 52. Running Processes
+## 52. Running Processes
 
 Returns the number of processes currently running or runnable.
 
@@ -1374,7 +1386,7 @@ Time series
 
 ---
 
-# 53. Blocked Processes
+## 53. Blocked Processes
 
 Returns the number of processes blocked while waiting for I/O.
 
@@ -1397,7 +1409,7 @@ A sustained increase may indicate:
 
 ---
 
-# 54. CPU Context Switches
+## 54. CPU Context Switches
 
 Measures the rate of Linux context switches.
 
@@ -1424,9 +1436,10 @@ Context switches are normal, but large changes may help identify:
 
 ---
 
-# 55. System Interrupts
+## 55. System Interrupts
 
-Measures the rate of interrupts reported by the Linux intr counter; software interrupt (softirq) statistics are separate.
+Measures the rate of interrupts reported by the Linux intr counter; software interrupt (softirq) statistics are
+separate.
 
 ```promql
 rate(
@@ -1444,7 +1457,7 @@ Time series
 
 ---
 
-# 56. Allocated File Descriptors
+## 56. Allocated File Descriptors
 
 Returns the number of file descriptors currently allocated.
 
@@ -1460,7 +1473,7 @@ Stat
 
 ---
 
-# 57. Maximum File Descriptors
+## 57. Maximum File Descriptors
 
 Returns the configured maximum number of file descriptors.
 
@@ -1476,7 +1489,7 @@ Stat
 
 ---
 
-# 58. File Descriptor Usage Percentage
+## 58. File Descriptor Usage Percentage
 
 ```promql
 (
@@ -1502,7 +1515,7 @@ Percent (0-100)
 
 ---
 
-# 59. System Entropy
+## 59. System Entropy
 
 Returns the number of entropy bits currently available to the Linux kernel.
 
@@ -1516,7 +1529,7 @@ Very low entropy may affect workloads that depend heavily on secure random numbe
 
 ---
 
-# 60. Operating System Information
+## 60. Operating System Information
 
 Node Exporter exposes Linux operating system and kernel information using:
 
@@ -1549,7 +1562,7 @@ Table
 
 ---
 
-# 61. Kernel Version
+## 61. Kernel Version
 
 Kernel information is available through the `release` label of:
 
@@ -1577,7 +1590,7 @@ Stat
 
 ---
 
-# 62. Node Exporter Version
+## 62. Node Exporter Version
 
 Returns information about the installed Node Exporter build.
 
@@ -1602,7 +1615,7 @@ Table
 
 ---
 
-# 63. Prometheus Scrape Duration
+## 63. Prometheus Scrape Duration
 
 Measures how long Prometheus takes to scrape the Node Exporter endpoint.
 
@@ -1624,7 +1637,7 @@ An increasing value may indicate:
 
 ---
 
-# 64. Prometheus Samples Scraped
+## 64. Prometheus Samples Scraped
 
 Returns the number of metric samples collected during each scrape.
 
@@ -1642,7 +1655,7 @@ This metric can help validate that Node Exporter is exposing a realistic set of 
 
 ---
 
-# 65. Prometheus Scrape Success
+## 65. Prometheus Scrape Success
 
 The simplest health check remains:
 
@@ -1654,13 +1667,13 @@ Prometheus automatically generates the `up` metric for every configured target.
 
 ---
 
-# PromQL Functions Used in This Laboratory
+## PromQL Functions Used in This Laboratory
 
 The queries above introduce several fundamental PromQL concepts.
 
 ---
 
-## `rate()`
+### `rate()`
 
 Example:
 
@@ -1690,7 +1703,7 @@ means that Prometheus should use samples collected during the previous five minu
 
 ---
 
-## `avg`
+### `avg`
 
 Example:
 
@@ -1708,7 +1721,7 @@ avg(
 
 ---
 
-## `sum`
+### `sum`
 
 Example:
 
@@ -1724,7 +1737,7 @@ sum(
 
 ---
 
-## `count`
+### `count`
 
 Example:
 
@@ -1742,7 +1755,7 @@ It can be useful for determining the number of logical CPU cores.
 
 ---
 
-## `by()`
+### `by()`
 
 Example:
 
@@ -1770,13 +1783,13 @@ mountpoint
 
 ---
 
-# Prometheus Metric Types
+## Prometheus Metric Types
 
 Understanding metric types is important when writing PromQL.
 
 ---
 
-## Counter
+### Counter
 
 A counter normally increases continuously until a process or machine restarts.
 
@@ -1802,7 +1815,7 @@ increase()
 
 ---
 
-## Gauge
+### Gauge
 
 A gauge can increase or decrease.
 
@@ -1819,7 +1832,7 @@ Gauges are usually queried directly or used in mathematical expressions.
 
 ---
 
-# Why Use a Five-Minute Window?
+## Why Use a Five-Minute Window?
 
 Most counter-based queries in this laboratory initially use:
 
@@ -1860,9 +1873,10 @@ produces smoother graphs but reacts more slowly to infrastructure changes.
 
 ---
 
-# Grafana `$__rate_interval`
+## Grafana `$__rate_interval`
 
-When the dashboard is integrated more deeply with Grafana, fixed rate intervals can be replaced by Grafana's dynamic variable:
+When the dashboard is integrated more deeply with Grafana, fixed rate intervals can be replaced by Grafana's dynamic
+variable:
 
 ```text
 $__rate_interval
@@ -1901,7 +1915,7 @@ Last 7 days
 
 ---
 
-# Future Grafana `$instance` Variable
+## Future Grafana `$instance` Variable
 
 A later version of the dashboard may introduce a Grafana variable named:
 
@@ -1929,7 +1943,7 @@ This allows users to select which Linux host should be displayed.
 
 ---
 
-# Future Grafana `$hostname` Variable
+## Future Grafana `$hostname` Variable
 
 Because this laboratory uses a custom Prometheus label called:
 
@@ -1963,11 +1977,14 @@ This creates a more human-readable host selector than raw `IP-address:port` valu
 
 ---
 
-# Recommended Initial Dashboard Queries
+## Recommended Initial Dashboard Queries
 
 Not every query documented in this file needs to be used immediately.
 
-The first operational version of the Linux Infrastructure Dashboard can focus on the most important infrastructure indicators. The table lists source metrics or metric families, not always executable panel queries. Use the corresponding numbered query for rates, percentages, and aggregations; wildcard names are descriptive, not literal PromQL selectors.
+The first operational version of the Linux Infrastructure Dashboard can focus on the most important infrastructure
+indicators. The table lists source metrics or metric families, not always executable panel queries. Use the
+corresponding numbered query for rates, percentages, and aggregations; wildcard names are descriptive, not literal
+PromQL selectors.
 
 | Dashboard Panel | Query / Metric |
 |---|---|
@@ -1991,13 +2008,13 @@ The first operational version of the Linux Infrastructure Dashboard can focus on
 
 ---
 
-# Suggested Dashboard Sections
+## Suggested Dashboard Sections
 
 The queries documented here can later be organized into Grafana dashboard sections.
 
 ---
 
-## System Overview
+### System Overview
 
 Possible panels:
 
@@ -2011,7 +2028,7 @@ CPU Cores
 
 ---
 
-## CPU
+### CPU
 
 Possible panels:
 
@@ -2025,7 +2042,7 @@ Load Average
 
 ---
 
-## Memory
+### Memory
 
 Possible panels:
 
@@ -2038,7 +2055,7 @@ Swap Usage
 
 ---
 
-## Storage
+### Storage
 
 Possible panels:
 
@@ -2053,7 +2070,7 @@ Disk I/O Utilization
 
 ---
 
-## Network
+### Network
 
 Possible panels:
 
@@ -2069,7 +2086,7 @@ Dropped Packets
 
 ---
 
-## Processes and System
+### Processes and System
 
 Possible panels:
 
@@ -2083,7 +2100,7 @@ File Descriptor Usage
 
 ---
 
-# Query Validation
+## Query Validation
 
 Before using a query in Grafana, it can be tested directly in the Prometheus web interface.
 
@@ -2139,7 +2156,7 @@ If these metrics return valid values, Node Exporter and Prometheus are communica
 
 ---
 
-# Query Troubleshooting
+## Query Troubleshooting
 
 If:
 
@@ -2178,7 +2195,7 @@ node-exporter
 
 ---
 
-# Metric Discovery
+## Metric Discovery
 
 Node Exporter exposes raw metrics through:
 
@@ -2204,7 +2221,7 @@ Prometheus stores these metrics as time series and makes them queryable using Pr
 
 ---
 
-# LAB 02 Query Philosophy
+## LAB 02 Query Philosophy
 
 The purpose of this file is not only to store copy-and-paste queries.
 
@@ -2272,7 +2289,7 @@ This approach makes the dashboard easier to:
 
 ---
 
-# Future Improvements
+## Future Improvements
 
 Later stages of LAB 02 may introduce:
 
@@ -2295,7 +2312,7 @@ Later stages of LAB 02 may introduce:
 
 ---
 
-# Future Recording Rule Example
+## Future Recording Rule Example
 
 A later Prometheus configuration could pre-calculate CPU utilization.
 
@@ -2327,7 +2344,7 @@ Recording rules should be introduced only after the fundamental PromQL concepts 
 
 ---
 
-# Future Alert Example
+## Future Alert Example
 
 Node Exporter availability could eventually be monitored using:
 
@@ -2335,7 +2352,8 @@ Node Exporter availability could eventually be monitored using:
 up{job="node-exporter"} == 0
 ```
 
-A future alert rule could detect scrape failures for configured Node Exporter targets. This alone does not identify the cause or prove that the host is unavailable; missing targets require separate detection.
+A future alert rule could detect scrape failures for configured Node Exporter targets. This alone does not identify the
+cause or prove that the host is unavailable; missing targets require separate detection.
 
 Other possible alert conditions include:
 
@@ -2352,9 +2370,10 @@ These conditions should be treated separately from the initial dashboard constru
 
 ---
 
-# References
+## References
 
-The official documentation should be treated as the authoritative source for Prometheus, PromQL, Node Exporter, and Grafana behavior.
+The official documentation should be treated as the authoritative source for Prometheus, PromQL, Node Exporter, and
+Grafana behavior.
 
 Recommended references:
 
@@ -2367,7 +2386,7 @@ Recommended references:
 
 ---
 
-# LAB 02 — Linux Infrastructure Dashboard
+## LAB 02 — Linux Infrastructure Dashboard
 
 Monitoring stack:
 
@@ -2385,4 +2404,5 @@ Grafana
 
 Repository objective:
 
-> Build a reproducible Linux infrastructure monitoring dashboard while documenting not only the visualizations, but also the metrics, queries, monitoring architecture, and reasoning behind each panel.
+> Build a reproducible Linux infrastructure monitoring dashboard while documenting not only the visualizations, but also
+> the metrics, queries, monitoring architecture, and reasoning behind each panel.

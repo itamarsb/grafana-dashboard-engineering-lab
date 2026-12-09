@@ -1,23 +1,29 @@
 name: Markdown Lint
 
 on:
+  workflow_dispatch:
   push:
     branches:
       - main
     paths:
       - "**/*.md"
-
+      - ".markdownlint.yaml"
+      - ".github/workflows/markdown-lint.yml"
   pull_request:
     branches:
       - main
     paths:
       - "**/*.md"
+      - ".markdownlint.yaml"
+      - ".github/workflows/markdown-lint.yml"
+
+permissions:
+  contents: read
 
 jobs:
   markdown-lint:
     name: Validate Markdown
     runs-on: ubuntu-latest
-
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4

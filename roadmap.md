@@ -4,15 +4,18 @@
 
 ## Implementation status
 
-The roadmap defines the intended learning path, not a completion report. Statuses below describe version-controlled artifacts, not a new runtime test.
+The roadmap defines the intended learning path, not a completion report. Statuses below describe version-controlled
+artifacts, not a new runtime test.
 
 | Laboratory | Status | Evidence and limitations |
 |---|---|---|
 | LAB 01 | `IMPLEMENTED` | Compose, provisioning, two dashboard JSON exports, and 21 screenshots are versioned; full runtime validation is not established by this review. |
-| LAB 02 | `IN_PROGRESS` | Stage 1 instructions, Prometheus configuration, and PromQL reference exist; validation checklist and screenshot evidence are pending; dashboard JSON is empty. |
+| LAB 02 | `IN_PROGRESS` | Stage 1 instructions, Prometheus configuration, and PromQL reference exist; validation checklist and screenshot evidence are pending; reserved dashboard directory; no importable JSON. |
 | LAB 03–35 | `PLANNED` | No laboratory directories or implementation artifacts are present in this repository. |
 
-See [LAB 01](labs/01-grafana-dashboard-design-fundamentals/README.md) and [LAB 02](labs/02-linux-infrastructure-dashboard/README.md) for the detailed scope. Repository-wide CI workflows are present, but they do not establish completion of LAB 26.
+See [LAB 01](labs/01-grafana-dashboard-design-fundamentals/README.md) and
+[LAB 02](labs/02-linux-infrastructure-dashboard/README.md) for the detailed scope. Repository-wide CI workflows are
+present, but they do not establish completion of LAB 26.
 
 ## Phase 1 — Dashboard Engineering Fundamentals
 
@@ -27,7 +30,6 @@ See [LAB 01](labs/01-grafana-dashboard-design-fundamentals/README.md) and [LAB 0
 - common errors;
 - operational vs. executive dashboards.
 
-
 ### LAB 02 — Linux Infrastructure Dashboard
 
 - Node Exporter;
@@ -38,7 +40,6 @@ See [LAB 01](labs/01-grafana-dashboard-design-fundamentals/README.md) and [LAB 0
 - network;
 - availability;
 - capacity.
-
 
 ### LAB 03 — Executive Infrastructure Dashboard
 
@@ -51,9 +52,7 @@ Using the same data from LAB 02, but transformed into:
 - key exceptions;
 - executive summary.
 
-
 ---
-
 
 ## Phase 2 — Networks, devices, and infrastructure
 
@@ -67,7 +66,6 @@ Using the same data from LAB 02, but transformed into:
 - latency;
 - capacity.
 
-
 ### LAB 05 — Smart PDU and Energy Dashboard
 
 - consumption;
@@ -79,7 +77,6 @@ Using the same data from LAB 02, but transformed into:
 - estimated cost;
 - available capacity.
 
-
 ### LAB 06 — Infrastructure Comparison Dashboard
 
 Comparison between two environments:
@@ -89,9 +86,7 @@ Comparison between two environments:
 - centralized vs. distributed architecture;
 - before vs. after.
 
-
 ---
-
 
 ## Phase 3 — APIs and applications
 
@@ -104,7 +99,6 @@ Comparison between two environments:
 - handling missing data;
 - external indicators.
 
-
 ### LAB 08 — FastAPI Application Dashboard
 
 - requests;
@@ -114,14 +108,12 @@ Comparison between two environments:
 - availability;
 - most used endpoints.
 
-
 ### LAB 09 — Custom Prometheus Exporter
 
 - Python exporter;
 - custom metrics;
 - integration with Prometheus;
 - visualization in Grafana.
-
 
 ### LAB 10 — OpenTelemetry Application Dashboard
 
@@ -131,9 +123,7 @@ Comparison between two environments:
 - correlation between signals;
 - technical view and executive view.
 
-
 ---
-
 
 ## Phase 4 — Databases and business indicators
 
@@ -146,7 +136,6 @@ Comparison between two environments:
 - trends;
 - comparisons.
 
-
 ### LAB 12 — MySQL or MariaDB Dashboard
 
 - relational source;
@@ -155,13 +144,11 @@ Comparison between two environments:
 - filters;
 - operational indicators.
 
-
 ### LAB 13 — Microsoft SQL Server Dashboard
 
 - business data;
 - departmental indicators;
 - direct integration.
-
 
 ### LAB 14 — Oracle Dashboard Integration
 
@@ -170,9 +157,7 @@ Comparison between two environments:
 - licensing limitations;
 - API or exporter alternative.
 
-
 ---
-
 
 ## Phase 5 — Full observability
 
@@ -183,7 +168,6 @@ Comparison between two environments:
 - filters;
 - correlation with metrics.
 
-
 ### LAB 16 — Distributed Tracing with Tempo
 
 - traces;
@@ -191,7 +175,6 @@ Comparison between two environments:
 - dependencies;
 - latency;
 - bottleneck identification.
-
 
 ### LAB 17 — Unified Observability Dashboard
 
@@ -201,7 +184,6 @@ Comparison between two environments:
 - OpenTelemetry;
 - Grafana;
 - correlated metrics, logs, and traces.
-
 
 ### LAB 18 — SLI, SLO, and SLA Dashboard
 
@@ -214,9 +196,7 @@ Comparison between two environments:
 - contractual view;
 - executive view.
 
-
 ---
-
 
 ## Phase 6 — Advanced executive dashboards
 
@@ -230,7 +210,6 @@ Comparison between two environments:
 - trends;
 - critical services.
 
-
 ### LAB 20 — Customer-Facing Service Dashboard
 
 - SLA;
@@ -239,7 +218,6 @@ Comparison between two environments:
 - significant incidents;
 - monthly trends;
 - executive summary.
-
 
 ### LAB 21 — Board-Level Technology Dashboard
 
@@ -252,7 +230,6 @@ In this lab, we will take a different approach by building a deliberately simple
 - trend;
 - recommendations.
 
-
 ### LAB 22 — Executive Benchmark Dashboard
 
 - two environments side-by-side;
@@ -263,9 +240,7 @@ In this lab, we will take a different approach by building a deliberately simple
 - security;
 - executive recommendation.
 
-
 ---
-
 
 ## Phase 7 — Dashboard Lifecycle and Automation
 
@@ -278,7 +253,6 @@ In this lab, we will take a different approach by building a deliberately simple
 - change review;
 - rollback.
 
-
 ### LAB 24 — Dashboard Provisioning
 
 - `dashboards.yml` files;
@@ -286,7 +260,6 @@ In this lab, we will take a different approach by building a deliberately simple
 - dashboard provisioning;
 - organization by folders;
 - automatic updates.
-
 
 ### LAB 25 — Grafana Git Sync
 
@@ -296,8 +269,8 @@ In this lab, we will take a different approach by building a deliberately simple
 - history;
 - approval workflow.
 
-Grafana currently offers Observability as Code workflows, file-based provisioning, and Git Sync, enabling you to store dashboards in repositories and utilize version control and pull requests.
-
+Grafana currently offers Observability as Code workflows, file-based provisioning, and Git Sync, enabling you to store
+dashboards in repositories and utilize version control and pull requests.
 
 ### LAB 26 — CI/CD Dashboard
 
@@ -308,7 +281,6 @@ Grafana currently offers Observability as Code workflows, file-based provisionin
 - automated deployment;
 - GitHub Actions.
 
-
 ### LAB 27 — Variables and Reusable Dashboards
 
 - query variables;
@@ -318,7 +290,6 @@ Grafana currently offers Observability as Code workflows, file-based provisionin
 - repeated panels;
 - repeated rows;
 - selection of environment, region, server, and service.
-
 
 ### LAB 28 — Transformations and Multi-Source Dashboards
 
@@ -332,7 +303,6 @@ Grafana currently offers Observability as Code workflows, file-based provisionin
 
 Transformations allow you to combine, reorganize, and calculate results after the data is returned by the sources.
 
-
 ### LAB 29 — Annotations and Operational Context
 
 - deployments;
@@ -342,8 +312,8 @@ Transformations allow you to combine, reorganize, and calculate results after th
 - periods of unavailability;
 - business events.
 
-Annotations allow you to mark events directly on time series, helping to correlate changes and incidents with metric behavior.
-
+Annotations allow you to mark events directly on time series, helping to correlate changes and incidents with metric
+behavior.
 
 ### LAB 30 — Dashboard Navigation and Drill-Down
 
@@ -354,11 +324,10 @@ Annotations allow you to mark events directly on time series, helping to correla
 - links to runbooks;
 - passing time ranges and variables.
 
-Grafana allows you to preserve the time range and variables when navigating between dashboards, which is important for creating an integrated operational experience.
-
+Grafana allows you to preserve the time range and variables when navigating between dashboards, which is important for
+creating an integrated operational experience.
 
 ---
-
 
 ## Phase 8 — Alerting and Operational Response
 
@@ -372,7 +341,6 @@ Grafana allows you to preserve the time range and variables when navigating betw
 - annotations;
 - Normal, Pending and Firing states.
 
-
 ### LAB 32 — Multi-Dimensional Alerting
 
 - server-based alerting;
@@ -381,7 +349,6 @@ Grafana allows you to preserve the time range and variables when navigating betw
 - grouping;
 - deduplication;
 - noise reduction.
-
 
 ### LAB 33 — Alert Dashboard and Incident Overview
 
@@ -393,8 +360,8 @@ Grafana allows you to preserve the time range and variables when navigating betw
 - trend;
 - history.
 
-Grafana Alerting allows you to create rules based on metrics and logs from various sources, organize notifications, and track the operational response.
-
+Grafana Alerting allows you to create rules based on metrics and logs from various sources, organize notifications, and
+track the operational response.
 
 ### LAB 34 — Dashboard Performance Engineering
 
@@ -408,7 +375,6 @@ Grafana Alerting allows you to create rules based on metrics and logs from vario
 - impact of variables;
 - load time.
 
-
 ### LAB 35 — Dashboard Quality Assurance
 
 - visual validation;
@@ -419,20 +385,3 @@ Grafana Alerting allows you to create rules based on metrics and logs from vario
 - permissions testing;
 - link testing;
 - target audience review.
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-

@@ -6,11 +6,14 @@
 
 Este laboratório apresenta os conceitos fundamentais necessários para projetar e construir dashboards com o Grafana.
 
-Em vez de começar com um ambiente complexo de monitoramento em produção, este laboratório concentra-se em compreender como os dashboards do Grafana são estruturados e como dados brutos podem ser transformados em informações visuais úteis.
+Em vez de começar com um ambiente complexo de monitoramento em produção, este laboratório concentra-se em compreender
+como os dashboards do Grafana são estruturados e como dados brutos podem ser transformados em informações visuais úteis.
 
-O laboratório segue uma abordagem prática, passo a passo, destinada a engenheiros e desenvolvedores que estão iniciando sua jornada com o Grafana.
+O laboratório segue uma abordagem prática, passo a passo, destinada a engenheiros e desenvolvedores que estão iniciando
+sua jornada com o Grafana.
 
-Ao final do laboratório, construiremos nosso primeiro dashboard completo e compreenderemos as decisões básicas de design envolvidas.
+Ao final do laboratório, construiremos nosso primeiro dashboard completo e compreenderemos as decisões básicas de design
+envolvidas.
 
 ---
 
@@ -34,7 +37,8 @@ Ao concluir este laboratório, você aprenderá a:
 
 ## O que construiremos
 
-O objetivo deste laboratório é criar um dashboard simples de monitoramento de infraestrutura, contendo diferentes tipos de visualização.
+O objetivo deste laboratório é criar um dashboard simples de monitoramento de infraestrutura, contendo diferentes tipos
+de visualização.
 
 O dashboard final incluirá progressivamente painéis como:
 
@@ -55,9 +59,10 @@ O monitoramento de infraestrutura mais avançado será apresentado nos laborató
 
 ---
 
-# 1. Compreendendo o Grafana
+## 1. Compreendendo o Grafana
 
-O Grafana é uma plataforma de código aberto de visualização e observabilidade utilizada para explorar, analisar e visualizar dados de múltiplas fontes.
+O Grafana é uma plataforma de código aberto de visualização e observabilidade utilizada para explorar, analisar e
+visualizar dados de múltiplas fontes.
 
 Normalmente, o Grafana não gera por si próprio os dados de monitoramento.
 
@@ -98,7 +103,7 @@ Essa distinção é importante:
 
 ---
 
-# 2. Compreendendo a estrutura de um dashboard do Grafana
+## 2. Compreendendo a estrutura de um dashboard do Grafana
 
 Um dashboard do Grafana é composto por vários elementos.
 
@@ -145,7 +150,7 @@ Compreender esse fluxo de processamento é um dos fundamentos da engenharia de d
 
 ---
 
-# 3. Arquitetura do laboratório
+## 3. Arquitetura do laboratório
 
 Para este primeiro laboratório, utilizaremos um pequeno ambiente local.
 
@@ -181,7 +186,7 @@ Essa estrutura permite que cada laboratório funcione como um pequeno projeto in
 
 ---
 
-# 4. Pré-requisitos
+## 4. Pré-requisitos
 
 Antes de iniciar este laboratório, certifique-se de que as seguintes ferramentas estejam disponíveis:
 
@@ -209,7 +214,7 @@ Se ambos os comandos retornarem as versões instaladas, o ambiente estará pront
 
 ---
 
-# 5. Inicializando o ambiente do laboratório
+## 5. Inicializando o ambiente do laboratório
 
 Nesta seção, iniciaremos o ambiente do Grafana utilizando o terminal integrado do Visual Studio Code.
 
@@ -222,7 +227,7 @@ Os comandos abaixo pressupõem que:
 
 ---
 
-## 5.1 Abra o repositório no Visual Studio Code
+### 5.1 Abra o repositório no Visual Studio Code
 
 Primeiro, abra o **Visual Studio Code**.
 
@@ -261,7 +266,7 @@ grafana-dashboard-engineering-lab/
 
 ---
 
-## 5.2 Abra o terminal do VS Code
+### 5.2 Abra o terminal do VS Code
 
 No Visual Studio Code, abra o terminal integrado:
 
@@ -279,9 +284,10 @@ Ao utilizar o Windows, um terminal PowerShell deverá aparecer na parte inferior
 
 ---
 
-## 5.3 Navegue até o repositório
+### 5.3 Navegue até o repositório
 
-Se o terminal não tiver sido aberto automaticamente no diretório do repositório, navegue até o local onde o repositório foi clonado.
+Se o terminal não tiver sido aberto automaticamente no diretório do repositório, navegue até o local onde o repositório
+foi clonado.
 
 Por exemplo:
 
@@ -307,7 +313,7 @@ grafana-dashboard-engineering-lab
 
 ---
 
-## 5.4 Navegue até o Lab 01
+### 5.4 Navegue até o Lab 01
 
 A partir do diretório raiz do repositório, entre no diretório do Lab 01:
 
@@ -362,7 +368,7 @@ docker-compose.yml
 
 ---
 
-## 5.5 Verifique o Docker
+### 5.5 Verifique o Docker
 
 Antes de iniciar o laboratório, verifique se o Docker está disponível.
 
@@ -400,7 +406,7 @@ Se algum dos comandos retornar um erro, não prossiga com o laboratório até qu
 
 ---
 
-## 5.6 Compreenda o que o Docker Compose fará
+### 5.6 Compreenda o que o Docker Compose fará
 
 O arquivo:
 
@@ -410,7 +416,8 @@ docker-compose.yml
 
 descreve os contêineres e a configuração necessários para este laboratório.
 
-Em vez de instalar e configurar manualmente cada componente, o Docker Compose permite iniciar o ambiente do laboratório utilizando um único comando.
+Em vez de instalar e configurar manualmente cada componente, o Docker Compose permite iniciar o ambiente do laboratório
+utilizando um único comando.
 
 O fluxo básico é:
 
@@ -439,7 +446,7 @@ Isso facilita a reprodução do laboratório em outro computador.
 
 ---
 
-## 5.7 Inicie o laboratório
+### 5.7 Inicie o laboratório
 
 Certifique-se de que o terminal ainda esteja no diretório:
 
@@ -463,7 +470,8 @@ A opção:
 
 significa **modo desacoplado (detached mode)**.
 
-Isso permite que os contêineres continuem em execução em segundo plano, enquanto o terminal permanece disponível para outros comandos.
+Isso permite que os contêineres continuem em execução em segundo plano, enquanto o terminal permanece disponível para
+outros comandos.
 
 O Docker poderá precisar baixar imagens de contêineres na primeira execução do laboratório.
 
@@ -473,7 +481,7 @@ Por isso, a primeira inicialização pode demorar mais do que as execuções seg
 
 ---
 
-## 5.8 Verifique os contêineres em execução
+### 5.8 Verifique os contêineres em execução
 
 Após a conclusão do Docker Compose, verifique o ambiente:
 
@@ -497,7 +505,7 @@ docker ps
 
 ---
 
-## 5.9 Acesse o Grafana
+### 5.9 Acesse o Grafana
 
 Quando o contêiner do Grafana estiver em execução, abra seu navegador web.
 
@@ -543,7 +551,7 @@ Grafana Web Interface
 
 ---
 
-## 5.10 Se o Grafana não abrir
+### 5.10 Se o Grafana não abrir
 
 Se a página do Grafana não aparecer, primeiro verifique novamente os contêineres:
 
@@ -577,7 +585,7 @@ Isso **não** interrompe o contêiner do Grafana.
 
 ---
 
-## 5.11 Encerrando o laboratório
+### 5.11 Encerrando o laboratório
 
 Quando terminar de trabalhar com o laboratório, você pode interromper e remover seus contêineres com:
 
@@ -613,7 +621,7 @@ Lab Stopped
 
 ---
 
-## Ponto de verificação
+### Ponto de verificação
 
 Antes de prosseguir para a próxima seção, confirme que:
 
@@ -630,7 +638,7 @@ Quando todos os itens estiverem concluídos, o ambiente local do Grafana estará
 
 ---
 
-# 6. Acessando o Grafana
+## 6. Acessando o Grafana
 
 Após a inicialização bem-sucedida do contêiner, abra o Grafana em seu navegador.
 
@@ -655,7 +663,7 @@ Utilizaremos essas seções progressivamente ao longo do repositório.
 
 ---
 
-# 7. Compreendendo as fontes de dados
+## 7. Compreendendo as fontes de dados
 
 Antes que o Grafana possa exibir informações úteis, ele precisa ter acesso aos dados.
 
@@ -676,7 +684,8 @@ InfluxDB ──────────┘
 
 Diferentes laboratórios deste repositório explorarão várias dessas integrações.
 
-Neste laboratório introdutório, manteremos a fonte de dados intencionalmente simples para que possamos nos concentrar na construção do dashboard.
+Neste laboratório introdutório, manteremos a fonte de dados intencionalmente simples para que possamos nos concentrar na
+construção do dashboard.
 
 ---
 
@@ -701,7 +710,7 @@ Esse editor é uma das interfaces mais importantes do Grafana.
 
 ---
 
-# 9. Compreendendo o editor de painéis
+## 9. Compreendendo o editor de painéis
 
 Um painel combina três elementos fundamentais:
 
@@ -741,7 +750,7 @@ A engenharia de dashboards exige, portanto, decisões técnicas e visuais.
 
 ---
 
-# 10. Criando um painel Stat
+## 10. Criando um painel Stat
 
 Nossa primeira visualização será um painel **Stat**.
 
@@ -785,7 +794,7 @@ Um dashboard deve comunicar informações claramente, sem exigir que o usuário 
 
 ---
 
-# 11. Criando um Gauge
+## 11. Criando um Gauge
 
 Em seguida, crie outro painel e selecione:
 
@@ -817,7 +826,7 @@ Os laboratórios posteriores utilizarão métricas reais de infraestrutura para 
 
 ---
 
-# 12. Criando uma visualização Time Series
+## 12. Criando uma visualização Time Series
 
 As visualizações de séries temporais estão entre as ferramentas mais importantes da observabilidade.
 
@@ -841,11 +850,11 @@ Visualization → Time series
 Uma série temporal permite responder a perguntas como:
 
 > A utilização da CPU está aumentando?
-
+>
 > Quando a taxa de erros começou a aumentar?
-
+>
 > Houve um pico de tráfego antes do incidente?
-
+>
 > O comportamento do sistema é estável ao longo do tempo?
 
 Essa é uma das razões pelas quais a visualização baseada no tempo é fundamental em ambientes de monitoramento.
@@ -854,7 +863,7 @@ Essa é uma das razões pelas quais a visualização baseada no tempo é fundame
 
 ---
 
-# 13. Escolhendo a visualização correta
+## 13. Escolhendo a visualização correta
 
 Perguntas diferentes exigem visualizações diferentes.
 
@@ -867,7 +876,8 @@ Perguntas diferentes exigem visualizações diferentes.
 | Quais são os valores detalhados? | Table |
 | Como um total se divide entre categorias? | Pie Chart |
 
-Um erro comum no design de dashboards é selecionar uma visualização porque ela parece atraente, em vez de escolhê-la por comunicar os dados de forma eficaz.
+Um erro comum no design de dashboards é selecionar uma visualização porque ela parece atraente, em vez de escolhê-la por
+comunicar os dados de forma eficaz.
 
 A primeira pergunta deve ser sempre:
 
@@ -879,7 +889,7 @@ Somente após responder a essa pergunta a visualização deverá ser selecionada
 
 ---
 
-# 14. Layout do dashboard
+## 14. Layout do dashboard
 
 Os painéis não devem ser posicionados aleatoriamente.
 
@@ -921,7 +931,7 @@ Details
 
 ---
 
-# 15. Princípios de design de dashboards
+## 15. Princípios de design de dashboards
 
 Ao longo deste repositório, seguiremos vários princípios básicos.
 
@@ -969,7 +979,7 @@ Este repositório explorará dashboards destinados a vários públicos.
 
 ---
 
-# 16. Salvando o dashboard
+## 16. Salvando o dashboard
 
 Após criar os painéis:
 
@@ -995,7 +1005,7 @@ visualization and dashboard design concepts.
 
 ---
 
-# 17. Exportando o dashboard
+## 17. Exportando o dashboard
 
 Os dashboards do Grafana podem ser exportados em JSON.
 
@@ -1026,7 +1036,7 @@ O repositório passa então a conter tanto a documentação quanto a implementa�
 
 ---
 
-# 18. Dashboard as Code
+## 18. Dashboard as Code
 
 Após a exportação, o dashboard passa a fazer parte do repositório:
 
@@ -1050,7 +1060,8 @@ Isso introduz um conceito importante de engenharia:
 
 > Os dashboards não devem existir apenas dentro de um servidor Grafana.
 
-Armazenar as definições dos dashboards no Git proporciona histórico, reprodutibilidade, possibilidade de revisão e portabilidade.
+Armazenar as definições dos dashboards no Git proporciona histórico, reprodutibilidade, possibilidade de revisão e
+portabilidade.
 
 Os laboratórios posteriores ampliarão esse conceito utilizando o provisionamento do Grafana.
 
@@ -1058,7 +1069,7 @@ Os laboratórios posteriores ampliarão esse conceito utilizando o provisionamen
 
 ---
 
-# 19. Evidências e documentação
+## 19. Evidências e documentação
 
 Durante o laboratório, as capturas de tela devem ser armazenadas em:
 
@@ -1081,11 +1092,12 @@ images/
 
 As capturas de tela devem demonstrar marcos relevantes, em vez de cada clique do mouse.
 
-As 21 capturas de tela existentes utilizam o padrão histórico `Grafana_LAB01_Clipboard_08-08-2026_NN.jpg` (01–21), não os nomes sugeridos acima. Capturas de tela documentam marcos observados; não comprovam a aceitação integral de QA.
+As 21 capturas de tela existentes utilizam o padrão histórico `Grafana_LAB01_Clipboard_08-08-2026_NN.jpg` (01–21), não
+os nomes sugeridos acima. Capturas de tela documentam marcos observados; não comprovam a aceitação integral de QA.
 
 ---
 
-# 20. Resultado esperado
+## 20. Resultado esperado
 
 Ao final deste laboratório, deveremos ter:
 
@@ -1101,9 +1113,10 @@ Ao final deste laboratório, deveremos ter:
 
 ---
 
-# 21. Artefatos do repositório
+## 21. Artefatos do repositório
 
-O repositório atual contém os seguintes artefatos principais (capturas de tela individuais e arquivos `.gitkeep` omitidos):
+O repositório atual contém os seguintes artefatos principais (capturas de tela individuais e arquivos `.gitkeep`
+omitidos):
 
 ```text
 01-grafana-dashboard-design-fundamentals/
@@ -1124,13 +1137,18 @@ O repositório atual contém os seguintes artefatos principais (capturas de tela
 
 Alguns diretórios podem permanecer vazios durante as primeiras etapas do laboratório.
 
-Eles foram incluídos intencionalmente porque darão suporte a melhorias futuras e a conceitos mais avançados de engenharia com o Grafana.
+Eles foram incluídos intencionalmente porque darão suporte a melhorias futuras e a conceitos mais avançados de
+engenharia com o Grafana.
 
 ---
 
-Os arquivos `grafana-dashboard-design-fundamentals.json` (V2 Resource) e `system_overview.json` (Classic) possuem sintaxe JSON válida. A compatibilidade de importação e provisionamento de ambos os modelos e a resolução da fonte TestData ainda exigem testes operacionais. A configuração existente utiliza `grafana/grafana:latest`, a porta 3000 publicada em todas as interfaces e credenciais padrão de laboratório; utilize somente em ambiente isolado e autorizado. Registre a versão efetiva do Grafana antes de testar novamente.
+Os arquivos `grafana-dashboard-design-fundamentals.json` (V2 Resource) e `system_overview.json` (Classic) possuem
+sintaxe JSON válida. A compatibilidade de importação e provisionamento de ambos os modelos e a resolução da fonte
+TestData ainda exigem testes operacionais. A configuração existente utiliza `grafana/grafana:latest`, a porta 3000
+publicada em todas as interfaces e credenciais padrão de laboratório; utilize somente em ambiente isolado e autorizado.
+Registre a versão efetiva do Grafana antes de testar novamente.
 
-# 22. O que aprendemos
+## 22. O que aprendemos
 
 Este laboratório apresentou os fundamentos da engenharia de dashboards com o Grafana.
 
@@ -1170,15 +1188,16 @@ Esses conceitos servirão de base para os demais laboratórios deste repositóri
 
 ---
 
-# Próximo laboratório
+## Próximo laboratório
 
-## Lab 02 — Dashboard de infraestrutura Linux
+### Lab 02 — Dashboard de infraestrutura Linux
 
 [Acesse o Lab 02](../02-linux-infrastructure-dashboard/README.pt-BR.md).
 
 O próximo laboratório passará dos fundamentos de design de dashboards ao monitoramento real de infraestrutura.
 
-Começaremos a trabalhar com métricas de sistemas Linux e construiremos um dashboard capaz de visualizar o comportamento da infraestrutura.
+Começaremos a trabalhar com métricas de sistemas Linux e construiremos um dashboard capaz de visualizar o comportamento
+da infraestrutura.
 
 Isso introduzirá a próxima etapa da arquitetura:
 

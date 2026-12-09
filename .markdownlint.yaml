@@ -1,0 +1,9 @@
+# All default markdownlint rules remain enabled.
+# Prose uses a 120-character limit; tables and fenced code are exempt
+# to preserve readable Markdown tables and executable examples.
+default: true
+MD013:
+  line_length: 120
+  code_blocks: false
+  tables: false
+  headings: true

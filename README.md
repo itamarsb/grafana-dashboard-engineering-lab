@@ -1,40 +1,47 @@
-<p align="center">
-    <img src="docs/images/EN_grafana_lab_overview_11_27_36.png">
-</p>
-
-
-
 # Grafana Dashboard Engineering Lab
 
 **Language:** **English (US)** | [Português (Brasil)](README.pt-BR.md)
 
-Hands-on lab for engineering operational, technical, executive, and customer-facing Grafana dashboards using Prometheus, OpenTelemetry, APIs, SQL databases, exporters, and multiple data sources.
+![Grafana Dashboard Engineering Lab overview](docs/images/EN_grafana_lab_overview_11_27_36.png)
+
+Hands-on lab for engineering operational, technical, executive, and customer-facing Grafana dashboards using Prometheus,
+OpenTelemetry, APIs, SQL databases, exporters, and multiple data sources.
 
 See the [project roadmap](roadmap.md) for the planned learning path and laboratory scope.
 
-Start with [Lab 01 — Grafana Dashboard Design Fundamentals](labs/01-grafana-dashboard-design-fundamentals/README.md), then continue with [Lab 02 — Linux Infrastructure Dashboard](labs/02-linux-infrastructure-dashboard/README.md).
+Start with [Lab 01 — Grafana Dashboard Design Fundamentals](labs/01-grafana-dashboard-design-fundamentals/README.md),
+then continue with [Lab 02 — Linux Infrastructure Dashboard](labs/02-linux-infrastructure-dashboard/README.md).
 
-See the [dashboard design guidelines](docs/dashboard-design-guidelines.md) for design and review recommendations and the [dashboard review checklist](docs/dashboard-review-checklist.md) for quality assurance.
+See the [dashboard design guidelines](docs/dashboard-design-guidelines.md) for design and review recommendations and the
+[dashboard review checklist](docs/dashboard-review-checklist.md) for quality assurance.
 
 See the [naming conventions](docs/naming-conventions.md) for consistent identifiers and artifact names.
 
-See the [visualization selection guide](docs/visualization-selection-guide.md) for choosing panels and avoiding common interpretation errors.
+See the [visualization selection guide](docs/visualization-selection-guide.md) for choosing panels and avoiding common
+interpretation errors.
 
-See the [executive dashboard principles](docs/executive-dashboard-principles.md) for decision-oriented indicators, service objectives, and business context.
+See the [executive dashboard principles](docs/executive-dashboard-principles.md) for decision-oriented indicators,
+service objectives, and business context.
 
-Use the [dashboard requirements template](templates/dashboard-requirements-template.md) to define the intended scope and acceptance criteria, and the [laboratory README template](templates/lab-readme-template.md) to document implementation and validation.
+Use the [dashboard requirements template](templates/dashboard-requirements-template.md) to define the intended scope and
+acceptance criteria, and the [laboratory README template](templates/lab-readme-template.md) to document implementation
+and validation.
 
-Use the [dashboard review template](templates/dashboard-review-template.md) to record outcomes, evidence, and corrective actions.
+Use the [dashboard review template](templates/dashboard-review-template.md) to record outcomes, evidence, and corrective
+actions.
 
-Use the [executive summary template](templates/executive-summary-template.md) to communicate evidence-supported indicators, risks, and decisions.
+Use the [executive summary template](templates/executive-summary-template.md) to communicate evidence-supported
+indicators, risks, and decisions.
 
-For contributions, use the [pull request template](.github/pull_request_template.md) to record change scope, tests, evidence, and limitations. The English version remains the default GitHub template.
+For contributions, use the [pull request template](.github/pull_request_template.md) to record change scope, tests,
+evidence, and limitations. The English version remains the default GitHub template.
 
 ---
 
 ## Repository structure
 
-Structure of version-controlled artifacts. For readability, `.gitkeep` files and the individual filenames of the 21 LAB 01 screenshots are omitted.
+Structure of version-controlled artifacts. For readability, `.gitkeep` files and the individual filenames of the 21 LAB
+01 screenshots are omitted.
 
 ```text
 grafana-dashboard-engineering-lab/
@@ -46,6 +53,7 @@ grafana-dashboard-engineering-lab/
 │       ├── markdown-lint.yml
 │       └── validate-dashboard-json.yml
 ├── .gitignore
+├── .markdownlint.yaml
 ├── LICENSE
 ├── README.md
 ├── README.pt-BR.md
@@ -84,7 +92,6 @@ grafana-dashboard-engineering-lab/
 │       ├── README.md
 │       ├── README.pt-BR.md
 │       ├── dashboards/
-│       │   └── linux-infrastructure-dashboard.json
 │       ├── images/
 │       ├── prometheus/
 │       │   └── prometheus.yml
@@ -110,13 +117,12 @@ grafana-dashboard-engineering-lab/
     └── lab-readme-template.pt-BR.md
 ```
 
-
 ---
-
 
 ## Internal structure of each laboratory
 
-Each laboratory operates as an independent project. The following illustrative target structure includes planned files and directories; it is not the current LAB 02 tree.
+Each laboratory operates as an independent project. The following illustrative target structure includes planned files
+and directories; it is not the current LAB 02 tree.
 
 ```markdown
 
@@ -140,18 +146,17 @@ labs/02-linux-infrastructure-dashboard/
 
 ```
 
-
 ---
-
 
 ---
 
 ## Architecture
 
-See the [repository architecture guide](docs/repository-architecture.md) for component responsibilities, laboratory organization, and the distinction between planned scope and existing artifacts.
+See the [repository architecture guide](docs/repository-architecture.md) for component responsibilities, laboratory
+organization, and the distinction between planned scope and existing artifacts.
 
-
-The diagram below represents the conceptual learning-path architecture; its integrations do not constitute a single deployed or validated platform.
+The diagram below represents the conceptual learning-path architecture; its integrations do not constitute a single
+deployed or validated platform.
 
 ```mermaid
 flowchart TB
@@ -215,8 +220,4 @@ flowchart TB
 
 ## 📈 Repository Metrics
 
-<p align="center">
-
-<a href="https://info.flagcounter.com/fvOS"><img src="https://s01.flagcounter.com/count/fvOS/bg_FFFFFF/txt_000000/border_CCCCCC/columns_8/maxflags_100/viewers_0/labels_1/pageviews_1/flags_0/percent_0/" alt="Flag Counter" border="0"></a>
-
-</p>
+[![Flag Counter](https://s01.flagcounter.com/count/fvOS/bg_FFFFFF/txt_000000/border_CCCCCC/columns_8/maxflags_100/viewers_0/labels_1/pageviews_1/flags_0/percent_0/)](https://info.flagcounter.com/fvOS)

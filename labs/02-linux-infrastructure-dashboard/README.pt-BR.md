@@ -6,7 +6,9 @@
 
 Este laboratório introduz o monitoramento de infraestrutura utilizando métricas reais de sistemas Linux.
 
-Enquanto o **LAB 01 — Fundamentos de design de dashboards Grafana** concentrou-se nos princípios de visualização, organização de dashboards, seleção de painéis, unidades, limiares e hierarquia da informação, este laboratório avança para uma arquitetura real de monitoramento.
+Enquanto o **LAB 01 — Fundamentos de design de dashboards Grafana** concentrou-se nos princípios de visualização,
+organização de dashboards, seleção de painéis, unidades, limiares e hierarquia da informação, este laboratório avança
+para uma arquitetura real de monitoramento.
 
 O objetivo é construir progressivamente um ambiente de monitoramento de infraestrutura Linux baseado em:
 
@@ -16,7 +18,8 @@ O objetivo é construir progressivamente um ambiente de monitoramento de infraes
 - PromQL;
 - Grafana.
 
-O resultado final deste laboratório será um dashboard personalizado de infraestrutura Linux capaz de fornecer visibilidade operacional sobre:
+O resultado final deste laboratório será um dashboard personalizado de infraestrutura Linux capaz de fornecer
+visibilidade operacional sobre:
 
 - disponibilidade dos hosts;
 - utilização da CPU;
@@ -30,11 +33,12 @@ O resultado final deste laboratório será um dashboard personalizado de infraes
 - capacidade da infraestrutura.
 
 > Este laboratório é intencionalmente construído passo a passo.  
-> Em vez de importar um dashboard Grafana pronto, os painéis e as consultas serão criados manualmente para compreender todo o fluxo de monitoramento.
+> Em vez de importar um dashboard Grafana pronto, os painéis e as consultas serão criados manualmente para compreender
+> todo o fluxo de monitoramento.
 
 ---
 
-# Arquitetura do laboratório
+## Arquitetura do laboratório
 
 A arquitetura de monitoramento desenvolvida ao longo deste laboratório segue o modelo abaixo:
 
@@ -67,11 +71,12 @@ Cada componente tem uma responsabilidade específica.
 | PromQL | Consulta e processa métricas do Prometheus |
 | Grafana | Visualiza e organiza as informações de monitoramento |
 
-Essa arquitetura representa um dos padrões mais comuns utilizados em ambientes modernos de observabilidade de infraestrutura.
+Essa arquitetura representa um dos padrões mais comuns utilizados em ambientes modernos de observabilidade de
+infraestrutura.
 
 ---
 
-# Fluxo de monitoramento
+## Fluxo de monitoramento
 
 O fluxo completo de dados pode ser representado da seguinte forma:
 
@@ -103,7 +108,7 @@ O Grafana consulta o Prometheus e transforma os dados coletados em dashboards e 
 
 ---
 
-# Etapas do laboratório
+## Etapas do laboratório
 
 Este laboratório está dividido em várias etapas.
 
@@ -142,17 +147,19 @@ Documentation
 Version Control
 ```
 
-Essa abordagem progressiva permite compreender cada camada da arquitetura de monitoramento antes de introduzir o próximo componente.
+Essa abordagem progressiva permite compreender cada camada da arquitetura de monitoramento antes de introduzir o próximo
+componente.
 
 ---
 
-# Etapa 1 — Arquitetura, preparação do ambiente e Node Exporter
+## Etapa 1 — Arquitetura, preparação do ambiente e Node Exporter
 
-## Objetivo da etapa
+### Objetivo da etapa
 
 A primeira etapa estabelece a base do ambiente de monitoramento.
 
-Ao final desta etapa, o ambiente deverá conter um host Linux executando o Node Exporter e expondo métricas do sistema por meio de um endpoint HTTP.
+Ao final desta etapa, o ambiente deverá conter um host Linux executando o Node Exporter e expondo métricas do sistema
+por meio de um endpoint HTTP.
 
 A arquitetura esperada neste ponto é:
 
@@ -172,7 +179,7 @@ O objetivo inicial é compreender e validar a fonte das métricas.
 
 ---
 
-# 1. Compreendendo o alvo de monitoramento Linux
+## 1. Compreendendo o alvo de monitoramento Linux
 
 Antes de construir um dashboard, é importante compreender o que está efetivamente sendo monitorado.
 
@@ -193,9 +200,10 @@ Em ambientes baseados no Prometheus, uma das ferramentas mais utilizadas para es
 
 ---
 
-# 2. O que é o Node Exporter?
+## 2. O que é o Node Exporter?
 
-O Node Exporter é um exporter do Prometheus projetado para expor métricas de hardware e de sistemas operacionais do tipo Unix.
+O Node Exporter é um exporter do Prometheus projetado para expor métricas de hardware e de sistemas operacionais do tipo
+Unix.
 
 Ele coleta informações do sistema operacional e as expõe por meio de um endpoint HTTP.
 
@@ -234,9 +242,10 @@ Linux Operating System
 
 ---
 
-# 3. Compreendendo os exporters
+## 3. Compreendendo os exporters
 
-O Prometheus não compreende diretamente todos os sistemas operacionais, bancos de dados, dispositivos de rede ou aplicações.
+O Prometheus não compreende diretamente todos os sistemas operacionais, bancos de dados, dispositivos de rede ou
+aplicações.
 
 Os exporters fornecem uma camada de tradução entre um sistema monitorado e o Prometheus.
 
@@ -255,7 +264,7 @@ Neste laboratório, o Node Exporter fornecerá as métricas de infraestrutura ut
 
 ---
 
-# 4. Nomenclatura das métricas
+## 4. Nomenclatura das métricas
 
 O Node Exporter expõe muitas métricas com nomes que começam com:
 
@@ -309,13 +318,13 @@ System Uptime
 
 ---
 
-# 5. Preparação do ambiente
+## 5. Preparação do ambiente
 
 Antes de instalar o Node Exporter, verifique se o ambiente Linux está disponível e operacional.
 
 Os comandos a seguir podem ser utilizados para inspecionar o sistema.
 
-## Verifique o sistema operacional
+### Verifique o sistema operacional
 
 Execute:
 
@@ -335,7 +344,7 @@ A saída exata depende da distribuição Linux utilizada.
 
 ---
 
-## Verifique o kernel
+### Verifique o kernel
 
 Execute:
 
@@ -347,7 +356,7 @@ Esse comando exibe informações sobre o kernel Linux e a arquitetura do sistema
 
 ---
 
-## Verifique a arquitetura do sistema
+### Verifique a arquitetura do sistema
 
 Execute:
 
@@ -371,7 +380,7 @@ A arquitetura é importante porque o binário correto do Node Exporter deve ser 
 
 ---
 
-## Verifique o hostname
+### Verifique o hostname
 
 Execute:
 
@@ -383,7 +392,7 @@ O hostname ajudará posteriormente a identificar a máquina monitorada no Promet
 
 ---
 
-## Verifique o endereço IP
+### Verifique o endereço IP
 
 Execute:
 
@@ -401,7 +410,7 @@ O endereço IP será importante quando o Prometheus for configurado para coletar
 
 ---
 
-# 6. Atualize o índice de pacotes do Linux
+## 6. Atualize o índice de pacotes do Linux
 
 Antes de instalar softwares adicionais, atualize o índice de pacotes.
 
@@ -415,11 +424,12 @@ Opcionalmente, os pacotes instalados também podem ser atualizados:
 sudo apt upgrade -y
 ```
 
-> A atualização do índice de pacotes garante que o sistema operacional disponha de metadados de pacotes atualizados antes da instalação de ferramentas adicionais.
+> A atualização do índice de pacotes garante que o sistema operacional disponha de metadados de pacotes atualizados
+> antes da instalação de ferramentas adicionais.
 
 ---
 
-# 7. Instale os utilitários necessários
+## 7. Instale os utilitários necessários
 
 Instale os utilitários básicos que serão utilizados durante o laboratório:
 
@@ -449,7 +459,7 @@ wget --version
 
 ---
 
-# 8. Crie um usuário de sistema para o Node Exporter
+## 8. Crie um usuário de sistema para o Node Exporter
 
 O Node Exporter não necessita de privilégios administrativos para funcionar.
 
@@ -475,11 +485,12 @@ Exemplo:
 uid=xxx(node_exporter) gid=xxx(node_exporter) groups=xxx(node_exporter)
 ```
 
-Utilizar uma conta de serviço dedicada segue o princípio do privilégio mínimo e evita executar o Node Exporter como usuário root.
+Utilizar uma conta de serviço dedicada segue o princípio do privilégio mínimo e evita executar o Node Exporter como
+usuário root.
 
 ---
 
-# 9. Baixe o Node Exporter
+## 9. Baixe o Node Exporter
 
 Antes de baixar o Node Exporter, identifique a versão que será utilizada no laboratório.
 
@@ -505,7 +516,7 @@ Para sistemas ARM64, deve ser utilizada a versão correspondente para ARM64.
 
 ---
 
-# 10. Extraia o Node Exporter
+## 10. Extraia o Node Exporter
 
 Extraia o arquivo baixado:
 
@@ -533,7 +544,7 @@ node_exporter
 
 ---
 
-# 11. Instale o binário do Node Exporter
+## 11. Instale o binário do Node Exporter
 
 Copie o binário para `/usr/local/bin`:
 
@@ -561,7 +572,7 @@ Verifique a versão instalada:
 
 ---
 
-# 12. Crie o serviço systemd do Node Exporter
+## 12. Crie o serviço systemd do Node Exporter
 
 O Node Exporter deverá ser executado automaticamente como um serviço do Linux.
 
@@ -596,7 +607,7 @@ Salve o arquivo.
 
 ---
 
-# 13. Recarregue o systemd
+## 13. Recarregue o systemd
 
 Após criar o arquivo do serviço, recarregue a configuração do systemd:
 
@@ -608,7 +619,7 @@ Isso permite que o systemd reconheça o novo serviço do Node Exporter.
 
 ---
 
-# 14. Inicie o Node Exporter
+## 14. Inicie o Node Exporter
 
 Inicie o serviço:
 
@@ -630,7 +641,7 @@ Active: active (running)
 
 ---
 
-# 15. Habilite o Node Exporter na inicialização
+## 15. Habilite o Node Exporter na inicialização
 
 Configure o Node Exporter para iniciar automaticamente quando o Linux for inicializado:
 
@@ -652,7 +663,7 @@ enabled
 
 ---
 
-# 16. Valide a porta de escuta
+## 16. Valide a porta de escuta
 
 Por padrão, o Node Exporter escuta na porta TCP `9100`.
 
@@ -682,7 +693,7 @@ TCP 9100
 
 ---
 
-# 17. Teste o endpoint HTTP do Node Exporter
+## 17. Teste o endpoint HTTP do Node Exporter
 
 O Node Exporter fornece uma interface HTTP simples.
 
@@ -710,7 +721,7 @@ Uma grande quantidade de métricas no formato Prometheus deverá ser retornada.
 
 ---
 
-# 18. Inspecione o endpoint de métricas
+## 18. Inspecione o endpoint de métricas
 
 Como o endpoint `/metrics` contém uma grande quantidade de informações, a saída pode ser filtrada.
 
@@ -748,7 +759,7 @@ Isso demonstra que o Node Exporter já está coletando informações reais do si
 
 ---
 
-# 19. Compreendendo o formato de métricas do Prometheus
+## 19. Compreendendo o formato de métricas do Prometheus
 
 Uma métrica exposta pelo Node Exporter pode ser semelhante a:
 
@@ -790,11 +801,11 @@ Posteriormente, o PromQL utilizará esses labels para calcular indicadores de in
 
 ---
 
-# 20. Métricas importantes para este laboratório
+## 20. Métricas importantes para este laboratório
 
 As métricas a seguir serão especialmente importantes durante a construção do dashboard.
 
-## CPU
+### CPU
 
 ```text
 node_cpu_seconds_total
@@ -804,7 +815,7 @@ Utilizada para calcular a utilização da CPU.
 
 ---
 
-## Carga do sistema
+### Carga do sistema
 
 ```text
 node_load1
@@ -820,7 +831,7 @@ Essas métricas representam a carga média do sistema em períodos de aproximada
 
 ---
 
-## Memória
+### Memória
 
 ```text
 node_memory_MemTotal_bytes
@@ -832,7 +843,7 @@ Essas métricas serão utilizadas para calcular a utilização da memória.
 
 ---
 
-## Swap
+### Swap
 
 ```text
 node_memory_SwapTotal_bytes
@@ -843,7 +854,7 @@ Essas métricas fornecem informações sobre a utilização de swap.
 
 ---
 
-## Sistemas de arquivos
+### Sistemas de arquivos
 
 ```text
 node_filesystem_size_bytes
@@ -854,7 +865,7 @@ Essas métricas serão utilizadas para calcular a capacidade e a utilização do
 
 ---
 
-## Disco
+### Disco
 
 Alguns exemplos incluem:
 
@@ -867,7 +878,7 @@ Essas métricas expõem a atividade de disco.
 
 ---
 
-## Rede
+### Rede
 
 ```text
 node_network_receive_bytes_total
@@ -878,7 +889,7 @@ Essas métricas expõem o tráfego de rede.
 
 ---
 
-## Horário de inicialização do sistema
+### Horário de inicialização do sistema
 
 ```text
 node_boot_time_seconds
@@ -888,45 +899,46 @@ Essa métrica será utilizada posteriormente para calcular o tempo de atividade 
 
 ---
 
-# 21. Valide métricas específicas
+## 21. Valide métricas específicas
 
 Verifique se métricas importantes estão sendo expostas.
 
-## CPU
+### Validação de CPU
 
 ```bash
 curl -s http://localhost:9100/metrics | grep '^node_cpu_seconds_total'
 ```
 
-## Memória
+### Validação de memória
 
 ```bash
 curl -s http://localhost:9100/metrics | grep '^node_memory_MemTotal_bytes'
 ```
 
-## Sistemas de arquivos
+### Validação de sistemas de arquivos
 
 ```bash
 curl -s http://localhost:9100/metrics | grep '^node_filesystem_size_bytes'
 ```
 
-## Rede
+### Validação de rede
 
 ```bash
 curl -s http://localhost:9100/metrics | grep '^node_network_receive_bytes_total'
 ```
 
-## Horário de inicialização
+### Validação do horário de inicialização
 
 ```bash
 curl -s http://localhost:9100/metrics | grep '^node_boot_time_seconds'
 ```
 
-Se esses comandos retornarem valores, o Node Exporter estará coletando com sucesso as métricas fundamentais necessárias para este laboratório.
+Se esses comandos retornarem valores, o Node Exporter estará coletando com sucesso as métricas fundamentais necessárias
+para este laboratório.
 
 ---
 
-# 22. Acesse o Node Exporter por um navegador web
+## 22. Acesse o Node Exporter por um navegador web
 
 O Node Exporter também pode ser acessado por um navegador.
 
@@ -956,13 +968,15 @@ http://192.168.1.100:9100/metrics
 
 > O endereço IP exato depende do ambiente Linux.
 
-Se a página puder ser acessada a partir de outra máquina, o endpoint do Node Exporter estará pronto para ser consumido remotamente pelo Prometheus.
+Se a página puder ser acessada a partir de outra máquina, o endpoint do Node Exporter estará pronto para ser consumido
+remotamente pelo Prometheus.
 
 ---
 
-# 23. Considerações sobre o firewall
+## 23. Considerações sobre o firewall
 
-Se o Node Exporter funcionar localmente, mas não puder ser acessado a partir de outra máquina, verifique a configuração do firewall do Linux.
+Se o Node Exporter funcionar localmente, mas não puder ser acessado a partir de outra máquina, verifique a configuração
+do firewall do Linux.
 
 Verifique o estado do firewall:
 
@@ -970,7 +984,8 @@ Verifique o estado do firewall:
 sudo ufw status
 ```
 
-Se o UFW estiver habilitado e o acesso remoto ao Node Exporter for necessário, poderá ser preciso permitir o acesso à porta `9100`.
+Se o UFW estiver habilitado e o acesso remoto ao Node Exporter for necessário, poderá ser preciso permitir o acesso à
+porta `9100`.
 
 Para uma rede de laboratório controlada, um exemplo de regra é:
 
@@ -986,11 +1001,12 @@ Por exemplo:
 sudo ufw allow from <PROMETHEUS_SERVER_IP> to any port 9100 proto tcp
 ```
 
-> A exposição ampla de endpoints de monitoramento não é recomendada em ambientes de produção. Sempre que possível, as regras de firewall devem restringir o acesso a sistemas de monitoramento confiáveis.
+> A exposição ampla de endpoints de monitoramento não é recomendada em ambientes de produção. Sempre que possível, as
+> regras de firewall devem restringir o acesso a sistemas de monitoramento confiáveis.
 
 ---
 
-# 24. Diagnóstico de problemas do Node Exporter
+## 24. Diagnóstico de problemas do Node Exporter
 
 Se o Node Exporter não iniciar corretamente, inspecione o estado do serviço:
 
@@ -1052,7 +1068,7 @@ Metrics
 
 ---
 
-# 25. Checklist de validação da Etapa 1
+## 25. Checklist de validação da Etapa 1
 
 Antes de prosseguir para o Prometheus, todos os itens abaixo devem ser validados.
 
@@ -1079,7 +1095,7 @@ Antes de prosseguir para o Prometheus, todos os itens abaixo devem ser validados
 
 ---
 
-# 26. Evidências da Etapa 1
+## 26. Evidências da Etapa 1
 
 As capturas de tela a seguir devem ser coletadas durante a execução desta etapa.
 
@@ -1095,13 +1111,14 @@ images/
 └── 06-node-exporter-metrics.png
 ```
 
-Essas capturas de tela são evidências planejadas de configuração e validação. Nenhuma captura foi versionada no diretório de imagens do LAB 02; o checklist de validação permanece desmarcado.
+Essas capturas de tela são evidências planejadas de configuração e validação. Nenhuma captura foi versionada no
+diretório de imagens do LAB 02; o checklist de validação permanece desmarcado.
 
 > As capturas de tela devem documentar etapas relevantes de implementação e validação, em vez de cada comando executado.
 
 ---
 
-# 27. Resultado da Etapa 1
+## 27. Resultado da Etapa 1
 
 Após a execução e validação bem-sucedidas da Etapa 1, o primeiro componente de monitoramento deverá estar operacional.
 
@@ -1138,7 +1155,7 @@ Após a validação, o host Linux deverá expor telemetria real de infraestrutur
 
 ---
 
-# O que aprendemos na Etapa 1
+## O que aprendemos na Etapa 1
 
 Esta etapa apresentou os conceitos fundamentais da coleta de métricas de infraestrutura Linux.
 
@@ -1192,7 +1209,7 @@ Expose Metrics
 
 ---
 
-# Estado atual do laboratório
+## Estado atual do laboratório
 
 ```text
 [✓] Architecture documented
@@ -1217,11 +1234,16 @@ Expose Metrics
 
 ---
 
-O quadro anterior registrava a preparação do ambiente e o Node Exporter como concluídos. A revisão estática não encontrou evidências versionadas suficientes para confirmar essa execução; isso não significa que ela não ocorreu. O arquivo `prometheus.yml` e a referência PromQL já existem. A configuração utiliza `localhost:9100` para o Node Exporter instalado diretamente no mesmo host; revise o endereço se utilizar contêineres ou hosts distintos. O JSON do dashboard permanece vazio e não pode ser importado; a validação sintática de todos os JSONs do repositório falhará enquanto esse arquivo estiver vazio.
+O quadro anterior registrava a preparação do ambiente e o Node Exporter como concluídos. A revisão estática não
+encontrou evidências versionadas suficientes para confirmar essa execução; isso não significa que ela não ocorreu. O
+arquivo `prometheus.yml` e a referência PromQL já existem. A configuração utiliza `localhost:9100` para o Node Exporter
+instalado diretamente no mesmo host; revise o endereço se utilizar contêineres ou hosts distintos. O JSON vazio anterior
+foi retirado; o diretório de dashboards permanece reservado para implementação e nenhum dashboard importável do LAB 02
+está disponível.
 
-# Próxima etapa
+## Próxima etapa
 
-## Etapa 2 — Prometheus e coleta de métricas
+### Etapa 2 — Prometheus e coleta de métricas
 
 A próxima etapa implantará e validará o Prometheus utilizando a configuração existente como ponto de partida.
 
@@ -1280,8 +1302,6 @@ Quando essa etapa estiver concluída, o laboratório terá um fluxo funcional de
 
 ## Estado
 
-**LAB 02 — Em andamento**
+LAB 02 — Em andamento
 
-Etapa atual:
-
-**Etapa 1 — Arquitetura + preparação do ambiente + Node Exporter**
+Etapa atual: **Etapa 1 — Arquitetura + preparação do ambiente + Node Exporter**

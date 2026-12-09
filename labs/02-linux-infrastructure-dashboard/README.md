@@ -6,7 +6,8 @@
 
 This laboratory introduces infrastructure monitoring using real Linux system metrics.
 
-While **LAB 01 — Grafana Dashboard Design Fundamentals** focused on visualization principles, dashboard organization, panel selection, units, thresholds and information hierarchy, this laboratory moves into a real monitoring architecture.
+While **LAB 01 — Grafana Dashboard Design Fundamentals** focused on visualization principles, dashboard organization,
+panel selection, units, thresholds and information hierarchy, this laboratory moves into a real monitoring architecture.
 
 The objective is to progressively build a Linux infrastructure monitoring environment based on:
 
@@ -16,7 +17,8 @@ The objective is to progressively build a Linux infrastructure monitoring enviro
 - PromQL;
 - Grafana.
 
-The final result of this laboratory will be a custom Linux infrastructure dashboard capable of providing operational visibility into:
+The final result of this laboratory will be a custom Linux infrastructure dashboard capable of providing operational
+visibility into:
 
 - host availability;
 - CPU utilization;
@@ -30,11 +32,12 @@ The final result of this laboratory will be a custom Linux infrastructure dashbo
 - infrastructure capacity.
 
 > This laboratory is intentionally built step by step.  
-> Instead of importing a pre-built Grafana dashboard, the panels and queries will be created manually in order to understand the complete monitoring pipeline.
+> Instead of importing a pre-built Grafana dashboard, the panels and queries will be created manually in order to
+> understand the complete monitoring pipeline.
 
 ---
 
-# Laboratory Architecture
+## Laboratory Architecture
 
 The monitoring architecture developed throughout this laboratory follows the model below:
 
@@ -71,7 +74,7 @@ This architecture represents one of the most common patterns used in modern infr
 
 ---
 
-# Monitoring Pipeline
+## Monitoring Pipeline
 
 The complete data flow can be represented as:
 
@@ -103,7 +106,7 @@ Grafana queries Prometheus and transforms the collected data into dashboards and
 
 ---
 
-# Laboratory Stages
+## Laboratory Stages
 
 This laboratory is divided into several stages.
 
@@ -142,17 +145,19 @@ Documentation
 Version Control
 ```
 
-This progressive approach makes it possible to understand each layer of the monitoring architecture before introducing the next component.
+This progressive approach makes it possible to understand each layer of the monitoring architecture before introducing
+the next component.
 
 ---
 
-# Stage 1 — Architecture, Environment Preparation and Node Exporter
+## Stage 1 — Architecture, Environment Preparation and Node Exporter
 
-## Stage Objective
+### Stage Objective
 
 The first stage establishes the foundation of the monitoring environment.
 
-At the end of this stage, the environment should contain a Linux host running Node Exporter and exposing system metrics through an HTTP endpoint.
+At the end of this stage, the environment should contain a Linux host running Node Exporter and exposing system metrics
+through an HTTP endpoint.
 
 The expected architecture at this point is:
 
@@ -172,7 +177,7 @@ The objective is first to understand and validate the metric source.
 
 ---
 
-# 1. Understanding the Linux Monitoring Target
+## 1. Understanding the Linux Monitoring Target
 
 Before building a dashboard, it is important to understand what is actually being monitored.
 
@@ -193,7 +198,7 @@ For Prometheus-based environments, one of the most widely used tools for this pu
 
 ---
 
-# 2. What Is Node Exporter?
+## 2. What Is Node Exporter?
 
 Node Exporter is a Prometheus exporter designed to expose hardware and operating system metrics from Unix-like systems.
 
@@ -234,7 +239,7 @@ Linux Operating System
 
 ---
 
-# 3. Understanding Exporters
+## 3. Understanding Exporters
 
 Prometheus does not directly understand every operating system, database, network device or application.
 
@@ -255,7 +260,7 @@ In this laboratory, Node Exporter will provide the infrastructure metrics used b
 
 ---
 
-# 4. Metric Naming
+## 4. Metric Naming
 
 Node Exporter exposes many metrics using names beginning with:
 
@@ -309,13 +314,13 @@ System Uptime
 
 ---
 
-# 5. Environment Preparation
+## 5. Environment Preparation
 
 Before installing Node Exporter, verify that the Linux environment is available and operational.
 
 The following commands can be used to inspect the system.
 
-## Check the Operating System
+### Check the Operating System
 
 Run:
 
@@ -335,7 +340,7 @@ The exact output depends on the Linux distribution being used.
 
 ---
 
-## Check the Kernel
+### Check the Kernel
 
 Run:
 
@@ -347,7 +352,7 @@ This command displays information about the Linux kernel and system architecture
 
 ---
 
-## Check the System Architecture
+### Check the System Architecture
 
 Run:
 
@@ -371,7 +376,7 @@ The architecture is important because the correct Node Exporter binary must be d
 
 ---
 
-## Check the Hostname
+### Check the Hostname
 
 Run:
 
@@ -383,7 +388,7 @@ The hostname will later help identify the monitored machine inside Prometheus an
 
 ---
 
-## Check the IP Address
+### Check the IP Address
 
 Run:
 
@@ -401,7 +406,7 @@ The IP address will become important when Prometheus is configured to collect me
 
 ---
 
-# 6. Update the Linux Package Index
+## 6. Update the Linux Package Index
 
 Before installing additional software, update the package index.
 
@@ -415,11 +420,12 @@ Optionally, installed packages can also be upgraded:
 sudo apt upgrade -y
 ```
 
-> Updating the package index ensures that the operating system has current package metadata before additional tools are installed.
+> Updating the package index ensures that the operating system has current package metadata before additional tools are
+> installed.
 
 ---
 
-# 7. Install Required Utilities
+## 7. Install Required Utilities
 
 Install the basic utilities that will be used during the laboratory:
 
@@ -449,7 +455,7 @@ wget --version
 
 ---
 
-# 8. Create a Node Exporter System User
+## 8. Create a Node Exporter System User
 
 Node Exporter does not require administrative privileges to operate.
 
@@ -475,11 +481,12 @@ Example:
 uid=xxx(node_exporter) gid=xxx(node_exporter) groups=xxx(node_exporter)
 ```
 
-Using a dedicated service account follows the principle of least privilege and avoids running Node Exporter as the root user.
+Using a dedicated service account follows the principle of least privilege and avoids running Node Exporter as the root
+user.
 
 ---
 
-# 9. Download Node Exporter
+## 9. Download Node Exporter
 
 Before downloading Node Exporter, identify the version that will be used in the laboratory.
 
@@ -505,7 +512,7 @@ For ARM64 systems, the corresponding ARM64 release must be used instead.
 
 ---
 
-# 10. Extract Node Exporter
+## 10. Extract Node Exporter
 
 Extract the downloaded archive:
 
@@ -533,7 +540,7 @@ node_exporter
 
 ---
 
-# 11. Install the Node Exporter Binary
+## 11. Install the Node Exporter Binary
 
 Copy the binary to `/usr/local/bin`:
 
@@ -561,7 +568,7 @@ Check the installed version:
 
 ---
 
-# 12. Create the Node Exporter systemd Service
+## 12. Create the Node Exporter systemd Service
 
 Node Exporter should run automatically as a Linux service.
 
@@ -596,7 +603,7 @@ Save the file.
 
 ---
 
-# 13. Reload systemd
+## 13. Reload systemd
 
 After creating the service file, reload the systemd configuration:
 
@@ -608,7 +615,7 @@ This allows systemd to recognize the new Node Exporter service.
 
 ---
 
-# 14. Start Node Exporter
+## 14. Start Node Exporter
 
 Start the service:
 
@@ -630,7 +637,7 @@ Active: active (running)
 
 ---
 
-# 15. Enable Node Exporter at Boot
+## 15. Enable Node Exporter at Boot
 
 Configure Node Exporter to start automatically when Linux boots:
 
@@ -652,7 +659,7 @@ enabled
 
 ---
 
-# 16. Validate the Listening Port
+## 16. Validate the Listening Port
 
 Node Exporter listens on TCP port `9100` by default.
 
@@ -682,7 +689,7 @@ TCP 9100
 
 ---
 
-# 17. Test the Node Exporter HTTP Endpoint
+## 17. Test the Node Exporter HTTP Endpoint
 
 Node Exporter provides a simple HTTP interface.
 
@@ -710,7 +717,7 @@ A large number of Prometheus-formatted metrics should be returned.
 
 ---
 
-# 18. Inspect the Metrics Endpoint
+## 18. Inspect the Metrics Endpoint
 
 Because the `/metrics` endpoint contains a large amount of information, the output can be filtered.
 
@@ -748,7 +755,7 @@ This demonstrates that Node Exporter is already collecting real information from
 
 ---
 
-# 19. Understanding the Prometheus Metric Format
+## 19. Understanding the Prometheus Metric Format
 
 A metric exposed by Node Exporter may look similar to:
 
@@ -790,11 +797,11 @@ Later, PromQL will use these labels to calculate meaningful infrastructure indic
 
 ---
 
-# 20. Important Metrics for This Laboratory
+## 20. Important Metrics for This Laboratory
 
 The following metrics will become especially important during the construction of the dashboard.
 
-## CPU
+### CPU
 
 ```text
 node_cpu_seconds_total
@@ -804,7 +811,7 @@ Used to calculate CPU utilization.
 
 ---
 
-## System Load
+### System Load
 
 ```text
 node_load1
@@ -820,7 +827,7 @@ These metrics represent the system load average over approximately:
 
 ---
 
-## Memory
+### Memory
 
 ```text
 node_memory_MemTotal_bytes
@@ -832,7 +839,7 @@ These metrics will be used to calculate memory utilization.
 
 ---
 
-## Swap
+### Swap
 
 ```text
 node_memory_SwapTotal_bytes
@@ -843,7 +850,7 @@ These metrics provide information about swap usage.
 
 ---
 
-## Filesystem
+### Filesystem
 
 ```text
 node_filesystem_size_bytes
@@ -854,7 +861,7 @@ These metrics will be used to calculate filesystem capacity and utilization.
 
 ---
 
-## Disk
+### Disk
 
 Examples include:
 
@@ -867,7 +874,7 @@ These metrics expose disk activity.
 
 ---
 
-## Network
+### Network
 
 ```text
 node_network_receive_bytes_total
@@ -878,7 +885,7 @@ These metrics expose network traffic.
 
 ---
 
-## System Boot Time
+### System Boot Time
 
 ```text
 node_boot_time_seconds
@@ -888,45 +895,46 @@ This metric will later be used to calculate system uptime.
 
 ---
 
-# 21. Validate Specific Metrics
+## 21. Validate Specific Metrics
 
 Check whether important metrics are being exposed.
 
-## CPU
+### CPU validation
 
 ```bash
 curl -s http://localhost:9100/metrics | grep '^node_cpu_seconds_total'
 ```
 
-## Memory
+### Memory validation
 
 ```bash
 curl -s http://localhost:9100/metrics | grep '^node_memory_MemTotal_bytes'
 ```
 
-## Filesystem
+### Filesystem validation
 
 ```bash
 curl -s http://localhost:9100/metrics | grep '^node_filesystem_size_bytes'
 ```
 
-## Network
+### Network validation
 
 ```bash
 curl -s http://localhost:9100/metrics | grep '^node_network_receive_bytes_total'
 ```
 
-## Boot Time
+### Boot time validation
 
 ```bash
 curl -s http://localhost:9100/metrics | grep '^node_boot_time_seconds'
 ```
 
-If these commands return values, Node Exporter is successfully collecting the fundamental metrics required for this laboratory.
+If these commands return values, Node Exporter is successfully collecting the fundamental metrics required for this
+laboratory.
 
 ---
 
-# 22. Access Node Exporter from a Web Browser
+## 22. Access Node Exporter from a Web Browser
 
 Node Exporter can also be accessed through a browser.
 
@@ -956,11 +964,12 @@ http://192.168.1.100:9100/metrics
 
 > The exact IP address depends on the Linux environment.
 
-If the page is accessible from another machine, the Node Exporter endpoint is ready to be consumed remotely by Prometheus.
+If the page is accessible from another machine, the Node Exporter endpoint is ready to be consumed remotely by
+Prometheus.
 
 ---
 
-# 23. Firewall Considerations
+## 23. Firewall Considerations
 
 If Node Exporter works locally but cannot be accessed from another machine, verify the Linux firewall configuration.
 
@@ -986,11 +995,12 @@ For example:
 sudo ufw allow from <PROMETHEUS_SERVER_IP> to any port 9100 proto tcp
 ```
 
-> Exposing monitoring endpoints broadly is not recommended in production environments. Firewall rules should restrict access to trusted monitoring systems whenever possible.
+> Exposing monitoring endpoints broadly is not recommended in production environments. Firewall rules should restrict
+> access to trusted monitoring systems whenever possible.
 
 ---
 
-# 24. Troubleshooting Node Exporter
+## 24. Troubleshooting Node Exporter
 
 If Node Exporter does not start correctly, inspect the service status:
 
@@ -1052,7 +1062,7 @@ Metrics
 
 ---
 
-# 25. Stage 1 Validation Checklist
+## 25. Stage 1 Validation Checklist
 
 Before proceeding to Prometheus, all items below should be validated.
 
@@ -1079,7 +1089,7 @@ Before proceeding to Prometheus, all items below should be validated.
 
 ---
 
-# 26. Stage 1 Evidence
+## 26. Stage 1 Evidence
 
 The following screenshots should be collected during the execution of this stage.
 
@@ -1095,13 +1105,14 @@ images/
 └── 06-node-exporter-metrics.png
 ```
 
-These screenshots are planned evidence of configuration and validation. No screenshots have been committed to the LAB 02 images directory; the validation checklist remains unchecked.
+These screenshots are planned evidence of configuration and validation. No screenshots have been committed to the LAB 02
+images directory; the validation checklist remains unchecked.
 
 > Screenshots should document meaningful implementation and validation steps rather than every command executed.
 
 ---
 
-# 27. Stage 1 Result
+## 27. Stage 1 Result
 
 After successful execution and validation of Stage 1, the first monitoring component should be operational.
 
@@ -1138,7 +1149,7 @@ Once validated, the Linux host should expose real infrastructure telemetry in Pr
 
 ---
 
-# What Was Learned in Stage 1
+## What Was Learned in Stage 1
 
 This stage introduced the fundamental concepts behind Linux infrastructure metric collection.
 
@@ -1192,7 +1203,7 @@ Expose Metrics
 
 ---
 
-# Current Laboratory Status
+## Current Laboratory Status
 
 ```text
 [✓] Architecture documented
@@ -1217,11 +1228,15 @@ Expose Metrics
 
 ---
 
-The previous progress table marked environment preparation and Node Exporter as complete. Static review found insufficient version-controlled evidence to confirm that execution; this does not mean it did not occur. The `prometheus.yml` file and PromQL reference already exist. The configuration uses `localhost:9100` for Node Exporter installed directly on the same host; review the address for containers or separate hosts. The dashboard JSON remains empty and cannot be imported; repository-wide JSON syntax validation will fail while it is empty.
+The previous progress table marked environment preparation and Node Exporter as complete. Static review found
+insufficient version-controlled evidence to confirm that execution; this does not mean it did not occur. The
+`prometheus.yml` file and PromQL reference already exist. The configuration uses `localhost:9100` for Node Exporter
+installed directly on the same host; review the address for containers or separate hosts. The former empty JSON was
+removed; the dashboard directory remains reserved for implementation and no importable LAB 02 dashboard is available.
 
-# Next Stage
+## Next Stage
 
-## Stage 2 — Prometheus and Metrics Collection
+### Stage 2 — Prometheus and Metrics Collection
 
 The next stage will deploy and validate Prometheus using the existing configuration as a starting point.
 
@@ -1280,8 +1295,6 @@ Once this stage is complete, the laboratory will have a functioning metrics coll
 
 ## Status
 
-**LAB 02 — In Progress**
+LAB 02 — In Progress
 
-Current stage:
-
-**Stage 1 — Architecture + Environment Preparation + Node Exporter**
+Current stage: **Stage 1 — Architecture + Environment Preparation + Node Exporter**

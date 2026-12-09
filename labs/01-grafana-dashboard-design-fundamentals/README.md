@@ -6,9 +6,11 @@
 
 This laboratory introduces the fundamental concepts required to design and build dashboards with Grafana.
 
-Instead of starting with a complex production monitoring environment, this lab focuses on understanding how Grafana dashboards are structured and how raw data can be transformed into useful visual information.
+Instead of starting with a complex production monitoring environment, this lab focuses on understanding how Grafana
+dashboards are structured and how raw data can be transformed into useful visual information.
 
-The laboratory follows a practical, step-by-step approach intended for engineers and developers who are beginning their journey with Grafana.
+The laboratory follows a practical, step-by-step approach intended for engineers and developers who are beginning their
+journey with Grafana.
 
 By the end of the lab, we will build our first complete dashboard and understand the basic design decisions behind it.
 
@@ -34,7 +36,8 @@ By completing this laboratory, you will learn how to:
 
 ## What We Will Build
 
-The goal of this laboratory is to create a simple infrastructure monitoring dashboard containing different types of visualizations.
+The goal of this laboratory is to create a simple infrastructure monitoring dashboard containing different types of
+visualizations.
 
 The final dashboard will gradually include panels such as:
 
@@ -55,9 +58,10 @@ More advanced infrastructure monitoring will be introduced in later laboratories
 
 ---
 
-# 1. Understanding Grafana
+## 1. Understanding Grafana
 
-Grafana is an open-source visualization and observability platform used to explore, analyze, and visualize data from multiple sources.
+Grafana is an open-source visualization and observability platform used to explore, analyze, and visualize data from
+multiple sources.
 
 Grafana does not normally generate monitoring data itself.
 
@@ -98,7 +102,7 @@ This distinction is important:
 
 ---
 
-# 2. Understanding the Grafana Dashboard Structure
+## 2. Understanding the Grafana Dashboard Structure
 
 A Grafana dashboard is composed of several elements.
 
@@ -145,7 +149,7 @@ Understanding this pipeline is one of the foundations of Grafana dashboard engin
 
 ---
 
-# 3. Laboratory Architecture
+## 3. Laboratory Architecture
 
 For this first laboratory, we will use a small local environment.
 
@@ -181,7 +185,7 @@ This structure allows each laboratory to behave as an independent mini-project.
 
 ---
 
-# 4. Prerequisites
+## 4. Prerequisites
 
 Before starting this laboratory, make sure the following tools are available:
 
@@ -205,13 +209,11 @@ docker compose version
 
 If both commands return their installed versions, the environment is ready for the next step.
 
-
 ![GrafanaLAB01](images/Grafana_LAB01_Clipboard_08-08-2026_01.jpg)
-
 
 ---
 
-# 5. Starting the Laboratory Environment
+## 5. Starting the Laboratory Environment
 
 In this section, we will start the Grafana environment using the integrated terminal in Visual Studio Code.
 
@@ -224,7 +226,7 @@ The commands below assume that:
 
 ---
 
-## 5.1 Open the Repository in Visual Studio Code
+### 5.1 Open the Repository in Visual Studio Code
 
 First, open **Visual Studio Code**.
 
@@ -259,13 +261,11 @@ grafana-dashboard-engineering-lab/
 └── roadmap.md
 ```
 
-
 ![GrafanaLAB01](images/Grafana_LAB01_Clipboard_08-08-2026_02.jpg)
-
 
 ---
 
-## 5.2 Open the VS Code Terminal
+### 5.2 Open the VS Code Terminal
 
 Inside Visual Studio Code, open the integrated terminal:
 
@@ -283,9 +283,10 @@ A PowerShell terminal should appear at the bottom of VS Code when running on Win
 
 ---
 
-## 5.3 Navigate to the Repository
+### 5.3 Navigate to the Repository
 
-If the terminal did not automatically open inside the repository directory, navigate to the location where the repository was cloned.
+If the terminal did not automatically open inside the repository directory, navigate to the location where the
+repository was cloned.
 
 For example:
 
@@ -309,10 +310,9 @@ grafana-dashboard-engineering-lab
 
 ![GrafanaLAB01](images/Grafana_LAB01_Clipboard_08-08-2026_03.jpg)
 
-
 ---
 
-## 5.4 Navigate to Lab 01
+### 5.4 Navigate to Lab 01
 
 From the repository root directory, enter the Lab 01 directory:
 
@@ -365,10 +365,9 @@ docker-compose.yml
 
 ![GrafanaLAB01](images/Grafana_LAB01_Clipboard_08-08-2026_04.jpg)
 
-
 ---
 
-## 5.5 Verify Docker
+### 5.5 Verify Docker
 
 Before starting the laboratory, verify that Docker is available.
 
@@ -402,13 +401,11 @@ Docker Compose version vX.XX.X
 
 If either command returns an error, do not continue with the laboratory until Docker is working correctly.
 
-
 ![GrafanaLAB01](images/Grafana_LAB01_Clipboard_08-08-2026_05.jpg)
-
 
 ---
 
-## 5.6 Understand What Docker Compose Will Do
+### 5.6 Understand What Docker Compose Will Do
 
 The file:
 
@@ -418,7 +415,8 @@ docker-compose.yml
 
 describes the containers and configuration required by this laboratory.
 
-Instead of installing and configuring every component manually, Docker Compose allows us to start the laboratory environment using a single command.
+Instead of installing and configuring every component manually, Docker Compose allows us to start the laboratory
+environment using a single command.
 
 The basic workflow is:
 
@@ -443,13 +441,11 @@ Grafana Web Interface
 
 This makes the laboratory easier to reproduce on another computer.
 
-
 ![GrafanaLAB01](images/Grafana_LAB01_Clipboard_08-08-2026_06.jpg)
-
 
 ---
 
-## 5.7 Start the Laboratory
+### 5.7 Start the Laboratory
 
 Make sure the terminal is still inside:
 
@@ -473,19 +469,18 @@ The option:
 
 means **detached mode**.
 
-This allows the containers to continue running in the background while the terminal remains available for other commands.
+This allows the containers to continue running in the background while the terminal remains available for other
+commands.
 
 Docker may need to download container images the first time the laboratory is executed.
 
 Therefore, the first startup can take longer than subsequent executions.
 
-
 ![GrafanaLAB01](images/Grafana_LAB01_Clipboard_08-08-2026_07.jpg)
-
 
 ---
 
-## 5.8 Check the Running Containers
+### 5.8 Check the Running Containers
 
 After Docker Compose finishes, verify the environment:
 
@@ -505,13 +500,11 @@ You can also check all running Docker containers with:
 docker ps
 ```
 
-
 ![GrafanaLAB01](images/Grafana_LAB01_Clipboard_08-08-2026_08.jpg)
-
 
 ---
 
-## 5.9 Access Grafana
+### 5.9 Access Grafana
 
 Once the Grafana container is running, open your web browser.
 
@@ -553,13 +546,11 @@ Grafana Container
 Grafana Web Interface
 ```
 
-
 ![GrafanaLAB01](images/Grafana_LAB01_Clipboard_08-08-2026_09.jpg)
-
 
 ---
 
-## 5.10 If Grafana Does Not Open
+### 5.10 If Grafana Does Not Open
 
 If the Grafana page does not appear, first verify the containers again:
 
@@ -589,13 +580,11 @@ to stop following the logs.
 
 This does **not** stop the Grafana container.
 
-
 ![GrafanaLAB01](images/Grafana_LAB01_Clipboard_08-08-2026_10.jpg)
-
 
 ---
 
-## 5.11 Stopping the Laboratory
+### 5.11 Stopping the Laboratory
 
 When you finish working with the laboratory, you can stop and remove its containers with:
 
@@ -627,13 +616,11 @@ docker compose down
 Lab Stopped
 ```
 
-
 ![GrafanaLAB01](images/Grafana_LAB01_Clipboard_08-08-2026_11.jpg)
-
 
 ---
 
-## Checkpoint
+### Checkpoint
 
 Before continuing to the next section, confirm that:
 
@@ -650,7 +637,7 @@ Once all items are complete, the local Grafana environment is ready.
 
 ---
 
-# 6. Accessing Grafana
+## 6. Accessing Grafana
 
 After the container starts successfully, open Grafana in your browser.
 
@@ -671,13 +658,11 @@ Important areas include:
 
 We will use these sections progressively throughout the repository.
 
-
 ![GrafanaLAB01](images/Grafana_LAB01_Clipboard_08-08-2026_12.jpg)
-
 
 ---
 
-# 7. Understanding Data Sources
+## 7. Understanding Data Sources
 
 Before Grafana can display useful information, it needs access to data.
 
@@ -698,7 +683,8 @@ InfluxDB ──────────┘
 
 Different laboratories in this repository will explore several of these integrations.
 
-For this introductory lab, we will keep the data source intentionally simple so that we can focus on dashboard construction.
+For this introductory lab, we will keep the data source intentionally simple so that we can focus on dashboard
+construction.
 
 ---
 
@@ -719,13 +705,11 @@ can be configured.
 
 This editor is one of the most important interfaces in Grafana.
 
-
 ![GrafanaLAB01](images/Grafana_LAB01_Clipboard_08-08-2026_13.jpg)
-
 
 ---
 
-# 9. Understanding the Panel Editor
+## 9. Understanding the Panel Editor
 
 A panel combines three fundamental elements:
 
@@ -761,13 +745,11 @@ A technically correct query can still produce a poor dashboard if the visualizat
 
 Dashboard engineering therefore requires both technical and visual decisions.
 
-
 ![GrafanaLAB01](images/Grafana_LAB01_Clipboard_08-08-2026_14.jpg)
-
 
 ---
 
-# 10. Creating a Stat Panel
+## 10. Creating a Stat Panel
 
 Our first visualization will be a **Stat** panel.
 
@@ -807,13 +789,11 @@ Test
 
 A dashboard should communicate clearly without requiring the user to understand the underlying query.
 
-
 ![GrafanaLAB01](images/Grafana_LAB01_Clipboard_08-08-2026_15.jpg)
-
 
 ---
 
-# 11. Creating a Gauge
+## 11. Creating a Gauge
 
 Next, create another panel and select:
 
@@ -841,13 +821,11 @@ Maximum: 100
 
 Later laboratories will use real infrastructure metrics to populate these panels.
 
-
 ![GrafanaLAB01](images/Grafana_LAB01_Clipboard_08-08-2026_16.jpg)
-
 
 ---
 
-# 12. Creating a Time Series
+## 12. Creating a Time Series
 
 Time series visualizations are among the most important tools in observability.
 
@@ -871,22 +849,20 @@ Visualization → Time series
 A time series allows us to answer questions such as:
 
 > Is CPU usage increasing?
-
+>
 > When did the error rate begin to rise?
-
+>
 > Was there a traffic spike before the incident?
-
+>
 > Is system behavior stable over time?
 
 This is one of the reasons time-based visualization is fundamental in monitoring environments.
 
-
 ![GrafanaLAB01](images/Grafana_LAB01_Clipboard_08-08-2026_17.jpg)
-
 
 ---
 
-# 13. Choosing the Correct Visualization
+## 13. Choosing the Correct Visualization
 
 Different questions require different visualizations.
 
@@ -899,7 +875,8 @@ Different questions require different visualizations.
 | What are the detailed values? | Table |
 | How is a total divided among categories? | Pie Chart |
 
-A common dashboard design mistake is selecting a visualization because it looks attractive rather than because it communicates the data effectively.
+A common dashboard design mistake is selecting a visualization because it looks attractive rather than because it
+communicates the data effectively.
 
 The first question should always be:
 
@@ -907,13 +884,11 @@ The first question should always be:
 
 Only after answering that question should the visualization be selected.
 
-
 ![GrafanaLAB01](images/Grafana_LAB01_Clipboard_08-08-2026_18.jpg)
-
 
 ---
 
-# 14. Dashboard Layout
+## 14. Dashboard Layout
 
 Panels should not be positioned randomly.
 
@@ -955,7 +930,7 @@ Details
 
 ---
 
-# 15. Dashboard Design Principles
+## 15. Dashboard Design Principles
 
 Throughout this repository, we will follow several basic principles.
 
@@ -1003,7 +978,7 @@ This repository will explore dashboards for several audiences.
 
 ---
 
-# 16. Saving the Dashboard
+## 16. Saving the Dashboard
 
 After creating the panels:
 
@@ -1025,13 +1000,11 @@ Introductory dashboard demonstrating fundamental Grafana
 visualization and dashboard design concepts.
 ```
 
-
 ![GrafanaLAB01](images/Grafana_LAB01_Clipboard_08-08-2026_19.jpg)
-
 
 ---
 
-# 17. Exporting the Dashboard
+## 17. Exporting the Dashboard
 
 Grafana dashboards can be exported as JSON.
 
@@ -1058,13 +1031,11 @@ grafana-dashboard-design-fundamentals.json
 
 The repository then contains both the documentation and the actual dashboard implementation.
 
-
 ![GrafanaLAB01](images/Grafana_LAB01_Clipboard_08-08-2026_20.jpg)
-
 
 ---
 
-# 18. Dashboard as Code
+## 18. Dashboard as Code
 
 Once exported, the dashboard becomes part of the repository:
 
@@ -1092,13 +1063,11 @@ Storing dashboard definitions in Git provides history, reproducibility, reviewab
 
 Later laboratories will expand this concept using Grafana provisioning.
 
-
 ![GrafanaLAB01](images/Grafana_LAB01_Clipboard_08-08-2026_21.jpg)
-
 
 ---
 
-# 19. Evidence and Documentation
+## 19. Evidence and Documentation
 
 During the laboratory, screenshots should be stored inside:
 
@@ -1121,11 +1090,12 @@ images/
 
 Screenshots should demonstrate meaningful milestones rather than every mouse click.
 
-The 21 existing screenshots use the historical naming pattern `Grafana_LAB01_Clipboard_08-08-2026_NN.jpg` (01–21), not the suggested names above. Screenshots document observed milestones; they do not establish full QA acceptance.
+The 21 existing screenshots use the historical naming pattern `Grafana_LAB01_Clipboard_08-08-2026_NN.jpg` (01–21), not
+the suggested names above. Screenshots document observed milestones; they do not establish full QA acceptance.
 
 ---
 
-# 20. Expected Result
+## 20. Expected Result
 
 At the end of this laboratory, we should have:
 
@@ -1141,7 +1111,7 @@ At the end of this laboratory, we should have:
 
 ---
 
-# 21. Repository Artifacts
+## 21. Repository Artifacts
 
 The current repository contains the following principal artifacts (individual screenshots and `.gitkeep` files omitted):
 
@@ -1164,13 +1134,17 @@ The current repository contains the following principal artifacts (individual sc
 
 Some directories may remain empty during the first stages of the laboratory.
 
-They are intentionally included because they will support future improvements and more advanced Grafana engineering concepts.
+They are intentionally included because they will support future improvements and more advanced Grafana engineering
+concepts.
 
 ---
 
-The files `grafana-dashboard-design-fundamentals.json` (V2 Resource) and `system_overview.json` (Classic) have valid JSON syntax. Import and provisioning compatibility for both models and TestData resolution still require runtime tests. The existing configuration uses `grafana/grafana:latest`, port 3000 published on all interfaces, and default laboratory credentials; use only in an isolated, authorized environment. Record the actual Grafana version before retesting.
+The files `grafana-dashboard-design-fundamentals.json` (V2 Resource) and `system_overview.json` (Classic) have valid
+JSON syntax. Import and provisioning compatibility for both models and TestData resolution still require runtime tests.
+The existing configuration uses `grafana/grafana:latest`, port 3000 published on all interfaces, and default laboratory
+credentials; use only in an isolated, authorized environment. Record the actual Grafana version before retesting.
 
-# 22. What We Learned
+## 22. What We Learned
 
 This laboratory introduced the foundations of Grafana dashboard engineering.
 
@@ -1210,9 +1184,9 @@ These concepts will serve as the foundation for the remaining laboratories in th
 
 ---
 
-# Next Laboratory
+## Next Laboratory
 
-## Lab 02 — Linux Infrastructure Dashboard
+### Lab 02 — Linux Infrastructure Dashboard
 
 [Open Lab 02](../02-linux-infrastructure-dashboard/README.md).
 

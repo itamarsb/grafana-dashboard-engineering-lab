@@ -1,23 +1,27 @@
 name: Validate Grafana Dashboard JSON
 
 on:
+  workflow_dispatch:
   push:
     branches:
       - main
     paths:
       - "**/*.json"
-
+      - ".github/workflows/validate-dashboard-json.yml"
   pull_request:
     branches:
       - main
     paths:
       - "**/*.json"
+      - ".github/workflows/validate-dashboard-json.yml"
+
+permissions:
+  contents: read
 
 jobs:
   validate-json:
     name: Validate JSON Files
     runs-on: ubuntu-latest
-
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -25,20 +29,33 @@ jobs:
       - name: Validate JSON syntax
         shell: bash
         run: |
-          set -e
+          set -euo pipefail
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
 
-          echo "Searching for JSON files..."
+          def reject_constant(value):
+              raise ValueError(f"Non-standard JSON constant: {value}")
 
-          files=$(find . -type f -name "*.json" -not -path "./.git/*")
+          files = sorted(
+              path for path in Path(".").rglob("*.json")
+              if ".git" not in path.parts and path.is_file()
+          )
+          if not files:
+              raise SystemExit("No JSON files found; validation cannot establish dashboard syntax.")
 
-          if [ -z "$files" ]; then
-            echo "No JSON files found."
-            exit 0
-          fi
+          errors = []
+          for path in files:
+              print(f"Validating: {path}", flush=True)
+              try:
+                  with path.open(encoding="utf-8") as source:
+                      json.load(source, parse_constant=reject_constant)
+              except (OSError, UnicodeError, ValueError) as exc:
+                  errors.append(f"{path}: {exc}")
 
-          for file in $files; do
-            echo "Validating: $file"
-            python -m json.tool "$file" > /dev/null
-          done
+          if errors:
+              print("\n".join(errors))
+              raise SystemExit(1)
 
-          echo "All JSON files are valid."
+          print(f"All {len(files)} JSON files are syntactically valid.")
+          PY

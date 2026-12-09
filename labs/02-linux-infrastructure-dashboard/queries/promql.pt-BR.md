@@ -5,7 +5,10 @@
 Este documento contém as consultas PromQL utilizadas ao longo do  
 **LAB 02 — Dashboard de infraestrutura Linux**.
 
-O fluxo pretendido coleta métricas Linux utilizando o **Prometheus Node Exporter**, armazena-as no **Prometheus**, consulta-as utilizando **PromQL** e visualiza-as no **Grafana**. Esta referência contém consultas propostas, não um registro de sua execução. Expressões percentuais com denominadores potencialmente nulos excluem denominadores não positivos; resultados ausentes não equivalem a zero.
+O fluxo pretendido coleta métricas Linux utilizando o **Prometheus Node Exporter**, armazena-as no **Prometheus**,
+consulta-as utilizando **PromQL** e visualiza-as no **Grafana**. Esta referência contém consultas propostas, não um
+registro de sua execução. Expressões percentuais com denominadores potencialmente nulos excluem denominadores não
+positivos; resultados ausentes não equivalem a zero.
 
 ---
 
@@ -32,7 +35,7 @@ Linux Infrastructure Dashboard
 
 ---
 
-# 1. Disponibilidade do Node Exporter
+## 1. Disponibilidade do Node Exporter
 
 Verifica se o Prometheus está coletando com sucesso as métricas do alvo Node Exporter.
 
@@ -53,11 +56,12 @@ Visualização recomendada no Grafana:
 Stat
 ```
 
-Essa consulta indica sucesso da coleta, não disponibilidade do serviço para o usuário final. Uma série ausente é diferente do valor zero.
+Essa consulta indica sucesso da coleta, não disponibilidade do serviço para o usuário final. Uma série ausente é
+diferente do valor zero.
 
 ---
 
-# 2. Disponibilidade do Node Exporter por ambiente
+## 2. Disponibilidade do Node Exporter por ambiente
 
 Se a configuração do Prometheus incluir um label personalizado, como:
 
@@ -87,7 +91,7 @@ production
 
 ---
 
-# 3. Disponibilidade do Node Exporter por hostname
+## 3. Disponibilidade do Node Exporter por hostname
 
 Se a configuração do Prometheus incluir:
 
@@ -108,7 +112,7 @@ Essa abordagem torna-se particularmente útil quando vários hosts Linux são ad
 
 ---
 
-# 4. Tempo de atividade do sistema (uptime)
+## 4. Tempo de atividade do sistema (uptime)
 
 Retorna o tempo durante o qual o host Linux está em execução desde a última inicialização.
 
@@ -134,7 +138,7 @@ O Grafana pode converter automaticamente o valor em dias, horas, minutos e segun
 
 ---
 
-# 5. Horário de inicialização do sistema
+## 5. Horário de inicialização do sistema
 
 Retorna o timestamp Unix correspondente à última inicialização do sistema.
 
@@ -152,7 +156,7 @@ para calcular o tempo de atividade do sistema.
 
 ---
 
-# 6. Número de processadores lógicos da CPU
+## 6. Número de processadores lógicos da CPU
 
 Retorna o número de processadores lógicos detectados em cada host Linux.
 
@@ -193,7 +197,7 @@ Isso pode indicar processos aguardando CPU ou outros recursos do sistema.
 
 ---
 
-# 7. Porcentagem de utilização da CPU
+## 7. Porcentagem de utilização da CPU
 
 Calcula a porcentagem de utilização geral da CPU.
 
@@ -245,11 +249,12 @@ Warning  70% - 85%
 Critical > 85%
 ```
 
-Esses limiares são exemplos para fins de visualização em laboratório e não devem ser interpretados automaticamente como limiares de alerta em produção.
+Esses limiares são exemplos para fins de visualização em laboratório e não devem ser interpretados automaticamente como
+limiares de alerta em produção.
 
 ---
 
-# 8. Utilização da CPU por hostname
+## 8. Utilização da CPU por hostname
 
 Se o label personalizado `hostname` estiver configurado:
 
@@ -270,9 +275,10 @@ Isso produz um agrupamento mais legível para pessoas do que utilizar o label `i
 
 ---
 
-# 9. Utilização da CPU por modo
+## 9. Utilização da CPU por modo
 
-Exibe a atividade da CPU por modo não ocioso do Linux, calculando a média entre processadores lógicos de cada instância e expressando-a em porcentagem. Não some porcentagens individuais de CPU se o painel utilizar uma escala de 0–100%.
+Exibe a atividade da CPU por modo não ocioso do Linux, calculando a média entre processadores lógicos de cada instância
+e expressando-a em porcentagem. Não some porcentagens individuais de CPU se o painel utilizar uma escala de 0–100%.
 
 ```promql
 avg by (instance, mode) (
@@ -314,7 +320,7 @@ Essa consulta ajuda a distinguir se a utilização da CPU é gerada principalmen
 
 ---
 
-# 10. Tempo de CPU em modo usuário
+## 10. Tempo de CPU em modo usuário
 
 Mede a porcentagem média de tempo de CPU em modo usuário entre processadores lógicos.
 
@@ -343,7 +349,7 @@ Percent (0-100)
 
 ---
 
-# 11. Tempo de CPU em modo sistema
+## 11. Tempo de CPU em modo sistema
 
 Mede a porcentagem média de tempo de CPU em modo sistema entre processadores lógicos.
 
@@ -366,7 +372,7 @@ Time series
 
 ---
 
-# 12. Tempo de espera de I/O da CPU (I/O wait)
+## 12. Tempo de espera de I/O da CPU (I/O wait)
 
 Mede a porcentagem de tempo de CPU gasto aguardando operações de I/O.
 
@@ -402,9 +408,10 @@ Um aumento sustentado no tempo de espera de I/O pode indicar:
 
 ---
 
-# 13. Tempo de CPU cedido ao hypervisor (steal time)
+## 13. Tempo de CPU cedido ao hypervisor (steal time)
 
-Mede a porcentagem média de tempo de CPU gasto involuntariamente na espera por uma CPU virtual enquanto o hypervisor atende outras tarefas.
+Mede a porcentagem média de tempo de CPU gasto involuntariamente na espera por uma CPU virtual enquanto o hypervisor
+atende outras tarefas.
 
 ```promql
 avg by (instance) (
@@ -427,7 +434,7 @@ Time series
 
 ---
 
-# 14. Carga média — 1 minuto
+## 14. Carga média — 1 minuto
 
 Retorna a carga média do Linux calculada ao longo de aproximadamente um minuto.
 
@@ -443,7 +450,7 @@ Time series
 
 ---
 
-# 15. Carga média — 5 minutos
+## 15. Carga média — 5 minutos
 
 ```promql
 node_load5{job="node-exporter"}
@@ -457,7 +464,7 @@ Time series
 
 ---
 
-# 16. Carga média — 15 minutos
+## 16. Carga média — 15 minutos
 
 ```promql
 node_load15{job="node-exporter"}
@@ -478,7 +485,7 @@ As três métricas de carga média podem ser exibidas em conjunto para compreend
 
 ---
 
-# 17. Memória total
+## 17. Memória total
 
 Retorna a quantidade total de RAM física detectada pelo Linux.
 
@@ -500,7 +507,7 @@ bytes (IEC)
 
 ---
 
-# 18. Memória disponível
+## 18. Memória disponível
 
 Retorna a quantidade de memória disponível para as aplicações.
 
@@ -522,7 +529,7 @@ bytes (IEC)
 
 ---
 
-# 19. Memória utilizada
+## 19. Memória utilizada
 
 Calcula a quantidade aproximada de memória atualmente em uso.
 
@@ -546,7 +553,7 @@ Time series
 
 ---
 
-# 20. Porcentagem de utilização da memória
+## 20. Porcentagem de utilização da memória
 
 Calcula a utilização da RAM em porcentagem.
 
@@ -585,7 +592,7 @@ Critical > 85%
 
 ---
 
-# 21. Cache de memória
+## 21. Cache de memória
 
 Retorna a memória utilizada como cache dos sistemas de arquivos.
 
@@ -601,7 +608,7 @@ Time series
 
 ---
 
-# 22. Buffers de memória
+## 22. Buffers de memória
 
 Retorna a memória alocada aos buffers do kernel.
 
@@ -617,7 +624,7 @@ Time series
 
 ---
 
-# 23. Swap total
+## 23. Swap total
 
 Retorna a capacidade total de swap configurada.
 
@@ -633,7 +640,7 @@ Stat
 
 ---
 
-# 24. Swap livre
+## 24. Swap livre
 
 ```promql
 node_memory_SwapFree_bytes{job="node-exporter"}
@@ -647,7 +654,7 @@ Stat
 
 ---
 
-# 25. Swap utilizado
+## 25. Swap utilizado
 
 ```promql
 node_memory_SwapTotal_bytes{job="node-exporter"}
@@ -669,7 +676,7 @@ Time series
 
 ---
 
-# 26. Porcentagem de utilização de swap
+## 26. Porcentagem de utilização de swap
 
 ```promql
 (
@@ -696,13 +703,15 @@ Gauge
 > Se o host Linux monitorado não tiver swap configurado,
 > `node_memory_SwapTotal_bytes` poderá ser zero.
 >
-> O filtro do denominador exclui séries com capacidade de swap igual a zero. Trate a ausência de resultado como não aplicável ou indisponível, não como utilização de 0%.
+> O filtro do denominador exclui séries com capacidade de swap igual a zero. Trate a ausência de resultado como não
+> aplicável ou indisponível, não como utilização de 0%.
 
 ---
 
-# 27. Capacidade total dos sistemas de arquivos
+## 27. Capacidade total dos sistemas de arquivos
 
-Retorna a capacidade total dos sistemas de arquivos montados, excluindo sistemas de arquivos temporários ou de contêineres comuns.
+Retorna a capacidade total dos sistemas de arquivos montados, excluindo sistemas de arquivos temporários ou de
+contêineres comuns.
 
 ```promql
 node_filesystem_size_bytes{
@@ -725,7 +734,7 @@ bytes (IEC)
 
 ---
 
-# 28. Espaço disponível nos sistemas de arquivos
+## 28. Espaço disponível nos sistemas de arquivos
 
 ```promql
 node_filesystem_avail_bytes{
@@ -742,7 +751,7 @@ Table
 
 ---
 
-# 29. Espaço utilizado nos sistemas de arquivos
+## 29. Espaço utilizado nos sistemas de arquivos
 
 ```promql
 node_filesystem_size_bytes{
@@ -764,7 +773,7 @@ Table
 
 ---
 
-# 30. Porcentagem de utilização dos sistemas de arquivos
+## 30. Porcentagem de utilização dos sistemas de arquivos
 
 Calcula a utilização dos sistemas de arquivos.
 
@@ -815,7 +824,7 @@ Critical > 85%
 
 ---
 
-# 31. Utilização do sistema de arquivos raiz
+## 31. Utilização do sistema de arquivos raiz
 
 Exibe especificamente a utilização do sistema de arquivos raiz do Linux.
 
@@ -850,9 +859,10 @@ Isso pode fornecer um indicador útil de armazenamento em alto nível.
 
 ---
 
-# 32. Porcentagem de utilização de inodes dos sistemas de arquivos
+## 32. Porcentagem de utilização de inodes dos sistemas de arquivos
 
-O esgotamento do armazenamento pode ocorrer devido à capacidade do disco ou porque todos os inodes disponíveis foram consumidos.
+O esgotamento do armazenamento pode ocorrer devido à capacidade do disco ou porque todos os inodes disponíveis foram
+consumidos.
 
 ```promql
 (
@@ -881,7 +891,7 @@ Bar gauge
 
 ---
 
-# 33. Taxa de leitura de disco
+## 33. Taxa de leitura de disco
 
 Mede os bytes lidos dos dispositivos de armazenamento por segundo.
 
@@ -908,7 +918,7 @@ bytes/sec
 
 ---
 
-# 34. Taxa de gravação em disco
+## 34. Taxa de gravação em disco
 
 Mede os bytes gravados nos dispositivos de armazenamento por segundo.
 
@@ -935,7 +945,7 @@ bytes/sec
 
 ---
 
-# 35. Operações de leitura de disco por segundo
+## 35. Operações de leitura de disco por segundo
 
 ```promql
 rate(
@@ -960,7 +970,7 @@ operations/sec
 
 ---
 
-# 36. Operações de gravação em disco por segundo
+## 36. Operações de gravação em disco por segundo
 
 ```promql
 rate(
@@ -985,7 +995,7 @@ operations/sec
 
 ---
 
-# 37. Utilização de I/O de disco
+## 37. Utilização de I/O de disco
 
 Mede a porcentagem do tempo durante o qual um dispositivo de bloco executa operações de I/O.
 
@@ -1022,9 +1032,10 @@ A interpretação depende de:
 
 ---
 
-# 38. Tempo de leitura de disco
+## 38. Tempo de leitura de disco
 
-Mede a taxa por segundo do tempo acumulado de leitura (segundos de leitura por segundo). Operações concorrentes podem fazer esse valor exceder um; ele não representa latência de leitura nem porcentagem de tempo ocupado do dispositivo.
+Mede a taxa por segundo do tempo acumulado de leitura (segundos de leitura por segundo). Operações concorrentes podem
+fazer esse valor exceder um; ele não representa latência de leitura nem porcentagem de tempo ocupado do dispositivo.
 
 ```promql
 rate(
@@ -1043,9 +1054,10 @@ Time series
 
 ---
 
-# 39. Tempo de gravação em disco
+## 39. Tempo de gravação em disco
 
-Mede a taxa por segundo do tempo acumulado de gravação (segundos de gravação por segundo). Operações concorrentes podem fazer esse valor exceder um; ele não representa latência de gravação nem porcentagem de tempo ocupado do dispositivo.
+Mede a taxa por segundo do tempo acumulado de gravação (segundos de gravação por segundo). Operações concorrentes podem
+fazer esse valor exceder um; ele não representa latência de gravação nem porcentagem de tempo ocupado do dispositivo.
 
 ```promql
 rate(
@@ -1064,7 +1076,7 @@ Time series
 
 ---
 
-# 40. Taxa de recepção de rede
+## 40. Taxa de recepção de rede
 
 Mede o tráfego de rede recebido em bytes por segundo.
 
@@ -1091,7 +1103,7 @@ bytes/sec
 
 ---
 
-# 41. Taxa de transmissão de rede
+## 41. Taxa de transmissão de rede
 
 Mede o tráfego de rede transmitido em bytes por segundo.
 
@@ -1118,7 +1130,7 @@ bytes/sec
 
 ---
 
-# 42. Tráfego de recepção de rede — bits por segundo
+## 42. Tráfego de recepção de rede — bits por segundo
 
 A largura de banda de rede é comumente representada em bits por segundo.
 
@@ -1145,7 +1157,7 @@ bits/sec
 
 ---
 
-# 43. Tráfego de transmissão de rede — bits por segundo
+## 43. Tráfego de transmissão de rede — bits por segundo
 
 ```promql
 rate(
@@ -1170,9 +1182,11 @@ bits/sec
 
 ---
 
-# 44. Tráfego total de recepção de rede
+## 44. Tráfego total de recepção de rede
 
-Agrega bytes recebidos por segundo nas interfaces que não sejam de loopback de cada instância. Interfaces virtuais e físicas podem representar o mesmo tráfego em camadas diferentes; selecione as interfaces relevantes antes de interpretar um total do host.
+Agrega bytes recebidos por segundo nas interfaces que não sejam de loopback de cada instância. Interfaces virtuais e
+físicas podem representar o mesmo tráfego em camadas diferentes; selecione as interfaces relevantes antes de interpretar
+um total do host.
 
 ```promql
 sum by (instance) (
@@ -1193,9 +1207,10 @@ Time series
 
 ---
 
-# 45. Tráfego total de transmissão de rede
+## 45. Tráfego total de transmissão de rede
 
-Agrega bytes transmitidos por segundo nas interfaces que não sejam de loopback de cada instância; aplicam-se as mesmas limitações de seleção de interfaces.
+Agrega bytes transmitidos por segundo nas interfaces que não sejam de loopback de cada instância; aplicam-se as mesmas
+limitações de seleção de interfaces.
 
 ```promql
 sum by (instance) (
@@ -1216,7 +1231,7 @@ Time series
 
 ---
 
-# 46. Erros de recepção de rede
+## 46. Erros de recepção de rede
 
 Mede os erros de recepção de rede por segundo.
 
@@ -1245,7 +1260,7 @@ Erros persistentes podem justificar uma investigação mais aprofundada.
 
 ---
 
-# 47. Erros de transmissão de rede
+## 47. Erros de transmissão de rede
 
 ```promql
 rate(
@@ -1264,7 +1279,7 @@ Time series
 
 ---
 
-# 48. Pacotes descartados na recepção de rede
+## 48. Pacotes descartados na recepção de rede
 
 ```promql
 rate(
@@ -1283,7 +1298,7 @@ Time series
 
 ---
 
-# 49. Pacotes descartados na transmissão de rede
+## 49. Pacotes descartados na transmissão de rede
 
 ```promql
 rate(
@@ -1302,7 +1317,7 @@ Time series
 
 ---
 
-# 50. Pacotes recebidos pela rede por segundo
+## 50. Pacotes recebidos pela rede por segundo
 
 ```promql
 rate(
@@ -1327,7 +1342,7 @@ packets/sec
 
 ---
 
-# 51. Pacotes transmitidos pela rede por segundo
+## 51. Pacotes transmitidos pela rede por segundo
 
 ```promql
 rate(
@@ -1352,7 +1367,7 @@ packets/sec
 
 ---
 
-# 52. Processos em execução
+## 52. Processos em execução
 
 Retorna o número de processos atualmente em execução ou aptos a executar.
 
@@ -1374,7 +1389,7 @@ Time series
 
 ---
 
-# 53. Processos bloqueados
+## 53. Processos bloqueados
 
 Retorna o número de processos bloqueados enquanto aguardam operações de I/O.
 
@@ -1397,7 +1412,7 @@ Um aumento sustentado pode indicar:
 
 ---
 
-# 54. Trocas de contexto da CPU
+## 54. Trocas de contexto da CPU
 
 Mede a taxa de trocas de contexto do Linux.
 
@@ -1424,9 +1439,10 @@ Trocas de contexto são normais, mas grandes variações podem ajudar a identifi
 
 ---
 
-# 55. Interrupções do sistema
+## 55. Interrupções do sistema
 
-Mede a taxa de interrupções informadas pelo contador intr do Linux; as estatísticas de interrupções de software (softirq) são separadas.
+Mede a taxa de interrupções informadas pelo contador intr do Linux; as estatísticas de interrupções de software
+(softirq) são separadas.
 
 ```promql
 rate(
@@ -1444,7 +1460,7 @@ Time series
 
 ---
 
-# 56. Descritores de arquivos alocados
+## 56. Descritores de arquivos alocados
 
 Retorna o número de descritores de arquivos atualmente alocados.
 
@@ -1460,7 +1476,7 @@ Stat
 
 ---
 
-# 57. Número máximo de descritores de arquivos
+## 57. Número máximo de descritores de arquivos
 
 Retorna o número máximo configurado de descritores de arquivos.
 
@@ -1476,7 +1492,7 @@ Stat
 
 ---
 
-# 58. Porcentagem de utilização de descritores de arquivos
+## 58. Porcentagem de utilização de descritores de arquivos
 
 ```promql
 (
@@ -1502,7 +1518,7 @@ Percent (0-100)
 
 ---
 
-# 59. Entropia do sistema
+## 59. Entropia do sistema
 
 Retorna o número de bits de entropia atualmente disponíveis para o kernel Linux.
 
@@ -1512,11 +1528,12 @@ node_entropy_available_bits{job="node-exporter"}
 
 A entropia é utilizada pelo sistema operacional para a geração de números aleatórios criptográficos.
 
-Uma entropia muito baixa pode afetar cargas de trabalho que dependem intensamente da geração segura de números aleatórios.
+Uma entropia muito baixa pode afetar cargas de trabalho que dependem intensamente da geração segura de números
+aleatórios.
 
 ---
 
-# 60. Informações do sistema operacional
+## 60. Informações do sistema operacional
 
 O Node Exporter expõe informações sobre o sistema operacional Linux e o kernel utilizando:
 
@@ -1549,7 +1566,7 @@ Table
 
 ---
 
-# 61. Versão do kernel
+## 61. Versão do kernel
 
 As informações do kernel estão disponíveis por meio do label `release` de:
 
@@ -1577,7 +1594,7 @@ Stat
 
 ---
 
-# 62. Versão do Node Exporter
+## 62. Versão do Node Exporter
 
 Retorna informações sobre o build instalado do Node Exporter.
 
@@ -1602,7 +1619,7 @@ Table
 
 ---
 
-# 63. Duração da coleta do Prometheus
+## 63. Duração da coleta do Prometheus
 
 Mede quanto tempo o Prometheus leva para coletar as métricas do endpoint do Node Exporter.
 
@@ -1624,7 +1641,7 @@ Um valor crescente pode indicar:
 
 ---
 
-# 64. Amostras coletadas pelo Prometheus
+## 64. Amostras coletadas pelo Prometheus
 
 Retorna o número de amostras de métricas coletadas durante cada coleta (scrape).
 
@@ -1642,7 +1659,7 @@ Essa métrica pode ajudar a validar que o Node Exporter está expondo um conjunt
 
 ---
 
-# 65. Sucesso da coleta do Prometheus
+## 65. Sucesso da coleta do Prometheus
 
 A verificação de saúde mais simples continua sendo:
 
@@ -1654,13 +1671,13 @@ O Prometheus gera automaticamente a métrica `up` para cada alvo configurado.
 
 ---
 
-# Funções PromQL utilizadas neste laboratório
+## Funções PromQL utilizadas neste laboratório
 
 As consultas anteriores introduzem vários conceitos fundamentais do PromQL.
 
 ---
 
-## `rate()`
+### `rate()`
 
 Exemplo:
 
@@ -1690,7 +1707,7 @@ significa que o Prometheus deve utilizar amostras coletadas durante os cinco min
 
 ---
 
-## `avg`
+### `avg`
 
 Exemplo:
 
@@ -1708,7 +1725,7 @@ avg(
 
 ---
 
-## `sum`
+### `sum`
 
 Exemplo:
 
@@ -1724,7 +1741,7 @@ sum(
 
 ---
 
-## `count`
+### `count`
 
 Exemplo:
 
@@ -1742,7 +1759,7 @@ Pode ser útil para determinar o número de processadores lógicos da CPU.
 
 ---
 
-## `by()`
+### `by()`
 
 Exemplo:
 
@@ -1770,13 +1787,13 @@ mountpoint
 
 ---
 
-# Tipos de métricas do Prometheus
+## Tipos de métricas do Prometheus
 
 Compreender os tipos de métricas é importante ao escrever consultas PromQL.
 
 ---
 
-## Counter (contador)
+### Counter (contador)
 
 Um contador normalmente aumenta continuamente até que um processo ou uma máquina seja reiniciado.
 
@@ -1802,7 +1819,7 @@ increase()
 
 ---
 
-## Gauge
+### Gauge
 
 Um gauge pode aumentar ou diminuir.
 
@@ -1819,7 +1836,7 @@ Gauges geralmente são consultados diretamente ou utilizados em expressões mate
 
 ---
 
-# Por que utilizar uma janela de cinco minutos?
+## Por que utilizar uma janela de cinco minutos?
 
 A maioria das consultas baseadas em contadores neste laboratório utiliza inicialmente:
 
@@ -1860,9 +1877,10 @@ produz gráficos mais suaves, mas reage mais lentamente a mudanças na infraestr
 
 ---
 
-# `$__rate_interval` do Grafana
+## `$__rate_interval` do Grafana
 
-Quando o dashboard estiver mais profundamente integrado ao Grafana, os intervalos fixos de cálculo de taxa poderão ser substituídos pela variável dinâmica do Grafana:
+Quando o dashboard estiver mais profundamente integrado ao Grafana, os intervalos fixos de cálculo de taxa poderão ser
+substituídos pela variável dinâmica do Grafana:
 
 ```text
 $__rate_interval
@@ -1901,7 +1919,7 @@ Last 7 days
 
 ---
 
-# Futura variável `$instance` do Grafana
+## Futura variável `$instance` do Grafana
 
 Uma versão posterior do dashboard poderá introduzir uma variável do Grafana denominada:
 
@@ -1929,7 +1947,7 @@ Isso permite aos usuários selecionar qual host Linux deverá ser exibido.
 
 ---
 
-# Futura variável `$hostname` do Grafana
+## Futura variável `$hostname` do Grafana
 
 Como este laboratório utiliza um label personalizado do Prometheus denominado:
 
@@ -1963,11 +1981,14 @@ Isso cria um seletor de hosts mais legível para pessoas do que valores brutos n
 
 ---
 
-# Consultas iniciais recomendadas para o dashboard
+## Consultas iniciais recomendadas para o dashboard
 
 Nem todas as consultas documentadas neste arquivo precisam ser utilizadas imediatamente.
 
-A primeira versão operacional do dashboard de infraestrutura Linux pode se concentrar nos indicadores de infraestrutura mais importantes. A tabela lista métricas de origem ou famílias de métricas, nem sempre consultas executáveis de painéis. Utilize a consulta numerada correspondente para taxas, porcentagens e agregações; nomes com curingas são descritivos, não seletores PromQL literais.
+A primeira versão operacional do dashboard de infraestrutura Linux pode se concentrar nos indicadores de infraestrutura
+mais importantes. A tabela lista métricas de origem ou famílias de métricas, nem sempre consultas executáveis de
+painéis. Utilize a consulta numerada correspondente para taxas, porcentagens e agregações; nomes com curingas são
+descritivos, não seletores PromQL literais.
 
 | Painel do dashboard | Consulta / métrica |
 |---|---|
@@ -1991,13 +2012,13 @@ A primeira versão operacional do dashboard de infraestrutura Linux pode se conc
 
 ---
 
-# Seções sugeridas para o dashboard
+## Seções sugeridas para o dashboard
 
 As consultas documentadas aqui poderão ser organizadas posteriormente em seções de dashboards do Grafana.
 
 ---
 
-## Visão geral do sistema
+### Visão geral do sistema
 
 Possíveis painéis:
 
@@ -2011,7 +2032,7 @@ CPU Cores
 
 ---
 
-## CPU
+### CPU
 
 Possíveis painéis:
 
@@ -2025,7 +2046,7 @@ Load Average
 
 ---
 
-## Memória
+### Memória
 
 Possíveis painéis:
 
@@ -2038,7 +2059,7 @@ Swap Usage
 
 ---
 
-## Armazenamento
+### Armazenamento
 
 Possíveis painéis:
 
@@ -2053,7 +2074,7 @@ Disk I/O Utilization
 
 ---
 
-## Rede
+### Rede
 
 Possíveis painéis:
 
@@ -2069,7 +2090,7 @@ Dropped Packets
 
 ---
 
-## Processos e sistema
+### Processos e sistema
 
 Possíveis painéis:
 
@@ -2083,7 +2104,7 @@ File Descriptor Usage
 
 ---
 
-# Validação das consultas
+## Validação das consultas
 
 Antes de utilizar uma consulta no Grafana, ela pode ser testada diretamente na interface web do Prometheus.
 
@@ -2139,7 +2160,7 @@ Se essas métricas retornarem valores válidos, o Node Exporter e o Prometheus e
 
 ---
 
-# Diagnóstico de problemas nas consultas
+## Diagnóstico de problemas nas consultas
 
 Se:
 
@@ -2178,7 +2199,7 @@ node-exporter
 
 ---
 
-# Descoberta de métricas
+## Descoberta de métricas
 
 O Node Exporter expõe métricas brutas por meio de:
 
@@ -2204,7 +2225,7 @@ O Prometheus armazena essas métricas como séries temporais e permite consultá
 
 ---
 
-# Filosofia das consultas do LAB 02
+## Filosofia das consultas do LAB 02
 
 A finalidade deste arquivo não é apenas armazenar consultas prontas para copiar e colar.
 
@@ -2272,7 +2293,7 @@ Essa abordagem torna o dashboard mais fácil de:
 
 ---
 
-# Melhorias futuras
+## Melhorias futuras
 
 Etapas posteriores do LAB 02 poderão introduzir:
 
@@ -2295,7 +2316,7 @@ Etapas posteriores do LAB 02 poderão introduzir:
 
 ---
 
-# Exemplo futuro de regra de gravação (recording rule)
+## Exemplo futuro de regra de gravação (recording rule)
 
 Uma configuração posterior do Prometheus poderia pré-calcular a utilização da CPU.
 
@@ -2327,7 +2348,7 @@ As regras de gravação devem ser introduzidas somente após a compreensão dos 
 
 ---
 
-# Exemplo futuro de alerta
+## Exemplo futuro de alerta
 
 A disponibilidade do Node Exporter poderia futuramente ser monitorada utilizando:
 
@@ -2335,7 +2356,8 @@ A disponibilidade do Node Exporter poderia futuramente ser monitorada utilizando
 up{job="node-exporter"} == 0
 ```
 
-Uma futura regra de alerta poderia detectar falhas de coleta dos alvos configurados do Node Exporter. Isso isoladamente não identifica a causa nem comprova indisponibilidade do host; alvos ausentes exigem detecção separada.
+Uma futura regra de alerta poderia detectar falhas de coleta dos alvos configurados do Node Exporter. Isso isoladamente
+não identifica a causa nem comprova indisponibilidade do host; alvos ausentes exigem detecção separada.
 
 Outras possíveis condições de alerta incluem:
 
@@ -2352,9 +2374,10 @@ Essas condições devem ser tratadas separadamente da construção inicial do da
 
 ---
 
-# Referências
+## Referências
 
-A documentação oficial deve ser tratada como a fonte de referência para o comportamento do Prometheus, PromQL, Node Exporter e Grafana.
+A documentação oficial deve ser tratada como a fonte de referência para o comportamento do Prometheus, PromQL, Node
+Exporter e Grafana.
 
 Referências recomendadas:
 
@@ -2367,7 +2390,7 @@ Referências recomendadas:
 
 ---
 
-# LAB 02 — Dashboard de infraestrutura Linux
+## LAB 02 — Dashboard de infraestrutura Linux
 
 Stack de monitoramento:
 
@@ -2385,4 +2408,5 @@ Grafana
 
 Objetivo do repositório:
 
-> Construir um dashboard reproduzível de monitoramento de infraestrutura Linux, documentando não apenas as visualizações, mas também as métricas, consultas, arquitetura de monitoramento e a fundamentação de cada painel.
+> Construir um dashboard reproduzível de monitoramento de infraestrutura Linux, documentando não apenas as
+> visualizações, mas também as métricas, consultas, arquitetura de monitoramento e a fundamentação de cada painel.

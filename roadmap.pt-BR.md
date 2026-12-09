@@ -4,15 +4,18 @@
 
 ## Estado de implementação
 
-O roadmap define a trilha de aprendizagem pretendida, não um relatório de conclusão. Os estados abaixo descrevem artefatos versionados, não um novo teste operacional.
+O roadmap define a trilha de aprendizagem pretendida, não um relatório de conclusão. Os estados abaixo descrevem
+artefatos versionados, não um novo teste operacional.
 
 | Laboratório | Estado | Evidências e limitações |
 |---|---|---|
 | LAB 01 | `IMPLEMENTED` | Compose, provisionamento, duas exportações JSON e 21 capturas de tela estão versionados; a validação operacional integral não foi comprovada nesta revisão. |
-| LAB 02 | `IN_PROGRESS` | Instruções da Etapa 1, configuração do Prometheus e referência PromQL existentes; checklist de validação e evidências de captura de tela pendentes; JSON do dashboard vazio. |
+| LAB 02 | `IN_PROGRESS` | Instruções da Etapa 1, configuração do Prometheus e referência PromQL existentes; checklist de validação e evidências de captura de tela pendentes; diretório reservado ao dashboard; nenhum JSON importável. |
 | LAB 03–35 | `PLANNED` | Não existem diretórios de laboratórios ou artefatos de implementação neste repositório. |
 
-Consulte o [LAB 01](labs/01-grafana-dashboard-design-fundamentals/README.pt-BR.md) e o [LAB 02](labs/02-linux-infrastructure-dashboard/README.pt-BR.md) para o escopo detalhado. Existem workflows de CI gerais do repositório, mas eles não comprovam a conclusão do LAB 26.
+Consulte o [LAB 01](labs/01-grafana-dashboard-design-fundamentals/README.pt-BR.md) e o
+[LAB 02](labs/02-linux-infrastructure-dashboard/README.pt-BR.md) para o escopo detalhado. Existem workflows de CI gerais
+do repositório, mas eles não comprovam a conclusão do LAB 26.
 
 ## Fase 1 — Fundamentos de engenharia de dashboards
 
@@ -266,7 +269,9 @@ Neste laboratório, adotaremos uma abordagem diferente, construindo um dashboard
 - histórico;
 - fluxo de aprovação.
 
-O Grafana oferece atualmente fluxos de trabalho de Observability as Code (observabilidade como código), provisionamento baseado em arquivos e Git Sync, permitindo armazenar dashboards em repositórios e utilizar controle de versão e pull requests.
+O Grafana oferece atualmente fluxos de trabalho de Observability as Code (observabilidade como código), provisionamento
+baseado em arquivos e Git Sync, permitindo armazenar dashboards em repositórios e utilizar controle de versão e pull
+requests.
 
 ### LAB 26 — Dashboard de CI/CD
 
@@ -308,7 +313,8 @@ As transformações permitem combinar, reorganizar e calcular resultados após o
 - períodos de indisponibilidade;
 - eventos de negócio.
 
-As anotações permitem marcar eventos diretamente nas séries temporais, ajudando a correlacionar alterações e incidentes com o comportamento das métricas.
+As anotações permitem marcar eventos diretamente nas séries temporais, ajudando a correlacionar alterações e incidentes
+com o comportamento das métricas.
 
 ### LAB 30 — Navegação entre dashboards e detalhamento (drill-down)
 
@@ -319,7 +325,8 @@ As anotações permitem marcar eventos diretamente nas séries temporais, ajudan
 - links para runbooks;
 - passagem de intervalos de tempo e variáveis.
 
-O Grafana permite preservar o intervalo de tempo e as variáveis ao navegar entre dashboards, o que é importante para criar uma experiência operacional integrada.
+O Grafana permite preservar o intervalo de tempo e as variáveis ao navegar entre dashboards, o que é importante para
+criar uma experiência operacional integrada.
 
 ---
 
@@ -354,7 +361,8 @@ O Grafana permite preservar o intervalo de tempo e as variáveis ao navegar entr
 - tendência;
 - histórico.
 
-O Grafana Alerting permite criar regras baseadas em métricas e logs de diversas fontes, organizar notificações e acompanhar a resposta operacional.
+O Grafana Alerting permite criar regras baseadas em métricas e logs de diversas fontes, organizar notificações e
+acompanhar a resposta operacional.
 
 ### LAB 34 — Engenharia de desempenho de dashboards
 

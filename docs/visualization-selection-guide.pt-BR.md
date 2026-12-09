@@ -4,18 +4,25 @@
 
 ## 1. Finalidade e escopo
 
-Este guia complementa as [diretrizes de engenharia de dashboards](dashboard-design-guidelines.pt-BR.md) e amplia a seleção de painéis introduzida no [LAB 01](../labs/01-grafana-dashboard-design-fundamentals/README.pt-BR.md). O objetivo é selecionar visualizações conforme a pergunta, a estrutura dos dados e o público-alvo. Os nomes de visualizações do Grafana permanecem em inglês para facilitar sua localização na interface.
+Este guia complementa as [diretrizes de engenharia de dashboards](dashboard-design-guidelines.pt-BR.md) e amplia a
+seleção de painéis introduzida no [LAB 01](../labs/01-grafana-dashboard-design-fundamentals/README.pt-BR.md). O objetivo
+é selecionar visualizações conforme a pergunta, a estrutura dos dados e o público-alvo. Os nomes de visualizações do
+Grafana permanecem em inglês para facilitar sua localização na interface.
 
-As recomendações abrangem exercícios existentes e futuros. Verifique a versão do Grafana, as capacidades da fonte de dados e os formatos de entrada suportados antes de aplicar cada visualização. Os exemplos deste guia não comprovam sua implementação ou validação nos laboratórios.
+As recomendações abrangem exercícios existentes e futuros. Verifique a versão do Grafana, as capacidades da fonte de
+dados e os formatos de entrada suportados antes de aplicar cada visualização. Os exemplos deste guia não comprovam sua
+implementação ou validação nos laboratórios.
 
 ## 2. Processo de seleção
 
 1. Defina a pergunta, o público-alvo e a ação ou decisão apoiada pelo painel.
-2. Identifique se os dados representam um valor atual, uma série temporal, categorias, distribuição, estados, localização ou relacionamentos.
+2. Identifique se os dados representam um valor atual, uma série temporal, categorias, distribuição, estados,
+   localização ou relacionamentos.
 3. Confirme a semântica da consulta, unidade, granularidade, agregação e dimensões.
 4. Selecione a visualização mais simples capaz de responder à pergunta sem ocultar informações relevantes.
 5. Configure títulos, escalas, legendas, reduções, limiares e tratamento de dados ausentes.
-6. Verifique o resultado com dados de referência e os critérios aplicáveis do [checklist de revisão](dashboard-review-checklist.pt-BR.md).
+6. Verifique o resultado com dados de referência e os critérios aplicáveis do
+   [checklist de revisão](dashboard-review-checklist.pt-BR.md).
 
 ## 3. Matriz de seleção
 
@@ -43,29 +50,49 @@ As recomendações abrangem exercícios existentes e futuros. Verifique a versã
 
 ### 4.1 Stat, Gauge e Bar gauge
 
-Um Stat responde rapidamente a uma pergunta sobre um valor reduzido. Documente se a redução representa o último valor, a média, o máximo ou outra operação. Um Gauge acrescenta a relação com uma faixa significativa. Bar gauge é útil para comparar várias grandezas com escala e unidade compatíveis. Um valor reduzido não substitui uma série temporal quando picos ou mudanças são importantes.
+Um Stat responde rapidamente a uma pergunta sobre um valor reduzido. Documente se a redução representa o último valor, a
+média, o máximo ou outra operação. Um Gauge acrescenta a relação com uma faixa significativa. Bar gauge é útil para
+comparar várias grandezas com escala e unidade compatíveis. Um valor reduzido não substitui uma série temporal quando
+picos ou mudanças são importantes.
 
 ### 4.2 Time series, Bar chart e Pie chart
 
-Utilize Time series para preservar a ordem temporal e Bar chart para comparar categorias discretas. Prefira barras a setores quando diferenças pequenas ou comparações precisas forem importantes. Em barras que representam magnitude por comprimento, utilize uma origem zero, salvo uma justificativa explícita e claramente comunicada. Não empilhe séries sobrepostas como se representassem partes aditivas.
+Utilize Time series para preservar a ordem temporal e Bar chart para comparar categorias discretas. Prefira barras a
+setores quando diferenças pequenas ou comparações precisas forem importantes. Em barras que representam magnitude por
+comprimento, utilize uma origem zero, salvo uma justificativa explícita e claramente comunicada. Não empilhe séries
+sobrepostas como se representassem partes aditivas.
 
 ### 4.3 Histogram, Heatmap e percentis
 
-Histogram representa uma distribuição em intervalos de valores; Heatmap permite acompanhar distribuições ao longo do tempo. Diferencie observações brutas de dados previamente agrupados em buckets. Em histogramas clássicos do Prometheus, as séries com sufixo `_bucket` são cumulativas por limite superior; preserve os limites e use a configuração de consulta e formato apropriada para evitar contagem duplicada. Não construa uma distribuição de requisições individuais a partir de médias por intervalo.
+Histogram representa uma distribuição em intervalos de valores; Heatmap permite acompanhar distribuições ao longo do
+tempo. Diferencie observações brutas de dados previamente agrupados em buckets. Em histogramas clássicos do Prometheus,
+as séries com sufixo `_bucket` são cumulativas por limite superior; preserve os limites e use a configuração de consulta
+e formato apropriada para evitar contagem duplicada. Não construa uma distribuição de requisições individuais a partir
+de médias por intervalo.
 
-Um gráfico temporal de P50, P95 e P99 é uma visão complementar, não uma distribuição completa. Identifique o percentil, a unidade e a janela de observação. Não calcule a média de percentis de grupos distintos para obter um percentil global.
+Um gráfico temporal de P50, P95 e P99 é uma visão complementar, não uma distribuição completa. Identifique o percentil,
+a unidade e a janela de observação. Não calcule a média de percentis de grupos distintos para obter um percentil global.
 
 ### 4.4 State timeline e Status history
 
-Escolha State timeline quando o interesse está nas transições e intervalos de estados. Escolha Status history quando a sequência de observações discretas periódicas é a informação principal. Defina mapeamentos de valores, o significado de cada estado e o comportamento em lacunas de coleta. A resolução da coleta limita a precisão do instante de transição; ausência de amostra não equivale automaticamente a falha nem a sucesso.
+Escolha State timeline quando o interesse está nas transições e intervalos de estados. Escolha Status history quando a
+sequência de observações discretas periódicas é a informação principal. Defina mapeamentos de valores, o significado de
+cada estado e o comportamento em lacunas de coleta. A resolução da coleta limita a precisão do instante de transição;
+ausência de amostra não equivale automaticamente a falha nem a sucesso.
 
 ### 4.5 Geomap, XY chart, Logs, Traces e Node graph
 
-Utilize Geomap somente com localização válida e granularidade geográfica pertinente. Utilize XY chart para pares de observações comparáveis; associação visual não comprova causalidade. Logs e Traces apoiam a investigação de eventos e requisições quando os dados correspondentes estão disponíveis. Node graph exige nós e arestas com relacionamentos definidos, não uma topologia presumida. Não exponha coordenadas sensíveis, identificadores pessoais ou conteúdo confidencial em dashboards públicos.
+Utilize Geomap somente com localização válida e granularidade geográfica pertinente. Utilize XY chart para pares de
+observações comparáveis; associação visual não comprova causalidade. Logs e Traces apoiam a investigação de eventos e
+requisições quando os dados correspondentes estão disponíveis. Node graph exige nós e arestas com relacionamentos
+definidos, não uma topologia presumida. Não exponha coordenadas sensíveis, identificadores pessoais ou conteúdo
+confidencial em dashboards públicos.
 
 ## 5. Exemplos de aplicação no LAB 02
 
-As sugestões abaixo utilizam consultas da [referência PromQL do LAB 02](../labs/02-linux-infrastructure-dashboard/queries/promql.pt-BR.md). São propostas de design, não evidências de painéis já construídos.
+As sugestões abaixo utilizam consultas da
+[referência PromQL do LAB 02](../labs/02-linux-infrastructure-dashboard/queries/promql.pt-BR.md). São propostas de
+design, não evidências de painéis já construídos.
 
 | Pergunta ou indicador | Visualização sugerida | Consulta de referência | Consideração |
 |---|---|---|---|
@@ -77,16 +104,24 @@ As sugestões abaixo utilizam consultas da [referência PromQL do LAB 02](../lab
 
 ## 6. Configuração e prevenção de erros
 
-- Verifique a saída da consulta antes de alterar a aparência do painel; opções de exibição não corrigem cálculos incorretos.
+- Verifique a saída da consulta antes de alterar a aparência do painel; opções de exibição não corrigem cálculos
+  incorretos.
 - Utilize unidades e escalas consistentes. Diferencie proporções de 0–1 e porcentagens de 0–100.
-- Documente janelas temporais, funções de redução e significado dos agrupamentos. Não combine dados incompatíveis apenas para preencher um gráfico.
+- Documente janelas temporais, funções de redução e significado dos agrupamentos. Não combine dados incompatíveis apenas
+  para preencher um gráfico.
 - Utilize cores com significado consistente e rótulos legíveis; não dependa exclusivamente de cores para indicar status.
-- Preserve dados ausentes, valores zero e erros de consulta como condições distintas. Verifique o comportamento em lacunas, dados desatualizados e mudanças de estado.
-- Limite a cardinalidade, o número de categorias e a densidade de séries conforme a pergunta e a capacidade do ambiente. Meça o desempenho antes de afirmar uma melhoria.
+- Preserve dados ausentes, valores zero e erros de consulta como condições distintas. Verifique o comportamento em
+  lacunas, dados desatualizados e mudanças de estado.
+- Limite a cardinalidade, o número de categorias e a densidade de séries conforme a pergunta e a capacidade do ambiente.
+  Meça o desempenho antes de afirmar uma melhoria.
 
 ## 7. Revisão e evidências
 
-Aplique os critérios B-01 a B-08, C-01 a C-05 e D-01 a D-05 do [checklist de revisão](dashboard-review-checklist.pt-BR.md), conforme o escopo. Verifique a compatibilidade de formatos de dados, a apresentação de valores conhecidos e o comportamento nos casos de fronteira. Registre consultas, unidades, configurações, versões, condições de teste e evidências associadas. A existência de um tipo de painel ou de uma captura de tela não comprova a precisão das métricas.
+Aplique os critérios B-01 a B-08, C-01 a C-05 e D-01 a D-05 do
+[checklist de revisão](dashboard-review-checklist.pt-BR.md), conforme o escopo. Verifique a compatibilidade de formatos
+de dados, a apresentação de valores conhecidos e o comportamento nos casos de fronteira. Registre consultas, unidades,
+configurações, versões, condições de teste e evidências associadas. A existência de um tipo de painel ou de uma captura
+de tela não comprova a precisão das métricas.
 
 ## 8. Referências
 

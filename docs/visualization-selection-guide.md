@@ -4,18 +4,25 @@
 
 ## 1. Purpose and scope
 
-This guide complements the [dashboard design guidelines](dashboard-design-guidelines.md) and extends the panel selection introduced in [LAB 01](../labs/01-grafana-dashboard-design-fundamentals/README.md). Its purpose is to select visualizations according to the question, data shape, and intended audience. Grafana visualization names remain in English to help locate them in the interface.
+This guide complements the [dashboard design guidelines](dashboard-design-guidelines.md) and extends the panel selection
+introduced in [LAB 01](../labs/01-grafana-dashboard-design-fundamentals/README.md). Its purpose is to select
+visualizations according to the question, data shape, and intended audience. Grafana visualization names remain in
+English to help locate them in the interface.
 
-The recommendations cover existing and future exercises. Check the Grafana version, data-source capabilities, and supported input formats before applying each visualization. Examples in this guide do not establish implementation or validation in the laboratories.
+The recommendations cover existing and future exercises. Check the Grafana version, data-source capabilities, and
+supported input formats before applying each visualization. Examples in this guide do not establish implementation or
+validation in the laboratories.
 
 ## 2. Selection process
 
 1. Define the question, intended audience, and action or decision supported by the panel.
-2. Identify whether the data represents a current value, time series, categories, distribution, states, location, or relationships.
+2. Identify whether the data represents a current value, time series, categories, distribution, states, location, or
+   relationships.
 3. Confirm query semantics, unit, granularity, aggregation, and dimensions.
 4. Select the simplest visualization that answers the question without hiding relevant information.
 5. Configure titles, scales, legends, reductions, thresholds, and missing-data handling.
-6. Verify the result against reference data and applicable criteria in the [review checklist](dashboard-review-checklist.md).
+6. Verify the result against reference data and applicable criteria in the
+   [review checklist](dashboard-review-checklist.md).
 
 ## 3. Selection matrix
 
@@ -43,29 +50,47 @@ The recommendations cover existing and future exercises. Check the Grafana versi
 
 ### 4.1 Stat, Gauge, and Bar gauge
 
-A Stat quickly answers a question about a reduced value. Document whether the reduction is the latest value, mean, maximum, or another operation. A Gauge adds the relationship to a meaningful range. Bar gauge helps compare multiple quantities with compatible scales and units. A reduced value does not replace a time series when peaks or changes matter.
+A Stat quickly answers a question about a reduced value. Document whether the reduction is the latest value, mean,
+maximum, or another operation. A Gauge adds the relationship to a meaningful range. Bar gauge helps compare multiple
+quantities with compatible scales and units. A reduced value does not replace a time series when peaks or changes
+matter.
 
 ### 4.2 Time series, Bar chart, and Pie chart
 
-Use Time series to preserve temporal order and Bar chart to compare discrete categories. Prefer bars to slices when small differences or precise comparisons matter. For bars encoding magnitude by length, use a zero baseline unless an exception is explicitly justified and clearly communicated. Do not stack overlapping series as if they were additive parts.
+Use Time series to preserve temporal order and Bar chart to compare discrete categories. Prefer bars to slices when
+small differences or precise comparisons matter. For bars encoding magnitude by length, use a zero baseline unless an
+exception is explicitly justified and clearly communicated. Do not stack overlapping series as if they were additive
+parts.
 
 ### 4.3 Histogram, Heatmap, and percentiles
 
-Histogram represents a distribution across value ranges; Heatmap can show distributions over time. Distinguish raw observations from pre-bucketed data. In classic Prometheus histograms, series with the `_bucket` suffix are cumulative by upper bound; preserve bucket boundaries and use the appropriate query and format configuration to avoid double counting. Do not build a distribution of individual requests from interval averages.
+Histogram represents a distribution across value ranges; Heatmap can show distributions over time. Distinguish raw
+observations from pre-bucketed data. In classic Prometheus histograms, series with the `_bucket` suffix are cumulative
+by upper bound; preserve bucket boundaries and use the appropriate query and format configuration to avoid double
+counting. Do not build a distribution of individual requests from interval averages.
 
-A time series of P50, P95, and P99 is a complementary view, not a full distribution. Identify the percentile, unit, and observation window. Do not average percentiles from separate groups to obtain an overall percentile.
+A time series of P50, P95, and P99 is a complementary view, not a full distribution. Identify the percentile, unit, and
+observation window. Do not average percentiles from separate groups to obtain an overall percentile.
 
 ### 4.4 State timeline and Status history
 
-Choose State timeline when transitions and state intervals are the focus. Choose Status history when the sequence of periodic discrete observations is the primary information. Define value mappings, the meaning of each state, and behavior during collection gaps. Sampling resolution limits transition-time accuracy; an absent sample does not automatically mean failure or success.
+Choose State timeline when transitions and state intervals are the focus. Choose Status history when the sequence of
+periodic discrete observations is the primary information. Define value mappings, the meaning of each state, and
+behavior during collection gaps. Sampling resolution limits transition-time accuracy; an absent sample does not
+automatically mean failure or success.
 
 ### 4.5 Geomap, XY chart, Logs, Traces, and Node graph
 
-Use Geomap only with valid locations and relevant geographic granularity. Use XY chart for comparable paired observations; visual association does not establish causation. Logs and Traces support event and request investigation when corresponding data is available. Node graph requires nodes and edges with defined relationships, not an assumed topology. Do not expose sensitive coordinates, personal identifiers, or confidential content in public dashboards.
+Use Geomap only with valid locations and relevant geographic granularity. Use XY chart for comparable paired
+observations; visual association does not establish causation. Logs and Traces support event and request investigation
+when corresponding data is available. Node graph requires nodes and edges with defined relationships, not an assumed
+topology. Do not expose sensitive coordinates, personal identifiers, or confidential content in public dashboards.
 
 ## 5. LAB 02 application examples
 
-The suggestions below use queries from the [LAB 02 PromQL reference](../labs/02-linux-infrastructure-dashboard/queries/promql.md). They are design proposals, not evidence of completed panels.
+The suggestions below use queries from the
+[LAB 02 PromQL reference](../labs/02-linux-infrastructure-dashboard/queries/promql.md). They are design proposals, not
+evidence of completed panels.
 
 | Question or indicator | Suggested visualization | Reference query | Consideration |
 |---|---|---|---|
@@ -79,14 +104,20 @@ The suggestions below use queries from the [LAB 02 PromQL reference](../labs/02-
 
 - Verify query output before changing panel appearance; display options do not correct incorrect calculations.
 - Use consistent units and scales. Distinguish 0–1 ratios from 0–100 percentages.
-- Document time windows, reduction functions, and grouping semantics. Do not combine incompatible data merely to populate a chart.
+- Document time windows, reduction functions, and grouping semantics. Do not combine incompatible data merely to
+  populate a chart.
 - Use colors with consistent meaning and readable labels; do not rely on color alone to indicate status.
-- Preserve missing data, zero values, and query errors as distinct conditions. Verify behavior during gaps, stale data, and state changes.
-- Limit cardinality, category count, and series density according to the question and environment capacity. Measure performance before claiming improvement.
+- Preserve missing data, zero values, and query errors as distinct conditions. Verify behavior during gaps, stale data,
+  and state changes.
+- Limit cardinality, category count, and series density according to the question and environment capacity. Measure
+  performance before claiming improvement.
 
 ## 7. Review and evidence
 
-Apply criteria B-01 through B-08, C-01 through C-05, and D-01 through D-05 of the [review checklist](dashboard-review-checklist.md) as appropriate to scope. Verify data-format compatibility, presentation of known values, and behavior at boundaries. Record queries, units, configuration, versions, test conditions, and associated evidence. The presence of a panel type or screenshot does not establish metric correctness.
+Apply criteria B-01 through B-08, C-01 through C-05, and D-01 through D-05 of the
+[review checklist](dashboard-review-checklist.md) as appropriate to scope. Verify data-format compatibility,
+presentation of known values, and behavior at boundaries. Record queries, units, configuration, versions, test
+conditions, and associated evidence. The presence of a panel type or screenshot does not establish metric correctness.
 
 ## 8. References
 

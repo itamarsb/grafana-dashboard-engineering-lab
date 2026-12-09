@@ -1,38 +1,53 @@
-<p align="center">
-    <img src="docs/images/grafana_lab_overview_11_27_36.png">
-</p>
-
 # Grafana Dashboard Engineering Lab
 
 **Idioma:** [English (US)](README.md) | **Português (Brasil)**
 
-Laboratório prático de engenharia de dashboards Grafana operacionais, técnicos, executivos e voltados a clientes, utilizando Prometheus, OpenTelemetry, APIs, bancos de dados SQL, exporters e múltiplas fontes de dados.
+![Visão geral do Grafana Dashboard Engineering Lab](docs/images/grafana_lab_overview_11_27_36.png)
 
-Consulte o [roadmap do projeto](roadmap.pt-BR.md) para conhecer a trilha de aprendizagem planejada e o escopo dos laboratórios.
+Laboratório prático de engenharia de dashboards Grafana operacionais, técnicos, executivos e voltados a clientes,
+utilizando Prometheus, OpenTelemetry, APIs, bancos de dados SQL, exporters e múltiplas fontes de dados.
 
-Comece pelo [Lab 01 — Fundamentos de design de dashboards Grafana](labs/01-grafana-dashboard-design-fundamentals/README.pt-BR.md) e prossiga para o [Lab 02 — Dashboard de infraestrutura Linux](labs/02-linux-infrastructure-dashboard/README.pt-BR.md).
+Consulte o [roadmap do projeto](roadmap.pt-BR.md) para conhecer a trilha de aprendizagem planejada e o escopo dos
+laboratórios.
 
-Consulte as [diretrizes de engenharia de dashboards](docs/dashboard-design-guidelines.pt-BR.md) para conhecer as recomendações de design e revisão e o [checklist de revisão de dashboards](docs/dashboard-review-checklist.pt-BR.md) para garantia de qualidade.
+Comece pelo
+[Lab 01 — Fundamentos de design de dashboards Grafana](labs/01-grafana-dashboard-design-fundamentals/README.pt-BR.md) e
+prossiga para o [Lab 02 — Dashboard de infraestrutura Linux](labs/02-linux-infrastructure-dashboard/README.pt-BR.md).
 
-Consulte as [convenções de nomenclatura](docs/naming-conventions.pt-BR.md) para padronizar identificadores e nomes de artefatos.
+Consulte as [diretrizes de engenharia de dashboards](docs/dashboard-design-guidelines.pt-BR.md) para conhecer as
+recomendações de design e revisão e o [checklist de revisão de dashboards](docs/dashboard-review-checklist.pt-BR.md)
+para garantia de qualidade.
 
-Consulte o [guia de seleção de visualizações](docs/visualization-selection-guide.pt-BR.md) para escolher painéis e evitar erros comuns de interpretação.
+Consulte as [convenções de nomenclatura](docs/naming-conventions.pt-BR.md) para padronizar identificadores e nomes de
+artefatos.
 
-Consulte os [princípios de dashboards executivos](docs/executive-dashboard-principles.pt-BR.md) para indicadores orientados a decisões, objetivos de serviço e contexto de negócio.
+Consulte o [guia de seleção de visualizações](docs/visualization-selection-guide.pt-BR.md) para escolher painéis e
+evitar erros comuns de interpretação.
 
-Utilize o [template de requisitos de dashboards](templates/dashboard-requirements-template.pt-BR.md) para definir o escopo pretendido e os critérios de aceitação, e o [template de README dos laboratórios](templates/lab-readme-template.pt-BR.md) para documentar a implementação e a validação.
+Consulte os [princípios de dashboards executivos](docs/executive-dashboard-principles.pt-BR.md) para indicadores
+orientados a decisões, objetivos de serviço e contexto de negócio.
 
-Utilize o [template de revisão de dashboards](templates/dashboard-review-template.pt-BR.md) para registrar resultados, evidências e ações corretivas.
+Utilize o [template de requisitos de dashboards](templates/dashboard-requirements-template.pt-BR.md) para definir o
+escopo pretendido e os critérios de aceitação, e o
+[template de README dos laboratórios](templates/lab-readme-template.pt-BR.md) para documentar a implementação e a
+validação.
 
-Utilize o [template de resumo executivo](templates/executive-summary-template.pt-BR.md) para comunicar indicadores, riscos e decisões sustentados por evidências.
+Utilize o [template de revisão de dashboards](templates/dashboard-review-template.pt-BR.md) para registrar resultados,
+evidências e ações corretivas.
 
-Para contribuições, utilize o [template de pull requests](.github/pull_request_template.pt-BR.md) para registrar o escopo, os testes, as evidências e as limitações das alterações. A versão em inglês permanece como template padrão do GitHub.
+Utilize o [template de resumo executivo](templates/executive-summary-template.pt-BR.md) para comunicar indicadores,
+riscos e decisões sustentados por evidências.
+
+Para contribuições, utilize o [template de pull requests](.github/pull_request_template.pt-BR.md) para registrar o
+escopo, os testes, as evidências e as limitações das alterações. A versão em inglês permanece como template padrão do
+GitHub.
 
 ---
 
 ## Estrutura do repositório
 
-Estrutura dos artefatos versionados. Para simplificar a apresentação, os arquivos `.gitkeep` e os nomes individuais das 21 capturas de tela do LAB 01 foram omitidos.
+Estrutura dos artefatos versionados. Para simplificar a apresentação, os arquivos `.gitkeep` e os nomes individuais das
+21 capturas de tela do LAB 01 foram omitidos.
 
 ```text
 grafana-dashboard-engineering-lab/
@@ -44,6 +59,7 @@ grafana-dashboard-engineering-lab/
 │       ├── markdown-lint.yml
 │       └── validate-dashboard-json.yml
 ├── .gitignore
+├── .markdownlint.yaml
 ├── LICENSE
 ├── README.md
 ├── README.pt-BR.md
@@ -82,7 +98,6 @@ grafana-dashboard-engineering-lab/
 │       ├── README.md
 │       ├── README.pt-BR.md
 │       ├── dashboards/
-│       │   └── linux-infrastructure-dashboard.json
 │       ├── images/
 │       ├── prometheus/
 │       │   └── prometheus.yml
@@ -112,7 +127,8 @@ grafana-dashboard-engineering-lab/
 
 ## Estrutura interna de cada laboratório
 
-Cada laboratório funciona como um projeto independente. A estrutura-alvo ilustrativa a seguir inclui arquivos e diretórios planejados; não representa a árvore atual do LAB 02.
+Cada laboratório funciona como um projeto independente. A estrutura-alvo ilustrativa a seguir inclui arquivos e
+diretórios planejados; não representa a árvore atual do LAB 02.
 
 ```markdown
 
@@ -142,9 +158,12 @@ labs/02-linux-infrastructure-dashboard/
 
 ## Arquitetura
 
-Consulte o [guia de arquitetura do repositório](docs/repository-architecture.pt-BR.md) para conhecer as responsabilidades dos componentes, a organização dos laboratórios e a distinção entre o escopo planejado e os artefatos existentes.
+Consulte o [guia de arquitetura do repositório](docs/repository-architecture.pt-BR.md) para conhecer as
+responsabilidades dos componentes, a organização dos laboratórios e a distinção entre o escopo planejado e os artefatos
+existentes.
 
-O diagrama abaixo representa a arquitetura conceitual da trilha de aprendizagem; as integrações não constituem uma plataforma única implantada ou validada.
+O diagrama abaixo representa a arquitetura conceitual da trilha de aprendizagem; as integrações não constituem uma
+plataforma única implantada ou validada.
 
 ```mermaid
 flowchart TB
@@ -210,6 +229,8 @@ flowchart TB
 
 <p align="center">
 
-<a href="https://info.flagcounter.com/fvOS"><img src="https://s01.flagcounter.com/count/fvOS/bg_FFFFFF/txt_000000/border_CCCCCC/columns_8/maxflags_100/viewers_0/labels_1/pageviews_1/flags_0/percent_0/" alt="Contador de visitantes" border="0"></a>
+<a href="https://info.flagcounter.com/fvOS"><img
+src="https://s01.flagcounter.com/count/fvOS/bg_FFFFFF/txt_000000/border_CCCCCC/columns_8/maxflags_100/viewers_0/labels_1/pageviews_1/flags_0/percent_0/"
+alt="Contador de visitantes" border="0"></a>
 
 </p>
