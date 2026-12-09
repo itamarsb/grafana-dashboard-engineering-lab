@@ -47,7 +47,7 @@ Use the following proposed assessment vocabulary for this report. It describes K
 | `OFF_TARGET` | A valid observation does not satisfy the documented target. |
 | `NOT_ASSESSED` | No valid observation, agreed target, or sufficient context for assessment. |
 
-Record trend direction independently of target assessment. An indicator can meet its target while deteriorating. Specify the unit and whether the change is absolute, relative, or in percentage points. Apply warning criteria only when documented; do not invent targets or thresholds. Mark unavailable values explicitly rather than replacing them with zero. Avoid averaging service percentages or percentiles without a valid aggregation method.
+When assigning a single assessment, use `NOT_ASSESSED` if required data or the agreed target is unavailable; otherwise use `OFF_TARGET` before `AT_RISK`, and `AT_RISK` before `ON_TARGET`. Record trend direction independently of target assessment. An indicator can meet its target while deteriorating. Specify the unit and whether the change is absolute, relative, or in percentage points. Apply warning criteria only when documented; do not invent targets or thresholds. Mark unavailable values explicitly rather than replacing them with zero. Avoid averaging service percentages or percentiles without a valid aggregation method.
 
 ## 4. Reliability and service-level performance
 

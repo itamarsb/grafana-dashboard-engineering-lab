@@ -1121,7 +1121,7 @@ images/
 
 Screenshots should demonstrate meaningful milestones rather than every mouse click.
 
-They serve as evidence that the laboratory was actually implemented and tested.
+The 21 existing screenshots use the historical naming pattern `Grafana_LAB01_Clipboard_08-08-2026_NN.jpg` (01–21), not the suggested names above. Screenshots document observed milestones; they do not establish full QA acceptance.
 
 ---
 
@@ -1143,30 +1143,20 @@ At the end of this laboratory, we should have:
 
 # 21. Repository Artifacts
 
-After completing the lab, the directory should contain approximately:
+The current repository contains the following principal artifacts (individual screenshots and `.gitkeep` files omitted):
 
 ```text
 01-grafana-dashboard-design-fundamentals/
-│
 ├── README.md
-├── docker-compose.yml
-│
+├── README.pt-BR.md
 ├── dashboards/
-│   └── grafana-dashboard-design-fundamentals.json
-│
+│   ├── grafana-dashboard-design-fundamentals.json
+│   └── system_overview.json
+├── docker-compose.yml
 ├── images/
-│   ├── 01-grafana-home.png
-│   ├── 02-new-dashboard.png
-│   ├── 03-panel-editor.png
-│   ├── 04-stat-panel.png
-│   ├── 05-gauge-panel.png
-│   ├── 06-time-series-panel.png
-│   └── 07-final-dashboard.png
-│
 ├── provisioning/
 │   ├── dashboards.yml
 │   └── datasources.yml
-│
 ├── queries/
 ├── sample-data/
 └── scripts/
@@ -1177,6 +1167,8 @@ Some directories may remain empty during the first stages of the laboratory.
 They are intentionally included because they will support future improvements and more advanced Grafana engineering concepts.
 
 ---
+
+The files `grafana-dashboard-design-fundamentals.json` (V2 Resource) and `system_overview.json` (Classic) have valid JSON syntax. Import and provisioning compatibility for both models and TestData resolution still require runtime tests. The existing configuration uses `grafana/grafana:latest`, port 3000 published on all interfaces, and default laboratory credentials; use only in an isolated, authorized environment. Record the actual Grafana version before retesting.
 
 # 22. What We Learned
 

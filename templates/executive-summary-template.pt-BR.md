@@ -47,7 +47,7 @@ Utilize o vocabulário de avaliação proposto a seguir para este relatório. El
 | `OFF_TARGET` | Uma observação válida não satisfaz a meta documentada. |
 | `NOT_ASSESSED` | Sem observação válida, meta acordada ou contexto suficiente para avaliação. |
 
-Registre a direção da tendência independentemente da avaliação da meta. Um indicador pode cumprir sua meta enquanto se deteriora. Especifique a unidade e se a variação é absoluta, relativa ou em pontos percentuais. Aplique critérios de alerta somente quando documentados; não invente metas ou limiares. Identifique valores indisponíveis explicitamente, em vez de substituí-los por zero. Evite calcular médias de porcentagens de serviços ou percentis sem um método válido de agregação.
+Ao atribuir uma única avaliação, utilize `NOT_ASSESSED` se os dados necessários ou a meta acordada estiverem indisponíveis; caso contrário, priorize `OFF_TARGET` sobre `AT_RISK` e `AT_RISK` sobre `ON_TARGET`. Registre a direção da tendência independentemente da avaliação da meta. Um indicador pode cumprir sua meta enquanto se deteriora. Especifique a unidade e se a variação é absoluta, relativa ou em pontos percentuais. Aplique critérios de alerta somente quando documentados; não invente metas ou limiares. Identifique valores indisponíveis explicitamente, em vez de substituí-los por zero. Evite calcular médias de porcentagens de serviços ou percentis sem um método válido de agregação.
 
 ## 4. Confiabilidade e desempenho dos níveis de serviço
 

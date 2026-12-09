@@ -5,7 +5,7 @@
 Este documento contém as consultas PromQL utilizadas ao longo do  
 **LAB 02 — Dashboard de infraestrutura Linux**.
 
-As métricas são coletadas de um host Linux utilizando o **Prometheus Node Exporter**, armazenadas pelo **Prometheus**, consultadas utilizando **PromQL** e visualizadas no **Grafana**.
+O fluxo pretendido coleta métricas Linux utilizando o **Prometheus Node Exporter**, armazena-as no **Prometheus**, consulta-as utilizando **PromQL** e visualiza-as no **Grafana**. Esta referência contém consultas propostas, não um registro de sua execução. Expressões percentuais com denominadores potencialmente nulos excluem denominadores não positivos; resultados ausentes não equivalem a zero.
 
 ---
 
@@ -45,7 +45,7 @@ Valores esperados:
 | Valor | Significado |
 |------:|---------|
 | `1` | O Node Exporter está acessível |
-| `0` | O Node Exporter está indisponível |
+| `0` | O Prometheus não conseguiu coletar o alvo configurado |
 
 Visualização recomendada no Grafana:
 
@@ -53,7 +53,7 @@ Visualização recomendada no Grafana:
 Stat
 ```
 
-Essa consulta pode ser utilizada para criar um indicador simples de disponibilidade da infraestrutura.
+Essa consulta indica sucesso da coleta, não disponibilidade do serviço para o usuário final. Uma série ausente é diferente do valor zero.
 
 ---
 
@@ -272,10 +272,10 @@ Isso produz um agrupamento mais legível para pessoas do que utilizar o label `i
 
 # 9. Utilização da CPU por modo
 
-Exibe a atividade da CPU agrupada por modo de CPU do Linux.
+Exibe a atividade da CPU por modo não ocioso do Linux, calculando a média entre processadores lógicos de cada instância e expressando-a em porcentagem. Não some porcentagens individuais de CPU se o painel utilizar uma escala de 0–100%.
 
 ```promql
-sum by (instance, mode) (
+avg by (instance, mode) (
   rate(
     node_cpu_seconds_total{
       job="node-exporter",
@@ -316,7 +316,7 @@ Essa consulta ajuda a distinguir se a utilização da CPU é gerada principalmen
 
 # 10. Tempo de CPU em modo usuário
 
-Mede o tempo de CPU empregado na execução de processos em espaço de usuário.
+Mede a porcentagem média de tempo de CPU em modo usuário entre processadores lógicos.
 
 ```promql
 avg by (instance) (
@@ -345,7 +345,7 @@ Percent (0-100)
 
 # 11. Tempo de CPU em modo sistema
 
-Mede o tempo de CPU empregado na execução de operações do kernel.
+Mede a porcentagem média de tempo de CPU em modo sistema entre processadores lógicos.
 
 ```promql
 avg by (instance) (
@@ -404,7 +404,7 @@ Um aumento sustentado no tempo de espera de I/O pode indicar:
 
 # 13. Tempo de CPU cedido ao hypervisor (steal time)
 
-Mede o tempo de CPU gasto involuntariamente na espera por uma CPU virtual enquanto o hypervisor atende outra máquina virtual.
+Mede a porcentagem média de tempo de CPU gasto involuntariamente na espera por uma CPU virtual enquanto o hypervisor atende outras tarefas.
 
 ```promql
 avg by (instance) (
@@ -559,6 +559,8 @@ Calcula a utilização da RAM em porcentagem.
     node_memory_MemTotal_bytes{job="node-exporter"}
   )
 ) * 100
+and
+(node_memory_MemTotal_bytes{job="node-exporter"} > 0)
 ```
 
 Visualização recomendada:
@@ -679,6 +681,8 @@ Time series
   /
   node_memory_SwapTotal_bytes{job="node-exporter"}
 ) * 100
+and
+(node_memory_SwapTotal_bytes{job="node-exporter"} > 0)
 ```
 
 Visualização recomendada:
@@ -692,7 +696,7 @@ Gauge
 > Se o host Linux monitorado não tiver swap configurado,
 > `node_memory_SwapTotal_bytes` poderá ser zero.
 >
-> Nesse caso, o cálculo da porcentagem poderá retornar um valor inválido.
+> O filtro do denominador exclui séries com capacidade de swap igual a zero. Trate a ausência de resultado como não aplicável ou indisponível, não como utilização de 0%.
 
 ---
 
@@ -779,6 +783,8 @@ Calcula a utilização dos sistemas de arquivos.
     }
   )
 ) * 100
+and
+(node_filesystem_size_bytes{job="node-exporter",fstype!~"tmpfs|overlay|squashfs"} > 0)
 ```
 
 Visualização recomendada:
@@ -830,6 +836,8 @@ Exibe especificamente a utilização do sistema de arquivos raiz do Linux.
     }
   )
 ) * 100
+and
+(node_filesystem_size_bytes{job="node-exporter",mountpoint="/",fstype!~"tmpfs|overlay|squashfs"} > 0)
 ```
 
 Visualização recomendada:
@@ -861,6 +869,8 @@ O esgotamento do armazenamento pode ocorrer devido à capacidade do disco ou por
     }
   )
 ) * 100
+and
+(node_filesystem_files{job="node-exporter",fstype!~"tmpfs|overlay|squashfs"} > 0)
 ```
 
 Visualização recomendada:
@@ -1014,7 +1024,7 @@ A interpretação depende de:
 
 # 38. Tempo de leitura de disco
 
-Mede o tempo acumulado gasto na execução de leituras de disco.
+Mede a taxa por segundo do tempo acumulado de leitura (segundos de leitura por segundo). Operações concorrentes podem fazer esse valor exceder um; ele não representa latência de leitura nem porcentagem de tempo ocupado do dispositivo.
 
 ```promql
 rate(
@@ -1035,7 +1045,7 @@ Time series
 
 # 39. Tempo de gravação em disco
 
-Mede o tempo acumulado gasto na execução de gravações em disco.
+Mede a taxa por segundo do tempo acumulado de gravação (segundos de gravação por segundo). Operações concorrentes podem fazer esse valor exceder um; ele não representa latência de gravação nem porcentagem de tempo ocupado do dispositivo.
 
 ```promql
 rate(
@@ -1162,7 +1172,7 @@ bits/sec
 
 # 44. Tráfego total de recepção de rede
 
-Agrega o tráfego recebido de todas as interfaces que não sejam de loopback.
+Agrega bytes recebidos por segundo nas interfaces que não sejam de loopback de cada instância. Interfaces virtuais e físicas podem representar o mesmo tráfego em camadas diferentes; selecione as interfaces relevantes antes de interpretar um total do host.
 
 ```promql
 sum by (instance) (
@@ -1185,7 +1195,7 @@ Time series
 
 # 45. Tráfego total de transmissão de rede
 
-Agrega o tráfego transmitido de todas as interfaces que não sejam de loopback.
+Agrega bytes transmitidos por segundo nas interfaces que não sejam de loopback de cada instância; aplicam-se as mesmas limitações de seleção de interfaces.
 
 ```promql
 sum by (instance) (
@@ -1416,7 +1426,7 @@ Trocas de contexto são normais, mas grandes variações podem ajudar a identifi
 
 # 55. Interrupções do sistema
 
-Mede a atividade de interrupções de hardware e software.
+Mede a taxa de interrupções informadas pelo contador intr do Linux; as estatísticas de interrupções de software (softirq) são separadas.
 
 ```promql
 rate(
@@ -1474,6 +1484,8 @@ Stat
   /
   node_filefd_maximum{job="node-exporter"}
 ) * 100
+and
+(node_filefd_maximum{job="node-exporter"} > 0)
 ```
 
 Visualização recomendada:
@@ -1955,7 +1967,7 @@ Isso cria um seletor de hosts mais legível para pessoas do que valores brutos n
 
 Nem todas as consultas documentadas neste arquivo precisam ser utilizadas imediatamente.
 
-A primeira versão operacional do dashboard de infraestrutura Linux pode se concentrar nos indicadores de infraestrutura mais importantes.
+A primeira versão operacional do dashboard de infraestrutura Linux pode se concentrar nos indicadores de infraestrutura mais importantes. A tabela lista métricas de origem ou famílias de métricas, nem sempre consultas executáveis de painéis. Utilize a consulta numerada correspondente para taxas, porcentagens e agregações; nomes com curingas são descritivos, não seletores PromQL literais.
 
 | Painel do dashboard | Consulta / métrica |
 |---|---|
@@ -2298,6 +2310,7 @@ groups:
           1 - avg by (instance) (
             rate(
               node_cpu_seconds_total{
+                job="node-exporter",
                 mode="idle"
               }[5m]
             )
@@ -2322,7 +2335,7 @@ A disponibilidade do Node Exporter poderia futuramente ser monitorada utilizando
 up{job="node-exporter"} == 0
 ```
 
-Uma futura regra de alerta poderia utilizar essa condição para detectar quando um host Linux monitorado se torna indisponível.
+Uma futura regra de alerta poderia detectar falhas de coleta dos alvos configurados do Node Exporter. Isso isoladamente não identifica a causa nem comprova indisponibilidade do host; alvos ausentes exigem detecção separada.
 
 Outras possíveis condições de alerta incluem:
 
@@ -2345,10 +2358,12 @@ A documentação oficial deve ser tratada como a fonte de referência para o com
 
 Referências recomendadas:
 
-- Documentação do Prometheus
-- Documentação do PromQL
-- Prometheus Node Exporter
-- Documentação do Grafana
+- [Documentação do Prometheus](https://prometheus.io/docs/)
+- [Funções do PromQL](https://prometheus.io/docs/prometheus/latest/querying/functions/)
+- [Prometheus Node Exporter](https://prometheus.io/docs/guides/node-exporter/)
+- [Documentação do Grafana](https://grafana.com/docs/grafana/latest/)
+- [Estatísticas de I/O do Linux](https://docs.kernel.org/admin-guide/iostats.html)
+- [Sistema de arquivos proc do Linux](https://docs.kernel.org/filesystems/proc.html)
 
 ---
 

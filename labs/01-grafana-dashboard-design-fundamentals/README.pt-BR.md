@@ -1081,7 +1081,7 @@ images/
 
 As capturas de tela devem demonstrar marcos relevantes, em vez de cada clique do mouse.
 
-Elas servem como evidências de que o laboratório foi efetivamente implementado e testado.
+As 21 capturas de tela existentes utilizam o padrão histórico `Grafana_LAB01_Clipboard_08-08-2026_NN.jpg` (01–21), não os nomes sugeridos acima. Capturas de tela documentam marcos observados; não comprovam a aceitação integral de QA.
 
 ---
 
@@ -1103,30 +1103,20 @@ Ao final deste laboratório, deveremos ter:
 
 # 21. Artefatos do repositório
 
-Após a conclusão do laboratório, o diretório deverá conter aproximadamente:
+O repositório atual contém os seguintes artefatos principais (capturas de tela individuais e arquivos `.gitkeep` omitidos):
 
 ```text
 01-grafana-dashboard-design-fundamentals/
-│
 ├── README.md
-├── docker-compose.yml
-│
+├── README.pt-BR.md
 ├── dashboards/
-│   └── grafana-dashboard-design-fundamentals.json
-│
+│   ├── grafana-dashboard-design-fundamentals.json
+│   └── system_overview.json
+├── docker-compose.yml
 ├── images/
-│   ├── 01-grafana-home.png
-│   ├── 02-new-dashboard.png
-│   ├── 03-panel-editor.png
-│   ├── 04-stat-panel.png
-│   ├── 05-gauge-panel.png
-│   ├── 06-time-series-panel.png
-│   └── 07-final-dashboard.png
-│
 ├── provisioning/
 │   ├── dashboards.yml
 │   └── datasources.yml
-│
 ├── queries/
 ├── sample-data/
 └── scripts/
@@ -1137,6 +1127,8 @@ Alguns diretórios podem permanecer vazios durante as primeiras etapas do labora
 Eles foram incluídos intencionalmente porque darão suporte a melhorias futuras e a conceitos mais avançados de engenharia com o Grafana.
 
 ---
+
+Os arquivos `grafana-dashboard-design-fundamentals.json` (V2 Resource) e `system_overview.json` (Classic) possuem sintaxe JSON válida. A compatibilidade de importação e provisionamento de ambos os modelos e a resolução da fonte TestData ainda exigem testes operacionais. A configuração existente utiliza `grafana/grafana:latest`, a porta 3000 publicada em todas as interfaces e credenciais padrão de laboratório; utilize somente em ambiente isolado e autorizado. Registre a versão efetiva do Grafana antes de testar novamente.
 
 # 22. O que aprendemos
 

@@ -34,89 +34,80 @@ For contributions, use the [pull request template](.github/pull_request_template
 
 ## Repository structure
 
-```markdown
+Structure of version-controlled artifacts. For readability, `.gitkeep` files and the individual filenames of the 21 LAB 01 screenshots are omitted.
 
+```text
 grafana-dashboard-engineering-lab/
-│
+├── .github/
+│   ├── ISSUE_TEMPLATE/
+│   ├── pull_request_template.md
+│   ├── pull_request_template.pt-BR.md
+│   └── workflows/
+│       ├── markdown-lint.yml
+│       └── validate-dashboard-json.yml
+├── .gitignore
+├── LICENSE
 ├── README.md
 ├── README.pt-BR.md
-├── roadmap.md
-├── roadmap.pt-BR.md
-├── LICENSE
-├── .gitignore
-│
 ├── docs/
 │   ├── dashboard-design-guidelines.md
 │   ├── dashboard-design-guidelines.pt-BR.md
 │   ├── dashboard-review-checklist.md
 │   ├── dashboard-review-checklist.pt-BR.md
-│   ├── naming-conventions.md
-│   ├── naming-conventions.pt-BR.md
-│   ├── visualization-selection-guide.md
-│   ├── visualization-selection-guide.pt-BR.md
 │   ├── executive-dashboard-principles.md
 │   ├── executive-dashboard-principles.pt-BR.md
+│   ├── images/
+│   │   ├── EN_grafana_lab_overview_11_27_36.png
+│   │   └── grafana_lab_overview_11_27_36.png
+│   ├── naming-conventions.md
+│   ├── naming-conventions.pt-BR.md
 │   ├── repository-architecture.md
-│   └── repository-architecture.pt-BR.md
-│
-├── templates/
-│   ├── lab-readme-template.md
-│   ├── lab-readme-template.pt-BR.md
-│   ├── dashboard-requirements-template.md
-│   ├── dashboard-requirements-template.pt-BR.md
-│   ├── dashboard-review-template.md
-│   ├── dashboard-review-template.pt-BR.md
-│   ├── executive-summary-template.md
-│   └── executive-summary-template.pt-BR.md
-│
-├── shared/
-│   ├── provisioning/
-│   ├── datasources/
-│   ├── dashboards/
-│   ├── sample-data/
-│   └── scripts/
-│
+│   ├── repository-architecture.pt-BR.md
+│   ├── visualization-selection-guide.md
+│   └── visualization-selection-guide.pt-BR.md
 ├── labs/
 │   ├── 01-grafana-dashboard-design-fundamentals/
 │   │   ├── README.md
-│   │   ├── images/
-│   │   │   ├── dashboard-overview.png
-│   │   │   ├── panel-comparison.png
-│   │   │   └── final-dashboard.png
+│   │   ├── README.pt-BR.md
 │   │   ├── dashboards/
-│   │   │   └── dashboard.json
+│   │   │   ├── grafana-dashboard-design-fundamentals.json
+│   │   │   └── system_overview.json
+│   │   ├── docker-compose.yml
+│   │   ├── images/
 │   │   ├── provisioning/
 │   │   │   ├── dashboards.yml
 │   │   │   └── datasources.yml
 │   │   ├── queries/
 │   │   ├── sample-data/
-│   │   ├── scripts/
-│   │   └── docker-compose.yml
-│   │
+│   │   └── scripts/
 │   └── 02-linux-infrastructure-dashboard/
 │       ├── README.md
-|       │
-|       ├── images/
-|       |   └── .gitkeep
-|       │
-|       ├── dashboards/
-|       │   └── linux-infrastructure-dashboard.json
-|       │
-|       ├── prometheus/
-|       │   └── prometheus.yml
-|       │
-|       └── queries/
-|           ├── promql.md
-|           └── promql.pt-BR.md
-│
-└── .github/
-    ├── ISSUE_TEMPLATE/
-    ├── pull_request_template.md
-    ├── pull_request_template.pt-BR.md
-    └── workflows/
-        ├── validate-dashboard-json.yml
-        └── markdown-lint.yml
-
+│       ├── README.pt-BR.md
+│       ├── dashboards/
+│       │   └── linux-infrastructure-dashboard.json
+│       ├── images/
+│       ├── prometheus/
+│       │   └── prometheus.yml
+│       └── queries/
+│           ├── promql.md
+│           └── promql.pt-BR.md
+├── roadmap.md
+├── roadmap.pt-BR.md
+├── shared/
+│   ├── dashboards/
+│   ├── datasources/
+│   ├── provisioning/
+│   ├── sample-data/
+│   └── scripts/
+└── templates/
+    ├── dashboard-requirements-template.md
+    ├── dashboard-requirements-template.pt-BR.md
+    ├── dashboard-review-template.md
+    ├── dashboard-review-template.pt-BR.md
+    ├── executive-summary-template.md
+    ├── executive-summary-template.pt-BR.md
+    ├── lab-readme-template.md
+    └── lab-readme-template.pt-BR.md
 ```
 
 
@@ -125,7 +116,7 @@ grafana-dashboard-engineering-lab/
 
 ## Internal structure of each laboratory
 
-Each laboratory will operate as an independent project. An example follows below:
+Each laboratory operates as an independent project. The following illustrative target structure includes planned files and directories; it is not the current LAB 02 tree.
 
 ```markdown
 
@@ -140,7 +131,7 @@ labs/02-linux-infrastructure-dashboard/
 ├── prometheus/
 │   └── prometheus.yml
 ├── queries/
-│   └── promql-examples.md
+│   └── promql.md
 ├── alerting/
 │   └── alert-rules.yml
 ├── scripts/
@@ -159,6 +150,8 @@ labs/02-linux-infrastructure-dashboard/
 
 See the [repository architecture guide](docs/repository-architecture.md) for component responsibilities, laboratory organization, and the distinction between planned scope and existing artifacts.
 
+
+The diagram below represents the conceptual learning-path architecture; its integrations do not constitute a single deployed or validated platform.
 
 ```mermaid
 flowchart TB

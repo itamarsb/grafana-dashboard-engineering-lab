@@ -1095,7 +1095,7 @@ images/
 └── 06-node-exporter-metrics.png
 ```
 
-Essas capturas de tela fornecem evidências de que o ambiente foi configurado e validado durante o laboratório.
+Essas capturas de tela são evidências planejadas de configuração e validação. Nenhuma captura foi versionada no diretório de imagens do LAB 02; o checklist de validação permanece desmarcado.
 
 > As capturas de tela devem documentar etapas relevantes de implementação e validação, em vez de cada comando executado.
 
@@ -1103,9 +1103,9 @@ Essas capturas de tela fornecem evidências de que o ambiente foi configurado e 
 
 # 27. Resultado da Etapa 1
 
-Neste ponto, o primeiro componente de monitoramento está operacional.
+Após a execução e validação bem-sucedidas da Etapa 1, o primeiro componente de monitoramento deverá estar operacional.
 
-Agora, o ambiente fornece a seguinte arquitetura:
+A arquitetura esperada é:
 
 ```text
 ┌─────────────────────────────┐
@@ -1134,7 +1134,7 @@ Agora, o ambiente fornece a seguinte arquitetura:
            Collection
 ```
 
-O host Linux agora é capaz de expor telemetria real de infraestrutura no formato Prometheus.
+Após a validação, o host Linux deverá expor telemetria real de infraestrutura no formato Prometheus.
 
 ---
 
@@ -1178,7 +1178,7 @@ Queried
 Visualized
 ```
 
-A Etapa 1 implementou as duas primeiras partes desse fluxo:
+A Etapa 1 destina-se a implementar as duas primeiras partes desse fluxo:
 
 ```text
 Linux
@@ -1195,13 +1195,13 @@ Expose Metrics
 # Estado atual do laboratório
 
 ```text
-[✓] Architecture
-[✓] Environment Preparation
-[✓] Node Exporter
+[✓] Architecture documented
+[ ] Environment Preparation — runtime evidence pending
+[ ] Node Exporter — runtime evidence pending
 
-[ ] Prometheus
+[ ] Prometheus — configuration exists; runtime pending
 [ ] Metrics Collection
-[ ] PromQL
+[ ] PromQL — reference exists; execution pending
 [ ] Grafana Data Source
 [ ] Dashboard Construction
 [ ] CPU Visualization
@@ -1217,11 +1217,13 @@ Expose Metrics
 
 ---
 
+O quadro anterior registrava a preparação do ambiente e o Node Exporter como concluídos. A revisão estática não encontrou evidências versionadas suficientes para confirmar essa execução; isso não significa que ela não ocorreu. O arquivo `prometheus.yml` e a referência PromQL já existem. A configuração utiliza `localhost:9100` para o Node Exporter instalado diretamente no mesmo host; revise o endereço se utilizar contêineres ou hosts distintos. O JSON do dashboard permanece vazio e não pode ser importado; a validação sintática de todos os JSONs do repositório falhará enquanto esse arquivo estiver vazio.
+
 # Próxima etapa
 
 ## Etapa 2 — Prometheus e coleta de métricas
 
-A próxima etapa introduzirá o Prometheus.
+A próxima etapa implantará e validará o Prometheus utilizando a configuração existente como ponto de partida.
 
 O Prometheus coletará periodicamente as métricas atualmente expostas pelo Node Exporter.
 

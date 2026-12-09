@@ -33,7 +33,7 @@ Other exercises use different sources and integrations. SQL databases can be que
 | Path | Responsibility |
 |---|---|
 | `docs/` | Repository-wide engineering guidance and supporting images |
-| `templates/` | Reserved location for reusable documentation and review templates |
+| `templates/` | Reusable documentation and review templates |
 | `shared/` | Reserved location for reusable provisioning, data sources, dashboards, sample data, and scripts |
 | `labs/` | Independent laboratory projects with their own instructions and artifacts |
 | `.github/` | Repository automation and contribution-related files |
@@ -45,9 +45,9 @@ Within each laboratory, directories such as `dashboards/`, `images/`, `provision
 | Laboratory | Version-controlled artifacts | Scope |
 |---|---|---|
 | [LAB 01 — Grafana Dashboard Design Fundamentals](../labs/01-grafana-dashboard-design-fundamentals/README.md) | [Docker Compose configuration](../labs/01-grafana-dashboard-design-fundamentals/docker-compose.yml), [dashboard definitions](../labs/01-grafana-dashboard-design-fundamentals/dashboards/), [provisioning](../labs/01-grafana-dashboard-design-fundamentals/provisioning/), [screenshots](../labs/01-grafana-dashboard-design-fundamentals/images/) | Local Grafana environment and dashboard design fundamentals |
-| [LAB 02 — Linux Infrastructure Dashboard](../labs/02-linux-infrastructure-dashboard/README.md) | [Prometheus configuration](../labs/02-linux-infrastructure-dashboard/prometheus/prometheus.yml), [dashboard definition](../labs/02-linux-infrastructure-dashboard/dashboards/linux-infrastructure-dashboard.json), [PromQL reference](../labs/02-linux-infrastructure-dashboard/queries/promql.md) | Progressive Linux infrastructure monitoring with Node Exporter, Prometheus, and Grafana |
+| [LAB 02 — Linux Infrastructure Dashboard](../labs/02-linux-infrastructure-dashboard/README.md) | [Prometheus configuration](../labs/02-linux-infrastructure-dashboard/prometheus/prometheus.yml), [empty dashboard placeholder](../labs/02-linux-infrastructure-dashboard/dashboards/linux-infrastructure-dashboard.json), [PromQL reference](../labs/02-linux-infrastructure-dashboard/queries/promql.md) | Progressive Linux infrastructure monitoring with Node Exporter, Prometheus, and Grafana |
 
-LAB 02 is documented as in progress. Its README identifies Stage 1 (architecture, environment preparation, and Node Exporter) as the current stage. The presence of Prometheus and dashboard artifacts does not, by itself, establish completion of later stages.
+LAB 02 is documented as in progress. Its README identifies Stage 1 (architecture, environment preparation, and Node Exporter) as the current stage. The Prometheus configuration and PromQL reference are versioned, but their execution is not established. The dashboard JSON is empty and fails JSON parsing; it is not an importable dashboard. LAB 01 contains two parseable JSON exports (Classic and V2 Resource); successful import or provisioning of both formats has not been established by static inspection.
 
 ## Version control and evidence
 

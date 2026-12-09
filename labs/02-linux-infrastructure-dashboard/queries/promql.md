@@ -5,7 +5,7 @@
 This document contains the PromQL queries used throughout the  
 **LAB 02 — Linux Infrastructure Dashboard**.
 
-The metrics are collected from a Linux host using **Prometheus Node Exporter**, stored by **Prometheus**, queried using **PromQL**, and visualized in **Grafana**.
+The intended pipeline collects Linux metrics using **Prometheus Node Exporter**, stores them in **Prometheus**, queries them using **PromQL**, and visualizes them in **Grafana**. This reference contains proposed queries, not a record of their execution. Percentage expressions with potentially zero denominators filter out nonpositive denominators; missing results are not equivalent to zero.
 
 ---
 
@@ -45,7 +45,7 @@ Expected values:
 | Value | Meaning |
 |------:|---------|
 | `1` | Node Exporter is reachable |
-| `0` | Node Exporter is unavailable |
+| `0` | Prometheus failed to scrape the configured target |
 
 Recommended Grafana visualization:
 
@@ -53,7 +53,7 @@ Recommended Grafana visualization:
 Stat
 ```
 
-This query can be used to create a simple infrastructure availability indicator.
+This query indicates scrape success, not end-user service availability. An absent series is distinct from a value of zero.
 
 ---
 
@@ -272,10 +272,10 @@ This produces a more human-readable grouping than using the raw Prometheus `inst
 
 # 9. CPU Usage by Mode
 
-Displays CPU activity grouped by Linux CPU mode.
+Displays CPU activity by non-idle Linux CPU mode, averaged across logical CPUs of each instance and expressed as a percentage. Do not sum the per-CPU percentages if the panel is intended to use a 0–100% scale.
 
 ```promql
-sum by (instance, mode) (
+avg by (instance, mode) (
   rate(
     node_cpu_seconds_total{
       job="node-exporter",
@@ -316,7 +316,7 @@ This query helps distinguish whether CPU usage is being generated mainly by:
 
 # 10. CPU User Time
 
-Measures CPU time spent executing user-space processes.
+Measures the average percentage of CPU time spent in user mode across logical CPUs.
 
 ```promql
 avg by (instance) (
@@ -345,7 +345,7 @@ Percent (0-100)
 
 # 11. CPU System Time
 
-Measures CPU time spent executing kernel operations.
+Measures the average percentage of CPU time spent in system mode across logical CPUs.
 
 ```promql
 avg by (instance) (
@@ -404,7 +404,7 @@ A sustained increase in I/O wait may indicate:
 
 # 13. CPU Steal Time
 
-Measures CPU time involuntarily spent waiting for a virtual CPU while the hypervisor services another virtual machine.
+Measures the average percentage of CPU time involuntarily spent waiting for a virtual CPU while the hypervisor services other work.
 
 ```promql
 avg by (instance) (
@@ -559,6 +559,8 @@ Calculates RAM utilization as a percentage.
     node_memory_MemTotal_bytes{job="node-exporter"}
   )
 ) * 100
+and
+(node_memory_MemTotal_bytes{job="node-exporter"} > 0)
 ```
 
 Recommended visualization:
@@ -679,6 +681,8 @@ Time series
   /
   node_memory_SwapTotal_bytes{job="node-exporter"}
 ) * 100
+and
+(node_memory_SwapTotal_bytes{job="node-exporter"} > 0)
 ```
 
 Recommended visualization:
@@ -692,7 +696,7 @@ Gauge
 > If the monitored Linux host does not have swap configured,
 > `node_memory_SwapTotal_bytes` may be zero.
 >
-> In that case, the percentage calculation may return an invalid value.
+> The denominator filter excludes series with zero swap capacity. Treat the absence of a result as not applicable or unavailable, not as 0% usage.
 
 ---
 
@@ -779,6 +783,8 @@ Calculates filesystem utilization.
     }
   )
 ) * 100
+and
+(node_filesystem_size_bytes{job="node-exporter",fstype!~"tmpfs|overlay|squashfs"} > 0)
 ```
 
 Recommended visualization:
@@ -830,6 +836,8 @@ Displays utilization specifically for the Linux root filesystem.
     }
   )
 ) * 100
+and
+(node_filesystem_size_bytes{job="node-exporter",mountpoint="/",fstype!~"tmpfs|overlay|squashfs"} > 0)
 ```
 
 Recommended visualization:
@@ -861,6 +869,8 @@ Storage exhaustion can occur because of disk capacity or because all available i
     }
   )
 ) * 100
+and
+(node_filesystem_files{job="node-exporter",fstype!~"tmpfs|overlay|squashfs"} > 0)
 ```
 
 Recommended visualization:
@@ -1014,7 +1024,7 @@ Interpretation depends on:
 
 # 38. Disk Read Time
 
-Measures accumulated time spent performing disk reads.
+Measures the per-second rate of accumulated read time (seconds of read time per second). Concurrent operations can make this value exceed one; it is neither elapsed read latency nor a percentage of device busy time.
 
 ```promql
 rate(
@@ -1035,7 +1045,7 @@ Time series
 
 # 39. Disk Write Time
 
-Measures accumulated time spent performing disk writes.
+Measures the per-second rate of accumulated write time (seconds of write time per second). Concurrent operations can make this value exceed one; it is neither elapsed write latency nor a percentage of device busy time.
 
 ```promql
 rate(
@@ -1162,7 +1172,7 @@ bits/sec
 
 # 44. Total Network Receive Traffic
 
-Aggregates incoming traffic from all non-loopback interfaces.
+Aggregates incoming bytes per second across non-loopback interfaces of each instance. Virtual and physical interfaces can represent the same traffic at different layers; select the relevant interfaces before interpreting a host total.
 
 ```promql
 sum by (instance) (
@@ -1185,7 +1195,7 @@ Time series
 
 # 45. Total Network Transmit Traffic
 
-Aggregates outgoing traffic from all non-loopback interfaces.
+Aggregates outgoing bytes per second across non-loopback interfaces of each instance; the same interface-selection limitations apply.
 
 ```promql
 sum by (instance) (
@@ -1416,7 +1426,7 @@ Context switches are normal, but large changes may help identify:
 
 # 55. System Interrupts
 
-Measures hardware and software interrupt activity.
+Measures the rate of interrupts reported by the Linux intr counter; software interrupt (softirq) statistics are separate.
 
 ```promql
 rate(
@@ -1474,6 +1484,8 @@ Stat
   /
   node_filefd_maximum{job="node-exporter"}
 ) * 100
+and
+(node_filefd_maximum{job="node-exporter"} > 0)
 ```
 
 Recommended visualization:
@@ -1955,7 +1967,7 @@ This creates a more human-readable host selector than raw `IP-address:port` valu
 
 Not every query documented in this file needs to be used immediately.
 
-The first operational version of the Linux Infrastructure Dashboard can focus on the most important infrastructure indicators.
+The first operational version of the Linux Infrastructure Dashboard can focus on the most important infrastructure indicators. The table lists source metrics or metric families, not always executable panel queries. Use the corresponding numbered query for rates, percentages, and aggregations; wildcard names are descriptive, not literal PromQL selectors.
 
 | Dashboard Panel | Query / Metric |
 |---|---|
@@ -2298,6 +2310,7 @@ groups:
           1 - avg by (instance) (
             rate(
               node_cpu_seconds_total{
+                job="node-exporter",
                 mode="idle"
               }[5m]
             )
@@ -2322,7 +2335,7 @@ Node Exporter availability could eventually be monitored using:
 up{job="node-exporter"} == 0
 ```
 
-A future alert rule could use this condition to detect when a monitored Linux host becomes unavailable.
+A future alert rule could detect scrape failures for configured Node Exporter targets. This alone does not identify the cause or prove that the host is unavailable; missing targets require separate detection.
 
 Other possible alert conditions include:
 
@@ -2345,10 +2358,12 @@ The official documentation should be treated as the authoritative source for Pro
 
 Recommended references:
 
-- Prometheus Documentation
-- PromQL Documentation
-- Prometheus Node Exporter
-- Grafana Documentation
+- [Prometheus documentation](https://prometheus.io/docs/)
+- [PromQL functions](https://prometheus.io/docs/prometheus/latest/querying/functions/)
+- [Prometheus Node Exporter](https://prometheus.io/docs/guides/node-exporter/)
+- [Grafana documentation](https://grafana.com/docs/grafana/latest/)
+- [Linux I/O statistics](https://docs.kernel.org/admin-guide/iostats.html)
+- [Linux proc filesystem](https://docs.kernel.org/filesystems/proc.html)
 
 ---
 

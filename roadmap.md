@@ -2,6 +2,18 @@
 
 **Language:** **English (US)** | [Português (Brasil)](roadmap.pt-BR.md)
 
+## Implementation status
+
+The roadmap defines the intended learning path, not a completion report. Statuses below describe version-controlled artifacts, not a new runtime test.
+
+| Laboratory | Status | Evidence and limitations |
+|---|---|---|
+| LAB 01 | `IMPLEMENTED` | Compose, provisioning, two dashboard JSON exports, and 21 screenshots are versioned; full runtime validation is not established by this review. |
+| LAB 02 | `IN_PROGRESS` | Stage 1 instructions, Prometheus configuration, and PromQL reference exist; validation checklist and screenshot evidence are pending; dashboard JSON is empty. |
+| LAB 03–35 | `PLANNED` | No laboratory directories or implementation artifacts are present in this repository. |
+
+See [LAB 01](labs/01-grafana-dashboard-design-fundamentals/README.md) and [LAB 02](labs/02-linux-infrastructure-dashboard/README.md) for the detailed scope. Repository-wide CI workflows are present, but they do not establish completion of LAB 26.
+
 ## Phase 1 — Dashboard Engineering Fundamentals
 
 ### LAB 01 — Grafana Dashboard Design Fundamentals
