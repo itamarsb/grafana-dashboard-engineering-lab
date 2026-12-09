@@ -1182,6 +1182,8 @@ Esses conceitos servirão de base para os demais laboratórios deste repositóri
 
 ## Lab 02 — Dashboard de infraestrutura Linux
 
+[Acesse o Lab 02](../02-linux-infrastructure-dashboard/README.pt-BR.md).
+
 O próximo laboratório passará dos fundamentos de design de dashboards ao monitoramento real de infraestrutura.
 
 Começaremos a trabalhar com métricas de sistemas Linux e construiremos um dashboard capaz de visualizar o comportamento da infraestrutura.

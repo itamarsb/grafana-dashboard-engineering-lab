@@ -1,5 +1,7 @@
 # LAB 02 — Linux Infrastructure Dashboard
 
+**Language:** **English (US)** | [Português (Brasil)](README.pt-BR.md)
+
 ## Linux Infrastructure Monitoring with Node Exporter, Prometheus and Grafana
 
 This laboratory introduces infrastructure monitoring using real Linux system metrics.

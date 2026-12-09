@@ -10,7 +10,7 @@ Laboratório prático de engenharia de dashboards Grafana operacionais, técnico
 
 Consulte o [roadmap do projeto](roadmap.pt-BR.md) para conhecer a trilha de aprendizagem planejada e o escopo dos laboratórios.
 
-Comece pelo [Lab 01 — Fundamentos de design de dashboards Grafana](labs/01-grafana-dashboard-design-fundamentals/README.pt-BR.md).
+Comece pelo [Lab 01 — Fundamentos de design de dashboards Grafana](labs/01-grafana-dashboard-design-fundamentals/README.pt-BR.md) e prossiga para o [Lab 02 — Dashboard de infraestrutura Linux](labs/02-linux-infrastructure-dashboard/README.pt-BR.md).
 
 Consulte as [diretrizes de engenharia de dashboards](docs/dashboard-design-guidelines.pt-BR.md) para conhecer as recomendações de design e revisão e o [checklist de revisão de dashboards](docs/dashboard-review-checklist.pt-BR.md) para garantia de qualidade.
 

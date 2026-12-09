@@ -1222,6 +1222,8 @@ These concepts will serve as the foundation for the remaining laboratories in th
 
 ## Lab 02 — Linux Infrastructure Dashboard
 
+[Open Lab 02](../02-linux-infrastructure-dashboard/README.md).
+
 The next laboratory will move from dashboard design fundamentals to real infrastructure monitoring.
 
 We will begin working with Linux system metrics and build a dashboard capable of visualizing infrastructure behavior.
