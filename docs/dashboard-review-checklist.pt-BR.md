@@ -107,6 +107,7 @@ Mantenha as evidências sanitizadas vinculadas aos IDs das verificações e à r
 
 ## 5. Documentação relacionada
 
+- [Template de pull requests](../.github/pull_request_template.pt-BR.md)
 - [Princípios de dashboards executivos](executive-dashboard-principles.pt-BR.md)
 - [Guia de seleção de visualizações](visualization-selection-guide.pt-BR.md)
 - [Convenções de nomenclatura](naming-conventions.pt-BR.md)

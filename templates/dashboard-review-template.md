@@ -221,6 +221,7 @@ Full validation requires all agreed mandatory requirements to be satisfied and a
 
 ## 11. Related documentation
 
+- [Pull request template](../.github/pull_request_template.md)
 - [Executive summary template](executive-summary-template.md)
 - [Dashboard review checklist](../docs/dashboard-review-checklist.md)
 - [Dashboard requirements template](dashboard-requirements-template.md)

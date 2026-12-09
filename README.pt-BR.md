@@ -26,6 +26,8 @@ Utilize o [template de revisão de dashboards](templates/dashboard-review-templa
 
 Utilize o [template de resumo executivo](templates/executive-summary-template.pt-BR.md) para comunicar indicadores, riscos e decisões sustentados por evidências.
 
+Para contribuições, utilize o [template de pull requests](.github/pull_request_template.pt-BR.md) para registrar o escopo, os testes, as evidências e as limitações das alterações. A versão em inglês permanece como template padrão do GitHub.
+
 ---
 
 ## Estrutura do repositório
@@ -108,6 +110,7 @@ grafana-dashboard-engineering-lab/
 └── .github/
     ├── ISSUE_TEMPLATE/
     ├── pull_request_template.md
+    ├── pull_request_template.pt-BR.md
     └── workflows/
         ├── validate-dashboard-json.yml
         └── markdown-lint.yml

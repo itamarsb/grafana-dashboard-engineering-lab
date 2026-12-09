@@ -28,6 +28,8 @@ Use the [dashboard review template](templates/dashboard-review-template.md) to r
 
 Use the [executive summary template](templates/executive-summary-template.md) to communicate evidence-supported indicators, risks, and decisions.
 
+For contributions, use the [pull request template](.github/pull_request_template.md) to record change scope, tests, evidence, and limitations. The English version remains the default GitHub template.
+
 ---
 
 ## Repository structure
@@ -110,6 +112,7 @@ grafana-dashboard-engineering-lab/
 └── .github/
     ├── ISSUE_TEMPLATE/
     ├── pull_request_template.md
+    ├── pull_request_template.pt-BR.md
     └── workflows/
         ├── validate-dashboard-json.yml
         └── markdown-lint.yml
